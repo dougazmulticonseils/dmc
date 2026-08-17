@@ -4,18 +4,22 @@
 # et les scripts de recette. Sans lui, Netlify chercherait un package.json à la
 # racine et échouerait.
 #
-# ⚠️ Ne PAS renseigner `publish`. C'est l'adaptateur Next.js qui doit le fixer
-# lui-même : une application Next n'est pas un dossier de fichiers à servir, ses
-# pages dynamiques deviennent des fonctions. En précisant `publish = ".next"`,
-# on signifie à Netlify qu'on gère la configuration soi-même ; l'adaptateur est
-# alors court-circuité et le dossier de compilation est téléversé tel quel.
-# Symptôme : le déploiement réussit, et tout renvoie 404 - y compris les images,
-# servies pourtant directement par le réseau de diffusion.
+# Deux réglages indissociables, et c'est le piège : chacun pris seul casse le
+# déploiement d'une manière différente.
 #
-# L'adaptateur est déclaré explicitement plutôt que laissé à la détection
-# automatique : celle-ci avait bien reconnu Next 16.3, sans pour autant lancer
-# l'adaptateur. Déclaré, il tourne à coup sûr et impose sa propre valeur de
-# `publish`, quelle que soit celle saisie dans l'interface de Netlify.
+# 1. L'adaptateur déclaré explicitement. La détection automatique reconnaissait
+#    bien Next 16.3 sans pour autant le lancer. Sans lui, Netlify téléverse le
+#    dossier `.next` tel quel, comme un site statique : le déploiement réussit
+#    et tout renvoie 404, images comprises - une application Next n'est pas un
+#    dossier à servir, ses pages dynamiques doivent devenir des fonctions.
+#
+# 2. `publish` renseigné ici. Sans cette ligne, c'est la valeur de l'interface
+#    de Netlify qui s'applique - `site`, soit la base elle-même - et l'adaptateur
+#    s'arrête sur « publish directory cannot be the same as the base directory ».
+#    La corriger dans l'interface marcherait aussi, mais un réglage écrit dans
+#    le dépôt se transmet avec le projet ; un réglage d'interface s'oublie.
+#
+# Le chemin est relatif à `base` : il désigne donc `site/.next`.
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
@@ -23,6 +27,7 @@
 [build]
   base = "site"
   command = "npm run build"
+  publish = ".next"
 
 [build.environment]
   # Aligné sur la version utilisée en développement et sur laquelle la recette
