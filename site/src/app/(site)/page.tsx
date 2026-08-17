@@ -115,11 +115,12 @@ export default async function Home() {
 
       {/* La vidéo occupe la place de l'ancien bloc expert. Les accréditations
           qu'il portait sont reprises sur la fiche de M. Dougaz, page cabinet.
-          Fond encre et non vert : le vert est réservé à la bande d'action
-          finale, qui doit se détacher du pied de page - lui aussi sombre. Deux
-          sombres consécutifs se lisaient comme une seule masse. */}
+          Fond vert : les deux bandes vertes de la page - celle-ci et l'action
+          finale - ne se touchent pas, la bande grise des formations les sépare.
+          L'encre reste au pied de page, qui tranche ainsi avec le vert de
+          l'action juste au-dessus. */}
       {params?.videoYoutube && (
-        <Tranche fond="sombre">
+        <Tranche fond="vert">
           <EnteteTranche
             sombre
             surtitre="Le cabinet"
