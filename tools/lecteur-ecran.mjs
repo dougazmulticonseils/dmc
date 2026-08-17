@@ -136,6 +136,11 @@ for (const url of PAGES) {
       for (const x of f) {
         if (x.getAttribute("tabindex") === "-1") continue;
         if (getComputedStyle(x).display === "none") continue;
+        // `inert` retire déjà tout le sous-arbre de la tabulation ET de l'arbre
+        // d'accessibilité. Sans cette exception, un carrousel correctement
+        // construit - diapositives masquées mais présentes - était signalé à
+        // tort, huit fois par page.
+        if (x.closest("[inert]")) continue;
         out.push(`focusable dans un aria-hidden : ${x.tagName.toLowerCase()}`);
       }
     }

@@ -47,9 +47,9 @@
     "iso-9001-mise-en-oeuvre",
     "auditeur-interne-iso-19011"
   ],
-  "phare": true,
   "prix": null,
   "ordre": 90,
+  "niveau": "rare",
   "seo": {
     "metaTitle": "Formation ISO 22716 en Tunisie - BPF cosmétiques | DMC",
     "metaDescription": "Formation de 3 jours aux bonnes pratiques de fabrication cosmétiques ISO 22716 : locaux, production, contrôle qualité, documentation, certification."

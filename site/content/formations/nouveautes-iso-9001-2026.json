@@ -42,9 +42,9 @@
     "iso-9001-mise-en-oeuvre",
     "auditeur-interne-iso-19011"
   ],
-  "phare": true,
   "prix": null,
   "ordre": 120,
+  "niveau": "rare",
   "seo": {
     "metaTitle": "Formation transition ISO 9001 version 2026 en Tunisie | DMC",
     "metaDescription": "Formation d'une journée sur les nouveautés de l'ISO 9001:2026 : évolutions, impacts sur votre SMQ, plan de transition, attentes des auditeurs."

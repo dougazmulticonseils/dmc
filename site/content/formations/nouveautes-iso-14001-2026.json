@@ -41,9 +41,9 @@
     "nouveautes-iso-9001-2026",
     "iso-14001-mise-en-oeuvre"
   ],
-  "phare": false,
   "prix": null,
   "ordre": 130,
+  "niveau": "basique",
   "seo": {
     "metaTitle": "Formation transition ISO 14001 version 2026 en Tunisie | DMC",
     "metaDescription": "Formation d'une journée sur les nouveautés de l'ISO 14001:2026 : évolutions, impacts, plan de transition. Pack possible avec l'ISO 9001:2026."

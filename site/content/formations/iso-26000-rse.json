@@ -46,9 +46,9 @@
     "iso-37001-anti-corruption",
     "iso-14001-mise-en-oeuvre"
   ],
-  "phare": false,
   "prix": null,
   "ordre": 40,
+  "niveau": "basique",
   "seo": {
     "metaTitle": "Formation ISO 26000 en Tunisie - démarche RSE | DMC",
     "metaDescription": "Formation de 2 jours à l'ISO 26000 : sept questions centrales, parties prenantes, plan d'actions RSE, préparation à une évaluation ACESIA."

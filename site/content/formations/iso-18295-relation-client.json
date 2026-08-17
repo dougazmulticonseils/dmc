@@ -44,9 +44,9 @@
     "iso-9001-mise-en-oeuvre",
     "mrpg-resolution-de-problemes"
   ],
-  "phare": true,
   "prix": null,
   "ordre": 70,
+  "niveau": "rare",
   "seo": {
     "metaTitle": "Formation ISO 18295 en Tunisie - centres de contact clients | DMC",
     "metaDescription": "Formation de 2 jours à l'ISO 18295 : engagements de service, satisfaction client, réclamations, certification AFAQ ISO 18295-1."

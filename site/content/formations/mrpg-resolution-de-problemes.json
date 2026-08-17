@@ -47,9 +47,9 @@
     "iso-9001-mise-en-oeuvre",
     "auditeur-interne-iso-19011"
   ],
-  "phare": false,
   "prix": null,
   "ordre": 140,
+  "niveau": "basique",
   "seo": {
     "metaTitle": "Formation résolution de problèmes MRPG en Tunisie | DMC",
     "metaDescription": "Formation de 2 jours à la méthode de résolution de problèmes en groupe : QQOQCP, 5 Pourquoi, Ishikawa, Pareto, animation de groupe."

@@ -28,7 +28,11 @@
     "Mise en situation : audit d'un processus complet",
     "Restitution, rapport et suivi des actions correctives"
   ],
-  "modalites": ["inter", "intra", "sur-mesure"],
+  "modalites": [
+    "inter",
+    "intra",
+    "sur-mesure"
+  ],
   "attestation": "Attestation d'auditeur interne délivrée par DMC, centre de formation certifié.",
   "referentiels": [
     {
@@ -69,10 +73,13 @@
     "href": "/services/audit",
     "label": "Audits à blanc et audits internes externalisés"
   },
-  "formationsLiees": ["auditeur-interne-iso-19011", "auditeur-interne-qse"],
-  "phare": false,
+  "formationsLiees": [
+    "auditeur-interne-iso-19011",
+    "auditeur-interne-qse"
+  ],
   "prix": null,
   "ordre": 105,
+  "niveau": "avancee",
   "seo": {
     "metaTitle": "Formation auditeur interne par norme ISO en Tunisie | DMC",
     "metaDescription": "Module de 2 jours d'application de la méthode d'audit ISO 19011 au référentiel de votre choix : ISO 9001, 14001, 45001, 22000, 50001, 22716, 37001 ou 18295."

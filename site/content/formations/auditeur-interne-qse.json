@@ -37,9 +37,9 @@
     "auditeur-interne-iso-19011",
     "iso-45001-mise-en-oeuvre"
   ],
-  "phare": false,
   "prix": null,
   "ordre": 110,
+  "niveau": "avancee",
   "seo": {
     "metaTitle": "Formation auditeur interne QSE en Tunisie - système intégré | DMC",
     "metaDescription": "Parcours de 5 jours pour auditer un système de management intégré ISO 9001, 14001 et 45001. Méthode ISO 19011 et cas pratique multi-référentiel."

@@ -46,9 +46,9 @@
     "iso-9001-mise-en-oeuvre",
     "auditeur-interne-qse"
   ],
-  "phare": false,
   "prix": null,
   "ordre": 50,
+  "niveau": "avancee",
   "seo": {
     "metaTitle": "Formation ISO 45001 en Tunisie - santé et sécurité au travail | DMC",
     "metaDescription": "Formation de 3 jours à l'ISO 45001 : évaluation des risques professionnels, participation des travailleurs, conformité réglementaire, certification."

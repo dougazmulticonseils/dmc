@@ -2,7 +2,9 @@ import Hero from "@/components/Hero";
 import BandeauPreuve from "@/components/BandeauPreuve";
 import { Bloc, Surtitre, LienPilule } from "@/components/Bloc";
 import BlocExpert from "@/components/BlocExpert";
-import { MosaiqueNormes, CartesFormations } from "@/components/CartesAccueil";
+import { MosaiqueNormes } from "@/components/CartesAccueil";
+import CarrouselFormations from "@/components/CarrouselFormations";
+import BlocVideo from "@/components/BlocVideo";
 import { getFormations, getNormes, getParametres } from "@/lib/content";
 
 /**
@@ -43,7 +45,20 @@ export default async function Home() {
     getNormes(),
     getParametres(),
   ]);
-  const aLaUne = formations.filter((f) => f.phare).slice(0, 3);
+  // La sélection du carrousel est pilotée depuis le CMS, dans l'ordre choisi.
+  // À défaut, on retombe sur les expertises rares puis sur les premières du
+  // catalogue : jamais un carrousel vide.
+  const choisies = (params?.carrousel ?? [])
+    .map((slug) => formations.find((f) => f.slug === slug))
+    .filter((f): f is NonNullable<typeof f> => Boolean(f));
+  const aLaUne = (
+    choisies.length > 0
+      ? choisies
+      : [
+          ...formations.filter((f) => f.niveau === "rare"),
+          ...formations.filter((f) => f.niveau !== "rare"),
+        ]
+  ).slice(0, 5);
   const normesPhares = normes.filter((n) => n.phare);
 
   // Les compteurs vides ne s'affichent pas du tout, plutôt qu'un « 00 » (doc 08 §1.5).
@@ -120,14 +135,34 @@ export default async function Home() {
             <LienPilule href="/formations">Le catalogue</LienPilule>
           </div>
 
-          <CartesFormations
-            cartes={aLaUne.map((f) => ({
-              etiquette: f.domaine,
-              meta: `${f.dureeJours} jour${f.dureeJours > 1 ? "s" : ""} · ${f.dureeHeures} h`,
+          {/* Carrousel plutôt que trois cartes côte à côte : à trois, on montre
+              trois formations sur quinze et le visiteur croit avoir tout vu.
+              Les médaillons de niveau restent au catalogue - ici c'est la
+              photographie de séance qui porte, pas le classement. */}
+          <CarrouselFormations
+            formations={aLaUne.map((f) => ({
+              slug: f.slug,
               titre: f.titreCourt,
-              href: `/formations/${f.slug}`,
+              domaine: f.domaine,
+              duree: `${f.dureeJours} jour${f.dureeJours > 1 ? "s" : ""} · ${f.dureeHeures} h`,
+              resume: f.resume,
               image: PHOTOS_FORMATIONS[f.slug],
             }))}
+          />
+        </Bloc>
+      )}
+
+      {/* Vidéo de présentation. Absente tant que l'identifiant n'est pas
+          renseigné dans le CMS - pas de bloc vide sur l'accueil. */}
+      {params?.videoYoutube && (
+        <Bloc fond="clair">
+          <Surtitre>Le cabinet</Surtitre>
+          <h2 className="text-h2 mb-8 max-w-[24ch]">
+            {params.videoTitre || "Découvrir le cabinet en une minute"}
+          </h2>
+          <BlocVideo
+            identifiant={params.videoYoutube}
+            titre={params.videoTitre || "Découvrir le cabinet en une minute"}
           />
         </Bloc>
       )}

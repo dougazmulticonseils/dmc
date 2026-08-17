@@ -46,9 +46,9 @@
     "iso-14001-mise-en-oeuvre",
     "auditeur-interne-iso-19011"
   ],
-  "phare": false,
   "prix": null,
   "ordre": 30,
+  "niveau": "avancee",
   "seo": {
     "metaTitle": "Formation ISO 50001 en Tunisie - management de l'énergie | DMC",
     "metaDescription": "Formation de 3 jours à l'ISO 50001 : revue énergétique, indicateurs de performance énergétique, plan d'actions, certification."

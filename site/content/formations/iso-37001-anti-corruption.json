@@ -48,9 +48,9 @@
     "iso-26000-rse",
     "auditeur-interne-iso-19011"
   ],
-  "phare": true,
   "prix": null,
   "ordre": 80,
+  "niveau": "rare",
   "seo": {
     "metaTitle": "Formation ISO 37001 en Tunisie - anti-corruption | DMC",
     "metaDescription": "Formation de 2 jours à l'ISO 37001 : cartographie des risques de corruption, diligence sur les tiers, dispositif d'alerte, certification."

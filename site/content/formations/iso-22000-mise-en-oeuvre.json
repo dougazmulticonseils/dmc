@@ -45,9 +45,9 @@
     "auditeur-interne-iso-19011",
     "iso-9001-mise-en-oeuvre"
   ],
-  "phare": false,
   "prix": null,
   "ordre": 60,
+  "niveau": "avancee",
   "seo": {
     "metaTitle": "Formation ISO 22000 et HACCP en Tunisie | DMC",
     "metaDescription": "Formation de 3 jours à l'ISO 22000 : programmes prérequis, plan HACCP, traçabilité, préparation à la certification agroalimentaire."

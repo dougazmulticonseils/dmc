@@ -5,5 +5,14 @@
   "nbPersonnesFormees": "",
   "telephone": "+216 28 701 729",
   "email": "contact.dmc.tn@gmail.com",
-  "adresse": "Tunis, Tunisie"
+  "adresse": "Tunis, Tunisie",
+  "carrousel": [
+    "iso-22716-bpf-cosmetiques",
+    "iso-37001-anti-corruption",
+    "iso-18295-relation-client",
+    "iso-9001-mise-en-oeuvre",
+    "auditeur-interne-iso-19011"
+  ],
+  "videoYoutube": "2vfMprxe9Yc",
+  "videoTitre": "Découvrir le cabinet en une minute"
 }

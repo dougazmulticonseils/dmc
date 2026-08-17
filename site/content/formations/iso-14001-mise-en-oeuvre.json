@@ -46,9 +46,9 @@
     "nouveautes-iso-14001-2026",
     "iso-50001-mise-en-oeuvre"
   ],
-  "phare": false,
   "prix": null,
   "ordre": 20,
+  "niveau": "avancee",
   "seo": {
     "metaTitle": "Formation ISO 14001 en Tunisie - management environnemental | DMC",
     "metaDescription": "Formation de 3 jours à l'ISO 14001 : analyse environnementale, conformité réglementaire, maîtrise opérationnelle, préparation à la certification."

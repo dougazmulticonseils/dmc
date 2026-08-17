@@ -48,9 +48,9 @@
     "auditeur-interne-iso-19011",
     "nouveautes-iso-9001-2026"
   ],
-  "phare": false,
   "prix": null,
   "ordre": 10,
+  "niveau": "avancee",
   "seo": {
     "metaTitle": "Formation ISO 9001 en Tunisie - mise en œuvre d'un SMQ | DMC",
     "metaDescription": "Formation de 3 jours à la mise en œuvre de l'ISO 9001 : exigences, cartographie des processus, approche risques, préparation à la certification. Tunis."

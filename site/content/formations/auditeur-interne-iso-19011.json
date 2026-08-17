@@ -46,9 +46,9 @@
     "auditeur-interne-qse",
     "iso-9001-mise-en-oeuvre"
   ],
-  "phare": false,
   "prix": null,
   "ordre": 100,
+  "niveau": "avancee",
   "seo": {
     "metaTitle": "Formation auditeur interne ISO 19011 en Tunisie | DMC",
     "metaDescription": "Formation de 3 jours d'auditeur interne selon l'ISO 19011 : préparation, conduite d'entretien, formulation des écarts, rapport. Mises en situation."

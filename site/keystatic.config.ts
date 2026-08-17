@@ -324,10 +324,19 @@ export default config({
           description: "Identifiants (slugs) des formations à suggérer.",
           itemLabel: (p) => p.value || "Formation",
         }),
-        phare: fields.checkbox({
-          label: "Expertise rare",
-          description: "Met la formation en avant sur la page d'accueil.",
-          defaultValue: false,
+        // Fusionne l'ancienne case « Expertise rare » : le niveau « rare » joue
+        // désormais ce rôle. Un seul champ plutôt que deux qui se recoupaient,
+        // et dont on ne savait plus lequel primait sur l'autre.
+        niveau: fields.select({
+          label: "Niveau",
+          description:
+            "Détermine le badge affiché dans le catalogue. « Rare » remplace l'ancienne case « Expertise rare ».",
+          options: [
+            { label: "Fondamentaux", value: "basique" },
+            { label: "Avancé", value: "avancee" },
+            { label: "Expertise rare", value: "rare" },
+          ],
+          defaultValue: "basique",
         }),
         prix: fields.number({
           label: "Tarif HT (TND)",
@@ -523,6 +532,36 @@ export default config({
         telephone: fields.text({ label: "Téléphone", defaultValue: "+216 28 701 729" }),
         email: fields.text({ label: "Email" }),
         adresse: fields.text({ label: "Adresse", multiline: true }),
+
+        // Sélection ordonnée plutôt qu'une case à cocher par formation : le
+        // carrousel a un ordre de passage, et une case ne le porte pas. Vider
+        // la liste fait retomber l'accueil sur les premières du catalogue.
+        carrousel: fields.array(
+          fields.relationship({
+            label: "Formation",
+            collection: "formations",
+          }),
+          {
+            label: "Carrousel d'accueil",
+            description:
+              "Formations défilant sur la page d'accueil, dans cet ordre. Cinq est le bon compte : au-delà, les dernières ne sont jamais vues.",
+            itemLabel: (p) => p.value ?? "Formation",
+            validation: { length: { max: 6 } },
+          },
+        ),
+
+        // Identifiant YouTube seul, pas l'URL entière : le composant construit
+        // lui-même l'adresse youtube-nocookie, et une URL collée depuis la barre
+        // du navigateur emporte des paramètres de suivi.
+        videoYoutube: fields.text({
+          label: "Vidéo de présentation - identifiant YouTube",
+          description:
+            "Les 11 caractères après « youtu.be/ » ou « v= ». Vide = aucun bloc vidéo.",
+        }),
+        videoTitre: fields.text({
+          label: "Vidéo - titre affiché",
+          defaultValue: "Découvrir le cabinet en une minute",
+        }),
       },
     }),
   },

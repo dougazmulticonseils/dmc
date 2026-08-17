@@ -8,6 +8,7 @@ import {
   type Modalite,
 } from "@/lib/content";
 import RechercheFormations from "@/components/RechercheFormations";
+import BadgeNiveau, { type Niveau, libelleNiveau } from "@/components/BadgeNiveau";
 
 export const metadata: Metadata = {
   title: "Catalogue de formations ISO en Tunisie",
@@ -164,20 +165,18 @@ export default async function CataloguePage({
               key={f.slug}
               className="group relative flex flex-col rounded-card border border-line bg-surface p-6 transition hover:border-ink-300 hover:shadow-[0_4px_16px_rgba(11,34,57,0.08)]"
             >
-              <div className="mb-3 flex flex-wrap items-center gap-2">
-                <span className="text-xs font-semibold tracking-wider text-brand-700 uppercase">
-                  {f.domaine}
-                </span>
-                {avecSession.has(f.slug) && (
-                  <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-800">
-                    Session planifiée
+              <div className="mb-4 flex items-start justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-semibold tracking-wider text-brand-700 uppercase">
+                    {f.domaine}
                   </span>
-                )}
-                {f.phare && (
-                  <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-semibold text-ink-500">
-                    Expertise rare
-                  </span>
-                )}
+                  {avecSession.has(f.slug) && (
+                    <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-800">
+                      Session planifiée
+                    </span>
+                  )}
+                </div>
+                <BadgeNiveau niveau={f.niveau as Niveau} />
               </div>
 
               <h2 className="text-h3 mb-3 leading-snug">
@@ -206,6 +205,12 @@ export default async function CataloguePage({
                   <dd>
                     {f.modalites.map((m) => MODALITE_LABEL[m as Modalite]).join(" · ")}
                   </dd>
+                </div>
+                {/* Le médaillon est décoratif ; le niveau doit exister en texte
+                    pour être lu, indexé et cherché. */}
+                <div>
+                  <dt className="sr-only">Niveau</dt>
+                  <dd>{libelleNiveau(f.niveau as Niveau)}</dd>
                 </div>
                 {typeof f.prix === "number" && (
                   <div>

@@ -1,0 +1,216 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Fleche } from "./Bloc";
+
+/**
+ * Carrousel des formations mises en avant.
+ *
+ * Un défilement automatique est une mécanique hostile par défaut : il reprend
+ * la main au visiteur, et un lecteur lent voit le contenu disparaître avant
+ * d'avoir fini. Quatre garde-fous le rendent acceptable, et aucun n'est
+ * facultatif :
+ *
+ * — pause au survol et au focus clavier, pour qu'on puisse lire et cliquer ;
+ * — arrêt définitif dès la première action manuelle : le visiteur a pris la
+ *   main, la lui reprendre serait impoli ;
+ * — `prefers-reduced-motion` désactive l'avance automatique - certaines
+ *   personnes ont des troubles vestibulaires que le mouvement déclenche ;
+ * — les diapositives masquées sont retirées de l'ordre de tabulation, sinon le
+ *   focus disparaît dans du contenu invisible.
+ *
+ * La règle WCAG 2.2.2 impose un moyen d'arrêter tout mouvement de plus de cinq
+ * secondes ; ici le bouton lecture/pause l'assure explicitement.
+ */
+
+export interface DiapoFormation {
+  slug: string;
+  titre: string;
+  domaine: string;
+  duree: string;
+  resume: string;
+  image?: string;
+}
+
+const INTERVALLE = 3000;
+
+export default function CarrouselFormations({
+  formations,
+}: {
+  formations: DiapoFormation[];
+}) {
+  const [actif, setActif] = useState(0);
+  const [enPause, setEnPause] = useState(false);
+  const [arrete, setArrete] = useState(false);
+  const survol = useRef(false);
+  const total = formations.length;
+
+  // Le mouvement réduit n'est pas un réglage à lire une fois : il peut changer
+  // pendant la visite, et le carrousel doit suivre.
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const appliquer = () => setArrete(mq.matches);
+    appliquer();
+    mq.addEventListener("change", appliquer);
+    return () => mq.removeEventListener("change", appliquer);
+  }, []);
+
+  useEffect(() => {
+    if (arrete || enPause || total < 2) return;
+    const t = window.setInterval(
+      () => setActif((i) => (i + 1) % total),
+      INTERVALLE,
+    );
+    return () => window.clearInterval(t);
+  }, [arrete, enPause, total]);
+
+  /** Toute action manuelle arrête définitivement l'avance automatique. */
+  const aller = useCallback((i: number) => {
+    setArrete(true);
+    setActif(i);
+  }, []);
+
+  const suivant = useCallback(() => aller((actif + 1) % total), [actif, total, aller]);
+  const precedent = useCallback(
+    () => aller((actif - 1 + total) % total),
+    [actif, total, aller],
+  );
+
+  if (total === 0) return null;
+
+  return (
+    <div
+      className="relative"
+      onPointerEnter={() => {
+        survol.current = true;
+        setEnPause(true);
+      }}
+      onPointerLeave={() => {
+        survol.current = false;
+        setEnPause(false);
+      }}
+      onFocusCapture={() => setEnPause(true)}
+      onBlurCapture={() => setEnPause(survol.current)}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          suivant();
+        }
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          precedent();
+        }
+      }}
+    >
+      {/* `aria-live` reste absent : le carrousel n'annonce pas ses changements,
+          ce qui interromprait la lecture en cours toutes les trois secondes.
+          Le contenu reste atteignable par la tabulation et par les puces. */}
+      <div
+        className="rounded-bloc relative overflow-hidden bg-ink-900"
+        aria-roledescription="carrousel"
+        aria-label="Formations mises en avant"
+      >
+        <div className="relative aspect-[16/10] sm:aspect-[21/9]">
+          {formations.map((f, i) => (
+            <article
+              key={f.slug}
+              className="absolute inset-0 transition-opacity duration-700"
+              style={{ opacity: i === actif ? 1 : 0 }}
+              aria-hidden={i !== actif}
+              // Sans cela, la tabulation entre dans une diapositive invisible
+              // et le focus semble disparaître.
+              inert={i !== actif}
+            >
+              {f.image && (
+                <Image
+                  src={f.image}
+                  alt=""
+                  aria-hidden
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 1200px"
+                  className="object-cover"
+                  priority={i === 0}
+                />
+              )}
+              <div
+                aria-hidden
+                className="absolute inset-0 bg-gradient-to-t from-[#03150Ef2] via-[#03150E99] to-[#03150E40]"
+              />
+              <div
+                aria-hidden
+                className="absolute inset-0 bg-gradient-to-r from-[#03150E99] to-transparent"
+              />
+
+              <div className="relative flex h-full flex-col justify-end p-7 md:p-10">
+                <p className="mb-2 text-xs font-semibold tracking-[0.14em] text-white/85 uppercase">
+                  {f.domaine} &middot; {f.duree}
+                </p>
+                <h3 className="text-h2 mb-3 max-w-[20ch] text-white">
+                  <Link href={`/formations/${f.slug}`} className="hover:underline">
+                    {f.titre}
+                  </Link>
+                </h3>
+                <p className="mb-6 max-w-[52ch] text-[15px] leading-relaxed text-white/90">
+                  {f.resume}
+                </p>
+                <Link
+                  href={`/formations/${f.slug}`}
+                  className="group bg-brand-500 text-brand-encre hover:bg-brand-300 inline-flex w-fit items-center gap-2.5 rounded-full px-5 py-2.5 text-sm font-semibold transition"
+                >
+                  Voir la formation
+                  <Fleche />
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      {/* -------------------------------- commandes ------------------------- */}
+      <div className="mt-5 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-2">
+          {formations.map((f, i) => (
+            <button
+              key={f.slug}
+              type="button"
+              onClick={() => aller(i)}
+              aria-label={`Formation ${i + 1} sur ${total} : ${f.titre}`}
+              aria-current={i === actif ? "true" : undefined}
+              className={`h-2.5 rounded-full transition-all ${
+                i === actif ? "bg-brand-700 w-8" : "bg-ink-300/45 hover:bg-ink-300 w-2.5"
+              }`}
+            />
+          ))}
+        </div>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setArrete((v) => !v)}
+            className="border-line text-ink-500 hover:border-ink-300 hover:text-ink-900 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition"
+          >
+            {arrete ? "Lecture" : "Pause"}
+          </button>
+          <button
+            type="button"
+            onClick={precedent}
+            aria-label="Formation précédente"
+            className="border-line text-ink-500 hover:border-ink-300 hover:text-ink-900 rounded-full border px-3 py-1.5 text-sm transition"
+          >
+            &#8592;
+          </button>
+          <button
+            type="button"
+            onClick={suivant}
+            aria-label="Formation suivante"
+            className="border-line text-ink-500 hover:border-ink-300 hover:text-ink-900 rounded-full border px-3 py-1.5 text-sm transition"
+          >
+            &#8594;
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
