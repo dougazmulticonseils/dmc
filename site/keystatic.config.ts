@@ -30,6 +30,24 @@ const DEPOT = process.env.KEYSTATIC_GITHUB_REPO as
   | `${string}/${string}`
   | undefined;
 
+/**
+ * Le mode GitHub exige quatre valeurs, pas une. Les trois dernières viennent de
+ * l'application GitHub, qui ne se crée qu'une fois le site en marche : poser le
+ * dépôt seul faisait échouer la compilation avant même le premier déploiement.
+ *
+ * On ne bascule donc que si tout est là. Le repli en stockage local n'est pas
+ * dangereux pour autant : `proxy.ts` rend /keystatic introuvable en production
+ * tant que cette configuration est incomplète - sinon l'interface d'édition
+ * serait ouverte à tous et écrirait dans un disque éphémère, où chaque
+ * modification disparaîtrait à la fin de la requête.
+ */
+export const GITHUB_PRET = Boolean(
+  DEPOT &&
+    process.env.KEYSTATIC_GITHUB_CLIENT_ID &&
+    process.env.KEYSTATIC_GITHUB_CLIENT_SECRET &&
+    process.env.KEYSTATIC_SECRET,
+);
+
 const seo = fields.object(
   {
     metaTitle: fields.text({
@@ -48,7 +66,8 @@ const seo = fields.object(
 );
 
 export default config({
-  storage: DEPOT ? { kind: "github", repo: DEPOT } : { kind: "local" },
+  storage:
+    GITHUB_PRET && DEPOT ? { kind: "github", repo: DEPOT } : { kind: "local" },
 
   ui: {
     brand: { name: "Dougaz Multi Conseils" },

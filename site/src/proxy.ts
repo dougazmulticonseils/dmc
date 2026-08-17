@@ -17,8 +17,26 @@ import type { NextRequest } from "next/server";
  *
  * (Next.js 16 : le middleware s'appelle désormais « proxy ».)
  */
+/**
+ * Le mode GitHub demande quatre variables. Sans elles, Keystatic retombe en
+ * stockage fichier - ce qui, sur un hébergement sans serveur, écrit dans un
+ * disque éphémère : l'édition semble fonctionner et tout disparaît à la fin de
+ * la requête. En production, mieux vaut une porte fermée qu'une porte qui donne
+ * sur le vide.
+ */
+const GITHUB_PRET = Boolean(
+  process.env.KEYSTATIC_GITHUB_REPO &&
+    process.env.KEYSTATIC_GITHUB_CLIENT_ID &&
+    process.env.KEYSTATIC_GITHUB_CLIENT_SECRET &&
+    process.env.KEYSTATIC_SECRET,
+);
+
 export function proxy(request: NextRequest) {
-  if (process.env.APERCU_PUBLIC === "1") {
+  const bloque =
+    process.env.APERCU_PUBLIC === "1" ||
+    (process.env.NODE_ENV === "production" && !GITHUB_PRET);
+
+  if (bloque) {
     return new NextResponse("Not found", {
       status: 404,
       headers: { "content-type": "text/plain; charset=utf-8" },

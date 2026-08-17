@@ -11,6 +11,10 @@
 [build]
   base = "site"
   command = "npm run build"
+  # Relatif à `base`. Sans cette ligne, Netlify retenait la valeur saisie dans
+  # son interface - le dossier `site` lui-même - et aurait publié les sources
+  # au lieu du résultat de la compilation.
+  publish = ".next"
 
 [build.environment]
   # Aligné sur la version utilisée en développement et sur laquelle la recette
