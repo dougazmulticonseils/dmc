@@ -19,7 +19,10 @@ import fs from "node:fs";
 import path from "node:path";
 
 const MODE = process.argv[2] === "mobile" ? "mobile" : "desktop";
-const BASE = "http://localhost:3000";
+// Cible : `node <script>.mjs https://…` ou BASE_URL, sinon le poste local.
+const BASE = (process.argv.find((a) => a.startsWith("http")) ??
+  process.env.BASE_URL ??
+  "http://localhost:3000").replace(/\/$/, "");
 const SORTIE = path.resolve("video", MODE);
 
 const VUE = MODE === "mobile" ? { width: 390, height: 844 } : { width: 1440, height: 900 };

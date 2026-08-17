@@ -12,7 +12,10 @@
  */
 import { chromium } from "playwright-core";
 
-const BASE = "http://localhost:3000";
+// Cible : `node <script>.mjs https://…` ou BASE_URL, sinon le poste local.
+const BASE = (process.argv.find((a) => a.startsWith("http")) ??
+  process.env.BASE_URL ??
+  "http://localhost:3000").replace(/\/$/, "");
 const ID_ATTENDU = process.env.NEXT_PUBLIC_GA_ID ?? "G-4T1K8X8302";
 
 const b = await chromium.launch({ channel: "msedge", headless: true });

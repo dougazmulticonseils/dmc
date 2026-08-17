@@ -12,7 +12,10 @@
  */
 import { chromium } from "playwright-core";
 
-const BASE = "http://localhost:3000";
+// Cible : `node <script>.mjs https://…` ou BASE_URL, sinon le poste local.
+const BASE = (process.argv.find((a) => a.startsWith("http")) ??
+  process.env.BASE_URL ??
+  "http://localhost:3000").replace(/\/$/, "");
 const PAGES = [
   "/", "/normes", "/normes/iso-9001", "/formations", "/services",
   "/a-propos", "/contact", "/devis", "/ressources",

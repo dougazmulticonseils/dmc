@@ -4,17 +4,25 @@
 # et les scripts de recette. Sans lui, Netlify chercherait un package.json à la
 # racine et échouerait.
 #
-# Le reste est volontairement minimal. Netlify détecte Next.js et installe son
-# adaptateur seul ; forcer `publish` ou le greffon à la main est la principale
-# source de déploiements cassés à chaque montée de version.
+# ⚠️ Ne PAS renseigner `publish`. C'est l'adaptateur Next.js qui doit le fixer
+# lui-même : une application Next n'est pas un dossier de fichiers à servir, ses
+# pages dynamiques deviennent des fonctions. En précisant `publish = ".next"`,
+# on signifie à Netlify qu'on gère la configuration soi-même ; l'adaptateur est
+# alors court-circuité et le dossier de compilation est téléversé tel quel.
+# Symptôme : le déploiement réussit, et tout renvoie 404 - y compris les images,
+# servies pourtant directement par le réseau de diffusion.
+#
+# L'adaptateur est déclaré explicitement plutôt que laissé à la détection
+# automatique : celle-ci avait bien reconnu Next 16.3, sans pour autant lancer
+# l'adaptateur. Déclaré, il tourne à coup sûr et impose sa propre valeur de
+# `publish`, quelle que soit celle saisie dans l'interface de Netlify.
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
 
 [build]
   base = "site"
   command = "npm run build"
-  # Relatif à `base`. Sans cette ligne, Netlify retenait la valeur saisie dans
-  # son interface - le dossier `site` lui-même - et aurait publié les sources
-  # au lieu du résultat de la compilation.
-  publish = ".next"
 
 [build.environment]
   # Aligné sur la version utilisée en développement et sur laquelle la recette
