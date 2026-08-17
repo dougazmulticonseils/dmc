@@ -1,0 +1,48 @@
+# Configuration de déploiement Netlify.
+#
+# `base` est indispensable : le dépôt contient aussi la documentation, l'identité
+# et les scripts de recette. Sans lui, Netlify chercherait un package.json à la
+# racine et échouerait.
+#
+# Le reste est volontairement minimal. Netlify détecte Next.js et installe son
+# adaptateur seul ; forcer `publish` ou le greffon à la main est la principale
+# source de déploiements cassés à chaque montée de version.
+
+[build]
+  base = "site"
+  command = "npm run build"
+
+[build.environment]
+  # Aligné sur la version utilisée en développement et sur laquelle la recette
+  # a été passée. Sans épingle, Netlify peut changer de version par défaut d'un
+  # déploiement à l'autre et casser un build qui marchait la veille.
+  NODE_VERSION = "20"
+
+# ---------------------------------------------------------------- En-têtes
+# Trois protections que rien ne coûte et que l'absence expose.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Interdit l'affichage du site dans une iframe tierce : parade au
+    # détournement de clic, où un site malveillant superpose ses propres
+    # éléments sur vos formulaires.
+    X-Frame-Options = "DENY"
+    # Empêche le navigateur de deviner un type de fichier différent de celui
+    # annoncé - vecteur classique d'exécution de contenu déposé.
+    X-Content-Type-Options = "nosniff"
+    # L'adresse complète de la page n'est transmise qu'aux sites de même
+    # origine ; les autres ne voient que le domaine.
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # Aucune de ces interfaces n'est utilisée par le site.
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+
+# Les polices et images versionnées ne changent jamais sans changer de nom.
+[[headers]]
+  for = "/brand/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/photos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
