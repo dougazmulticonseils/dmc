@@ -1,0 +1,77 @@
+{
+  "code": "ISO 14001",
+  "intitule": "Management environnemental",
+  "titre": "Certification ISO 14001 en Tunisie : accompagnement",
+  "accroche": "La certification ISO 14001 démontre que votre organisation maîtrise ses impacts environnementaux et ses obligations réglementaires. Nous vous accompagnons de l'analyse environnementale jusqu'à l'audit de certification, en intégrant les exigences de la réglementation tunisienne.",
+  "resume": "Maîtriser ses impacts environnementaux et sa conformité réglementaire, et pouvoir le prouver.",
+  "definition": "L'ISO 14001 définit les exigences d'un système de management environnemental. Elle repose sur l'identification des aspects et impacts environnementaux, la maîtrise des obligations de conformité et l'amélioration continue de la performance environnementale.",
+  "pourQui": "Les organisations dont l'activité a un impact environnemental significatif, celles soumises à autorisation d'exploitation, et celles dont les clients européens exigent une démarche environnementale formalisée.",
+  "secteurs": [
+    "Industrie",
+    "Chimie",
+    "Agroalimentaire",
+    "BTP"
+  ],
+  "benefices": [
+    "Sécuriser sa conformité réglementaire et réduire le risque de sanction",
+    "Répondre aux exigences environnementales des donneurs d'ordre européens",
+    "Réduire les consommations et les coûts de traitement des déchets"
+  ],
+  "demarche": [
+    {
+      "etape": "Diagnostic initial",
+      "description": "État des lieux de l'existant et analyse d'écart avec les exigences de la norme. C'est à l'issue de cette étape que nous vous donnons une échéance ferme.",
+      "duree": ""
+    },
+    {
+      "etape": "Plan de mise en conformité",
+      "description": "Feuille de route : chantiers, responsables, jalons et charge interne à prévoir, validés avec la direction.",
+      "duree": ""
+    },
+    {
+      "etape": "Mise en œuvre accompagnée",
+      "description": "Construction du système avec vos équipes - documentation, processus, indicateurs, formation des acteurs. Nous travaillons avec vos équipes plutôt qu'à leur place, pour que le système reste vivant après la certification.",
+      "duree": ""
+    },
+    {
+      "etape": "Audit à blanc",
+      "description": "Audit complet dans les conditions réelles de l'audit de certification, suivi d'un plan d'actions correctives priorisé.",
+      "duree": ""
+    },
+    {
+      "etape": "Audit de certification",
+      "description": "Assistance pendant l'audit de l'organisme certificateur et traitement des écarts éventuels jusqu'à l'obtention du certificat.",
+      "duree": ""
+    }
+  ],
+  "dureeIndicative": "",
+  "coutIndicatif": "",
+  "financements": "",
+  "faq": [
+    {
+      "question": "Combien de temps faut-il pour obtenir la certification ISO 14001 ?",
+      "reponse": "Le délai dépend de trois facteurs : la taille et la complexité de votre organisation, la maturité de vos pratiques actuelles, et la disponibilité de vos équipes pendant le projet. Le diagnostic initial permet de vous donner une échéance ferme dès les premières semaines."
+    },
+    {
+      "question": "Quelle charge de travail pour nos équipes ?",
+      "reponse": "Un référent interne est indispensable : c'est lui qui portera le système une fois la certification obtenue. La charge se concentre sur la phase de mise en œuvre. Nous produisons les livrables avec vos équipes, pas à leur place."
+    },
+    {
+      "question": "Quelle différence entre ISO 14001 et une étude d'impact ?",
+      "reponse": "Une étude d'impact est un document ponctuel exigé pour autoriser un projet. L'ISO 14001 est un système de management permanent : elle organise la maîtrise continue de vos impacts et de votre conformité, bien au-delà d'une autorisation."
+    }
+  ],
+  "formationsLiees": [
+    "iso-14001-mise-en-oeuvre",
+    "nouveautes-iso-14001-2026",
+    "auditeur-interne-iso-19011"
+  ],
+  "phare": false,
+  "brouillon": false,
+  "ordre": 20,
+  "reliure": "auto",
+  "seo": {
+    "metaTitle": "Certification ISO 14001 en Tunisie - accompagnement | DMC",
+    "metaDescription": "Accompagnement à la certification ISO 14001 en Tunisie : démarche, durée, formations associées. Cabinet dirigé par un auditeur certifié AFAQ AFNOR."
+  }
+}

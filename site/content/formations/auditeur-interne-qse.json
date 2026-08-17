@@ -1,0 +1,47 @@
+{
+  "titreCourt": "Auditeur interne QSE intégré",
+  "titre": "Auditeur interne QSE - parcours intégré",
+  "domaine": "Audit",
+  "resume": "Auditer un système de management intégré sur les trois référentiels ISO 9001, 14001 et 45001.",
+  "dureeJours": 5,
+  "dureeHeures": 35,
+  "objectifs": [
+    "Maîtriser la méthode d'audit ISO 19011",
+    "Auditer simultanément plusieurs référentiels",
+    "Mutualiser le programme d'audit d'un système intégré",
+    "Gérer les exigences communes issues de la structure HLS"
+  ],
+  "public": [
+    "Auditeurs internes d'organisations certifiées sur plusieurs référentiels"
+  ],
+  "prerequis": "Connaissance des normes ISO 9001, 14001 et 45001.",
+  "programme": [
+    "Module 1 à 8 - programme complet « Auditeur interne ISO 19011 » (3 jours)",
+    "Audit d'un processus multi-référentiel",
+    "Gestion des exigences communes HLS",
+    "Mutualisation du programme d'audit",
+    "Cas pratique intégré sur les trois référentiels"
+  ],
+  "modalites": [
+    "intra",
+    "sur-mesure"
+  ],
+  "attestation": "Attestation d'auditeur interne QSE délivrée par DMC, centre de formation certifié.",
+  "referentiels": [],
+  "normeLiee": {
+    "code": "Audit",
+    "href": "/services/audit",
+    "label": "Audits à blanc et audits internes externalisés"
+  },
+  "formationsLiees": [
+    "auditeur-interne-iso-19011",
+    "iso-45001-mise-en-oeuvre"
+  ],
+  "phare": false,
+  "prix": null,
+  "ordre": 110,
+  "seo": {
+    "metaTitle": "Formation auditeur interne QSE en Tunisie - système intégré | DMC",
+    "metaDescription": "Parcours de 5 jours pour auditer un système de management intégré ISO 9001, 14001 et 45001. Méthode ISO 19011 et cas pratique multi-référentiel."
+  }
+}

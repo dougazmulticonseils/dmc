@@ -1,0 +1,76 @@
+{
+  "code": "ISO 22000",
+  "intitule": "Sécurité des denrées alimentaires",
+  "titre": "Certification ISO 22000 en Tunisie : accompagnement",
+  "accroche": "L'ISO 22000 est le référentiel international de la sécurité des denrées alimentaires. Nous accompagnons la construction du plan HACCP, la mise en place des programmes prérequis et la traçabilité, jusqu'à la certification - y compris vers les référentiels privés type FSSC 22000.",
+  "resume": "Sécuriser toute la chaîne alimentaire, du plan HACCP jusqu'à la traçabilité et au rappel.",
+  "definition": "L'ISO 22000 combine les principes du HACCP, les programmes prérequis et la structure d'un système de management. Elle couvre toute la chaîne alimentaire, de la production primaire à la distribution, en passant par l'emballage et le transport.",
+  "pourQui": "Les entreprises agroalimentaires, leurs fournisseurs d'emballage et de transport, et la restauration collective. En Tunisie, l'exigence vient très souvent d'un acheteur européen ou d'une chaîne de distribution.",
+  "secteurs": [
+    "Agroalimentaire",
+    "Restauration collective",
+    "Emballage",
+    "Transport frigorifique"
+  ],
+  "benefices": [
+    "Accéder aux marchés d'export et aux enseignes qui exigent une certification sécurité alimentaire",
+    "Réduire le risque sanitaire et le coût des non-conformités",
+    "Disposer d'une traçabilité opérationnelle en cas de retrait ou de rappel"
+  ],
+  "demarche": [
+    {
+      "etape": "Diagnostic initial",
+      "description": "État des lieux de l'existant et analyse d'écart avec les exigences de la norme. C'est à l'issue de cette étape que nous vous donnons une échéance ferme.",
+      "duree": ""
+    },
+    {
+      "etape": "Plan de mise en conformité",
+      "description": "Feuille de route : chantiers, responsables, jalons et charge interne à prévoir, validés avec la direction.",
+      "duree": ""
+    },
+    {
+      "etape": "Mise en œuvre accompagnée",
+      "description": "Construction du système avec vos équipes - documentation, processus, indicateurs, formation des acteurs. Nous travaillons avec vos équipes plutôt qu'à leur place, pour que le système reste vivant après la certification.",
+      "duree": ""
+    },
+    {
+      "etape": "Audit à blanc",
+      "description": "Audit complet dans les conditions réelles de l'audit de certification, suivi d'un plan d'actions correctives priorisé.",
+      "duree": ""
+    },
+    {
+      "etape": "Audit de certification",
+      "description": "Assistance pendant l'audit de l'organisme certificateur et traitement des écarts éventuels jusqu'à l'obtention du certificat.",
+      "duree": ""
+    }
+  ],
+  "dureeIndicative": "",
+  "coutIndicatif": "",
+  "financements": "",
+  "faq": [
+    {
+      "question": "Combien de temps faut-il pour obtenir la certification ISO 22000 ?",
+      "reponse": "Le délai dépend de trois facteurs : la taille et la complexité de votre organisation, la maturité de vos pratiques actuelles, et la disponibilité de vos équipes pendant le projet. Le diagnostic initial permet de vous donner une échéance ferme dès les premières semaines."
+    },
+    {
+      "question": "Quelle charge de travail pour nos équipes ?",
+      "reponse": "Un référent interne est indispensable : c'est lui qui portera le système une fois la certification obtenue. La charge se concentre sur la phase de mise en œuvre. Nous produisons les livrables avec vos équipes, pas à leur place."
+    },
+    {
+      "question": "Faut-il choisir entre ISO 22000 et FSSC 22000 ?",
+      "reponse": "FSSC 22000 s'appuie sur l'ISO 22000 et y ajoute des exigences sectorielles reconnues par la GFSI. Le choix dépend de ce qu'exigent vos clients. Le travail de fond étant commun, la démarche ISO 22000 ne se perd pas si vous visez FSSC ensuite."
+    }
+  ],
+  "formationsLiees": [
+    "iso-22000-mise-en-oeuvre",
+    "auditeur-interne-iso-19011"
+  ],
+  "phare": false,
+  "brouillon": false,
+  "ordre": 40,
+  "reliure": "auto",
+  "seo": {
+    "metaTitle": "Certification ISO 22000 en Tunisie - accompagnement | DMC",
+    "metaDescription": "Accompagnement à la certification ISO 22000 en Tunisie : démarche, durée, formations associées. Cabinet dirigé par un auditeur certifié AFAQ AFNOR."
+  }
+}

@@ -1,0 +1,510 @@
+import { config, collection, fields, singleton } from "@keystatic/core";
+
+/**
+ * CMS Keystatic - interface d'édition à /keystatic
+ *
+ * Le contenu est stocké en fichiers JSON dans /content, versionnés avec le code.
+ * Pas de base de données, pas de service externe, pas de compte à créer.
+ *
+ * Périmètre d'édition côté client (Q36) : formations et actualités, plus les
+ * chiffres clés du site. Le reste (normes, services) reste géré par nous.
+ *
+ * Deux modes de stockage, choisis par l'environnement :
+ *
+ * — Sans `KEYSTATIC_GITHUB_REPO`, l'édition écrit dans les fichiers locaux.
+ *   C'est le mode de développement, et celui des aperçus partagés.
+ *
+ * — Avec, l'édition passe par l'API GitHub : chaque enregistrement devient un
+ *   commit, l'hébergeur reconstruit, la modification est en ligne. C'est le
+ *   mode de production.
+ *
+ * Le choix se fait sur une variable plutôt que sur `NODE_ENV` : un aperçu local
+ * lancé en mode production ne doit pas se mettre à écrire dans le dépôt du
+ * client. Rien ne bascule tant que la variable n'est pas posée chez l'hébergeur.
+ *
+ * La lecture, elle, ne change pas : le contenu est déployé avec le code, et
+ * `createReader` le lit sur le disque du serveur dans les deux cas.
+ */
+
+const DEPOT = process.env.KEYSTATIC_GITHUB_REPO as
+  | `${string}/${string}`
+  | undefined;
+
+const seo = fields.object(
+  {
+    metaTitle: fields.text({
+      label: "Titre SEO",
+      description: "60 caractères maximum. Apparaît dans les résultats Google.",
+      validation: { length: { max: 70 } },
+    }),
+    metaDescription: fields.text({
+      label: "Description SEO",
+      description: "155 caractères maximum.",
+      multiline: true,
+      validation: { length: { max: 170 } },
+    }),
+  },
+  { label: "Référencement" },
+);
+
+export default config({
+  storage: DEPOT ? { kind: "github", repo: DEPOT } : { kind: "local" },
+
+  ui: {
+    brand: { name: "Dougaz Multi Conseils" },
+    navigation: {
+      Contenus: ["normes", "formations", "sessions", "ressources", "articles"],
+      Réglages: ["parametres"],
+    },
+  },
+
+  collections: {
+    normes: collection({
+      label: "Normes",
+      slugField: "code",
+      path: "content/normes/*",
+      format: { data: "json" },
+      columns: ["code", "intitule"],
+      entryLayout: "form",
+      schema: {
+        code: fields.slug({
+          name: { label: "Code", description: "Ex. « ISO 9001 »." },
+          slug: {
+            label: "Adresse de la page",
+            description: "Ne plus la modifier une fois la page en ligne.",
+          },
+        }),
+        intitule: fields.text({
+          label: "Intitulé",
+          description: "Ex. « Management de la qualité ».",
+          validation: { isRequired: true },
+        }),
+        titre: fields.text({
+          label: "Titre de la page (H1)",
+          description:
+            "Doit contenir la norme et « Tunisie ». Ex. « Certification ISO 9001 en Tunisie : accompagnement ».",
+          validation: { isRequired: true },
+        }),
+        accroche: fields.text({
+          label: "Accroche",
+          description:
+            "60 à 80 mots. Répond immédiatement à la question du visiteur - surtout pas « Bienvenue sur notre site ».",
+          multiline: true,
+        }),
+        resume: fields.text({
+          label: "Résumé court",
+          description: "Une phrase, affichée dans la grille des normes.",
+          multiline: true,
+        }),
+        definition: fields.text({
+          label: "Qu'est-ce que cette norme ?",
+          description: "2 à 3 phrases factuelles. C'est le passage que les moteurs et les IA citent.",
+          multiline: true,
+        }),
+        pourQui: fields.text({
+          label: "Qui est concerné en Tunisie ?",
+          multiline: true,
+        }),
+        secteurs: fields.array(fields.text({ label: "Secteur" }), {
+          label: "Secteurs concernés",
+          itemLabel: (p) => p.value || "Secteur",
+        }),
+        benefices: fields.array(fields.text({ label: "Bénéfice" }), {
+          label: "Ce que la certification apporte",
+          description: "Des faits concrets, pas des adjectifs.",
+          itemLabel: (p) => p.value || "Bénéfice",
+        }),
+        demarche: fields.array(
+          fields.object({
+            etape: fields.text({ label: "Étape" }),
+            description: fields.text({ label: "Ce qui se passe", multiline: true }),
+            duree: fields.text({ label: "Durée indicative" }),
+          }),
+          {
+            label: "Notre démarche",
+            description: "Chaque étape avec sa durée. Répond à l'objection n°1 des clients : le délai.",
+            itemLabel: (p) => p.fields.etape.value || "Étape",
+          },
+        ),
+        dureeIndicative: fields.text({
+          label: "Durée totale indicative",
+          description: "Ex. « 6 à 9 mois ». Aucun concurrent ne répond à cette question.",
+        }),
+        coutIndicatif: fields.text({
+          label: "Coût indicatif",
+          description: "Laisser vide si vous ne souhaitez pas communiquer de fourchette.",
+        }),
+        financements: fields.text({
+          label: "Financements et programmes d'appui",
+          description:
+            "⚠️ Ne rien publier qui n'ait été vérifié. Laisser vide masque la section.",
+          multiline: true,
+        }),
+        faq: fields.array(
+          fields.object({
+            question: fields.text({ label: "Question" }),
+            reponse: fields.text({ label: "Réponse", multiline: true }),
+          }),
+          {
+            label: "Questions fréquentes",
+            description:
+              "5 à 8 vraies questions de clients. Format le plus repris par les réponses des IA.",
+            itemLabel: (p) => p.fields.question.value || "Question",
+          },
+        ),
+        formationsLiees: fields.array(fields.text({ label: "Identifiant" }), {
+          label: "Formations associées",
+          description: "Identifiants (slugs) des formations à proposer.",
+          itemLabel: (p) => p.value || "Formation",
+        }),
+        phare: fields.checkbox({
+          label: "Expertise rare",
+          description: "Norme peu couverte par la concurrence - mise en avant.",
+          defaultValue: false,
+        }),
+        brouillon: fields.checkbox({
+          label: "Brouillon",
+          description:
+            "Coché : la page affiche un bandeau « contenu à rédiger » et n'est pas indexable.",
+          defaultValue: true,
+        }),
+        ordre: fields.integer({ label: "Ordre d'affichage", defaultValue: 100 }),
+        // Étagère 3D de la page Normes. Choix fermé plutôt que sélecteur libre :
+        // chaque reliure est un couple fond + encre déjà vérifié en contraste.
+        // Un vert clair choisi librement rendrait le titre illisible.
+        reliure: fields.select({
+          label: "Couleur du livre (étagère 3D)",
+          description:
+            "Couleur de la reliure sur la page Normes. « Automatique » met les expertises rares en vert et alterne les autres.",
+          options: [
+            { label: "Automatique", value: "auto" },
+            { label: "Vert DMC", value: "phare" },
+            { label: "Bleu encre", value: "encre" },
+            { label: "Ivoire", value: "ivoire" },
+          ],
+          defaultValue: "auto",
+        }),
+        seo,
+      },
+    }),
+
+    formations: collection({
+      label: "Formations",
+      slugField: "titreCourt",
+      path: "content/formations/*",
+      format: { data: "json" },
+      columns: ["titreCourt", "domaine", "dureeJours"],
+      entryLayout: "form",
+      schema: {
+        titreCourt: fields.slug({
+          name: {
+            label: "Titre court",
+            description: "Affiché dans le catalogue. Ex. « ISO 9001 - mise en œuvre ».",
+          },
+          slug: {
+            label: "Adresse de la page",
+            description: "Ne plus la modifier une fois la page en ligne.",
+          },
+        }),
+        titre: fields.text({
+          label: "Titre complet",
+          description: "Titre affiché en haut de la fiche (H1).",
+          validation: { isRequired: true },
+        }),
+        domaine: fields.select({
+          label: "Domaine",
+          options: [
+            { label: "Qualité", value: "Qualité" },
+            { label: "Environnement", value: "Environnement" },
+            { label: "Santé & sécurité", value: "Santé & sécurité" },
+            { label: "Agroalimentaire", value: "Agroalimentaire" },
+            { label: "Énergie", value: "Énergie" },
+            { label: "Cosmétique", value: "Cosmétique" },
+            { label: "Relation client", value: "Relation client" },
+            { label: "Conformité", value: "Conformité" },
+            { label: "RSE", value: "RSE" },
+            { label: "Audit", value: "Audit" },
+            { label: "Outils qualité", value: "Outils qualité" },
+          ],
+          defaultValue: "Qualité",
+        }),
+        resume: fields.text({
+          label: "Résumé",
+          description: "Une à deux phrases. Affiché dans le catalogue.",
+          multiline: true,
+          validation: { isRequired: true },
+        }),
+        dureeJours: fields.integer({
+          label: "Durée (jours)",
+          validation: { isRequired: true, min: 1, max: 20 },
+        }),
+        dureeHeures: fields.integer({
+          label: "Durée (heures)",
+          validation: { isRequired: true, min: 1, max: 200 },
+        }),
+        objectifs: fields.array(fields.text({ label: "Objectif" }), {
+          label: "Objectifs pédagogiques",
+          itemLabel: (p) => p.value || "Objectif",
+        }),
+        public: fields.array(fields.text({ label: "Public" }), {
+          label: "Public concerné",
+          itemLabel: (p) => p.value || "Public",
+        }),
+        prerequis: fields.text({
+          label: "Prérequis",
+          multiline: true,
+        }),
+        programme: fields.array(fields.text({ label: "Module" }), {
+          label: "Programme détaillé",
+          description: "Un module par ligne, dans l'ordre.",
+          itemLabel: (p) => p.value || "Module",
+        }),
+        modalites: fields.multiselect({
+          label: "Modalités",
+          options: [
+            { label: "Inter-entreprises", value: "inter" },
+            { label: "Intra-entreprise", value: "intra" },
+            { label: "Sur mesure", value: "sur-mesure" },
+          ],
+          defaultValue: ["inter", "intra", "sur-mesure"],
+        }),
+        attestation: fields.text({
+          label: "Sanction de la formation",
+          multiline: true,
+        }),
+        /** Déclinaison par référentiel - remplace 8 pages distinctes par un sélecteur */
+        referentiels: fields.array(
+          fields.object({
+            code: fields.text({ label: "Référentiel", description: "Ex. ISO 9001" }),
+            specificite: fields.text({
+              label: "Ce qui change pour ce référentiel",
+              multiline: true,
+            }),
+          }),
+          {
+            label: "Référentiels au choix",
+            description:
+              "À remplir uniquement pour les formations déclinables (ex. auditeur interne). Un sélecteur apparaît alors sur la fiche.",
+            itemLabel: (p) => p.fields.code.value || "Référentiel",
+          },
+        ),
+        normeLiee: fields.object(
+          {
+            code: fields.text({ label: "Code de la norme" }),
+            href: fields.text({ label: "Lien vers la page norme" }),
+            label: fields.text({ label: "Libellé du lien" }),
+          },
+          {
+            label: "Passerelle vers le conseil",
+            description:
+              "Encadré de fin de fiche qui renvoie vers l'accompagnement. C'est ce qui transforme une formation en piste commerciale.",
+          },
+        ),
+        formationsLiees: fields.array(fields.text({ label: "Identifiant" }), {
+          label: "Formations liées",
+          description: "Identifiants (slugs) des formations à suggérer.",
+          itemLabel: (p) => p.value || "Formation",
+        }),
+        phare: fields.checkbox({
+          label: "Expertise rare",
+          description: "Met la formation en avant sur la page d'accueil.",
+          defaultValue: false,
+        }),
+        prix: fields.number({
+          label: "Tarif HT (TND)",
+          description:
+            "Laisser vide pour ne pas afficher de prix - c'est le choix actuel. Renseigner cette valeur suffit à l'afficher sur la fiche.",
+        }),
+        ordre: fields.integer({
+          label: "Ordre d'affichage",
+          defaultValue: 100,
+        }),
+        seo,
+      },
+    }),
+
+    /**
+     * Planificateur de sessions.
+     *
+     * C'est ce qui déclenche l'inscription en ligne : tant qu'aucune session
+     * ouverte n'existe pour une formation, sa fiche propose « Demander cette
+     * formation » (intra ou sur mesure). Dès qu'une session est publiée ici,
+     * un bouton « S'inscrire » et le tableau des dates apparaissent.
+     *
+     * Rien d'autre à faire côté technique : créer la session suffit.
+     */
+    sessions: collection({
+      label: "Sessions planifiées",
+      slugField: "reference",
+      path: "content/sessions/*",
+      format: { data: "json" },
+      columns: ["reference", "dateDebut", "statut"],
+      entryLayout: "form",
+      schema: {
+        reference: fields.slug({
+          name: {
+            label: "Référence",
+            description: "Ex. « ISO 9001 - mars 2026 ». Sert de repère interne.",
+          },
+          slug: { label: "Identifiant" },
+        }),
+        formation: fields.relationship({
+          label: "Formation",
+          collection: "formations",
+          description: "La formation concernée par cette session.",
+          validation: { isRequired: true },
+        }),
+        dateDebut: fields.date({
+          label: "Date de début",
+          validation: { isRequired: true },
+        }),
+        dateFin: fields.date({ label: "Date de fin" }),
+        lieu: fields.text({
+          label: "Lieu",
+          description: "Ex. « Tunis » ou « Classe virtuelle ».",
+        }),
+        modalite: fields.select({
+          label: "Modalité",
+          options: [
+            { label: "Inter-entreprises (présentiel)", value: "inter" },
+            { label: "Classe virtuelle", value: "distanciel" },
+          ],
+          defaultValue: "inter",
+        }),
+        placesTotal: fields.integer({
+          label: "Nombre de places",
+          defaultValue: 12,
+        }),
+        placesRestantes: fields.integer({
+          label: "Places restantes",
+          description: "Mettre à 0 pour afficher « complet ».",
+          defaultValue: 12,
+        }),
+        statut: fields.select({
+          label: "Statut",
+          options: [
+            { label: "Ouverte aux inscriptions", value: "ouverte" },
+            { label: "Session confirmée", value: "confirmee" },
+            { label: "Complète", value: "complete" },
+            { label: "Annulée", value: "annulee" },
+          ],
+          defaultValue: "ouverte",
+        }),
+        prix: fields.number({
+          label: "Tarif HT (TND)",
+          description: "Laisser vide pour ne pas afficher de prix.",
+        }),
+      },
+    }),
+
+    /**
+     * Guides de fond, distincts des actualités : contenu evergreen, long,
+     * qui se fait citer et lier. C'est le pilier SEO du plan (doc 07 §2.3) - * les actualités, elles, se périment.
+     */
+    ressources: collection({
+      label: "Ressources",
+      slugField: "titre",
+      path: "content/ressources/*",
+      format: { contentField: "corps" },
+      columns: ["titre", "type"],
+      schema: {
+        titre: fields.slug({
+          name: { label: "Titre" },
+          slug: { label: "Adresse de la page" },
+        }),
+        type: fields.select({
+          label: "Type",
+          options: [
+            { label: "Guide complet", value: "guide" },
+            { label: "Dossier", value: "dossier" },
+            { label: "Fiche pratique", value: "fiche" },
+          ],
+          defaultValue: "guide",
+        }),
+        chapo: fields.text({
+          label: "Chapô",
+          description: "Deux à trois phrases. Affiché dans la liste et sous le titre.",
+          multiline: true,
+        }),
+        dateMaj: fields.date({
+          label: "Dernière mise à jour",
+          defaultValue: { kind: "today" },
+        }),
+        tempsLecture: fields.integer({
+          label: "Temps de lecture (minutes)",
+          defaultValue: 8,
+        }),
+        normesLiees: fields.array(fields.text({ label: "Identifiant de norme" }), {
+          label: "Normes concernées",
+          description: "Identifiants (slugs) des pages normes à relier.",
+          itemLabel: (p) => p.value || "Norme",
+        }),
+        corps: fields.mdx({ label: "Contenu" }),
+        aLaUne: fields.checkbox({
+          label: "Mettre en avant",
+          description: "Affiche la ressource en tête du hub.",
+          defaultValue: false,
+        }),
+        seo,
+      },
+    }),
+
+    articles: collection({
+      label: "Actualités",
+      slugField: "titre",
+      path: "content/articles/*",
+      format: { contentField: "corps" },
+      columns: ["titre", "date"],
+      schema: {
+        titre: fields.slug({ name: { label: "Titre" } }),
+        date: fields.date({
+          label: "Date de publication",
+          defaultValue: { kind: "today" },
+        }),
+        chapo: fields.text({
+          label: "Chapô",
+          description: "Résumé affiché dans la liste des actualités.",
+          multiline: true,
+        }),
+        categorie: fields.select({
+          label: "Catégorie",
+          options: [
+            { label: "Veille normative", value: "veille" },
+            { label: "Vie du cabinet", value: "cabinet" },
+            { label: "Formation", value: "formation" },
+            { label: "Certification client", value: "certification" },
+          ],
+          defaultValue: "veille",
+        }),
+        corps: fields.mdx({ label: "Contenu" }),
+        seo,
+      },
+    }),
+  },
+
+  singletons: {
+    parametres: singleton({
+      label: "Chiffres clés & coordonnées",
+      path: "content/parametres",
+      format: { data: "json" },
+      schema: {
+        anneeCreation: fields.text({ label: "Année de création", defaultValue: "2009" }),
+        nbClients: fields.text({
+          label: "Organisations accompagnées",
+          defaultValue: "100+",
+        }),
+        nbCertifications: fields.text({
+          label: "Certifications obtenues",
+          description: "À renseigner - chiffre manquant. Laisser vide masque le compteur.",
+        }),
+        nbPersonnesFormees: fields.text({
+          label: "Personnes formées",
+          description: "À renseigner - chiffre manquant. Laisser vide masque le compteur.",
+        }),
+        telephone: fields.text({ label: "Téléphone", defaultValue: "+216 28 701 729" }),
+        email: fields.text({ label: "Email" }),
+        adresse: fields.text({ label: "Adresse", multiline: true }),
+      },
+    }),
+  },
+});

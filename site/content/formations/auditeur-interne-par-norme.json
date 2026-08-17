@@ -1,0 +1,80 @@
+{
+  "titreCourt": "Auditeur interne - déclinaison par norme",
+  "titre": "Auditeur interne : module d'application à un référentiel",
+  "domaine": "Audit",
+  "resume": "Appliquer la méthode d'audit ISO 19011 à un référentiel précis : exigences spécifiques, pièges d'audit et preuves attendues.",
+  "dureeJours": 2,
+  "dureeHeures": 14,
+  "objectifs": [
+    "Transposer la méthode d'audit générique au référentiel choisi",
+    "Identifier les exigences les plus fréquemment mal auditées",
+    "Construire un guide d'entretien propre au référentiel",
+    "Reconnaître les preuves recevables et les écarts typiques",
+    "Auditer un processus complet en situation"
+  ],
+  "public": [
+    "Auditeurs internes déjà formés à la méthode ISO 19011",
+    "Responsables qualité et QSE",
+    "Pilotes de processus"
+  ],
+  "prerequis": "Avoir suivi la formation « Auditeur interne des systèmes de management (ISO 19011) » ou disposer d'une expérience d'audit équivalente.",
+  "programme": [
+    "Rappel de la méthode d'audit ISO 19011 et de ses étapes",
+    "Lecture auditable du référentiel choisi : ce que l'auditeur doit chercher",
+    "Exigences les plus souvent mal comprises ou mal auditées",
+    "Construction du guide d'entretien spécifique au référentiel",
+    "Preuves recevables : documents, enregistrements, observations, entretiens",
+    "Écarts typiques rencontrés sur ce référentiel et leur formulation",
+    "Mise en situation : audit d'un processus complet",
+    "Restitution, rapport et suivi des actions correctives"
+  ],
+  "modalites": ["inter", "intra", "sur-mesure"],
+  "attestation": "Attestation d'auditeur interne délivrée par DMC, centre de formation certifié.",
+  "referentiels": [
+    {
+      "code": "ISO 9001",
+      "specificite": "Audit de l'approche processus, de la maîtrise des risques et opportunités, et de l'efficacité des actions correctives. Attention à la confusion fréquente entre procédure documentée et preuve d'efficacité."
+    },
+    {
+      "code": "ISO 14001",
+      "specificite": "Audit de l'analyse environnementale et de la cotation de significativité, de la veille réglementaire et de l'évaluation de conformité, et de la préparation aux situations d'urgence."
+    },
+    {
+      "code": "ISO 45001",
+      "specificite": "Audit de l'identification des dangers, de la maîtrise des risques, et surtout de la consultation et de la participation effective des travailleurs - exigence souvent traitée de façon formelle."
+    },
+    {
+      "code": "ISO 22000",
+      "specificite": "Audit des programmes prérequis, de la validation et de la vérification du plan HACCP, de la traçabilité et des dispositifs de retrait-rappel."
+    },
+    {
+      "code": "ISO 50001",
+      "specificite": "Audit de la revue énergétique, de la pertinence des indicateurs de performance énergétique et de la cohérence de la situation énergétique de référence."
+    },
+    {
+      "code": "ISO 22716",
+      "specificite": "Audit des bonnes pratiques de fabrication : zonage et flux, documentation de lot, libération des produits finis, gestion des hors spécifications."
+    },
+    {
+      "code": "ISO 37001",
+      "specificite": "Audit de la cartographie des risques de corruption, de la diligence raisonnable sur les tiers et du fonctionnement réel du dispositif d'alerte."
+    },
+    {
+      "code": "ISO 18295",
+      "specificite": "Audit des engagements de service, des indicateurs d'accessibilité et de résolution, et du traitement des réclamations clients."
+    }
+  ],
+  "normeLiee": {
+    "code": "Audit",
+    "href": "/services/audit",
+    "label": "Audits à blanc et audits internes externalisés"
+  },
+  "formationsLiees": ["auditeur-interne-iso-19011", "auditeur-interne-qse"],
+  "phare": false,
+  "prix": null,
+  "ordre": 105,
+  "seo": {
+    "metaTitle": "Formation auditeur interne par norme ISO en Tunisie | DMC",
+    "metaDescription": "Module de 2 jours d'application de la méthode d'audit ISO 19011 au référentiel de votre choix : ISO 9001, 14001, 45001, 22000, 50001, 22716, 37001 ou 18295."
+  }
+}

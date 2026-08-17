@@ -1,0 +1,56 @@
+{
+  "titreCourt": "ISO 45001 - mise en œuvre",
+  "titre": "Mettre en œuvre un système de management de la santé et sécurité au travail ISO 45001",
+  "domaine": "Santé & sécurité",
+  "resume": "Évaluer les risques professionnels, organiser la participation des travailleurs et construire un système SST conforme à l'ISO 45001.",
+  "dureeJours": 3,
+  "dureeHeures": 21,
+  "objectifs": [
+    "Maîtriser les exigences de l'ISO 45001",
+    "Identifier les dangers et évaluer les risques professionnels",
+    "Organiser la consultation et la participation des travailleurs",
+    "Maîtriser les obligations réglementaires SST tunisiennes",
+    "Préparer la certification"
+  ],
+  "public": [
+    "Responsables SST et HSE",
+    "Membres de comité de santé et sécurité",
+    "Encadrement de production"
+  ],
+  "prerequis": "Aucun.",
+  "programme": [
+    "Enjeux SST et logique de l'ISO 45001 · structure HLS",
+    "Contexte, parties intéressées, périmètre",
+    "Consultation et participation des travailleurs - spécificité forte de l'ISO 45001",
+    "Identification des dangers, évaluation et maîtrise des risques",
+    "Obligations légales SST en Tunisie et veille",
+    "Objectifs SST et planification",
+    "Maîtrise opérationnelle, gestion du changement, sous-traitance et achats",
+    "Préparation et réponse aux situations d'urgence",
+    "Surveillance, incidents, non-conformités, actions correctives",
+    "Audit interne, revue de direction, amélioration"
+  ],
+  "modalites": [
+    "inter",
+    "intra",
+    "sur-mesure"
+  ],
+  "attestation": "Attestation de formation délivrée par DMC, centre de formation certifié.",
+  "referentiels": [],
+  "normeLiee": {
+    "code": "ISO 45001",
+    "href": "/normes/iso-45001",
+    "label": "Accompagnement à la certification ISO 45001"
+  },
+  "formationsLiees": [
+    "iso-9001-mise-en-oeuvre",
+    "auditeur-interne-qse"
+  ],
+  "phare": false,
+  "prix": null,
+  "ordre": 50,
+  "seo": {
+    "metaTitle": "Formation ISO 45001 en Tunisie - santé et sécurité au travail | DMC",
+    "metaDescription": "Formation de 3 jours à l'ISO 45001 : évaluation des risques professionnels, participation des travailleurs, conformité réglementaire, certification."
+  }
+}

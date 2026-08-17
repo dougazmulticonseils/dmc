@@ -1,0 +1,56 @@
+{
+  "titreCourt": "ISO 50001 - mise en œuvre",
+  "titre": "Mettre en œuvre un système de management de l'énergie ISO 50001",
+  "domaine": "Énergie",
+  "resume": "Réaliser une revue énergétique, construire des indicateurs de performance et piloter un système de management de l'énergie.",
+  "dureeJours": 3,
+  "dureeHeures": 21,
+  "objectifs": [
+    "Comprendre les exigences de l'ISO 50001",
+    "Réaliser une revue énergétique",
+    "Définir des IPÉ et des situations énergétiques de référence",
+    "Construire un plan d'actions de performance énergétique",
+    "Articuler la démarche avec les dispositifs tunisiens de maîtrise de l'énergie"
+  ],
+  "public": [
+    "Responsables énergie",
+    "Responsables maintenance et utilités",
+    "Responsables techniques",
+    "Responsables RSE"
+  ],
+  "prerequis": "Notions techniques en énergie ou en process industriel recommandées.",
+  "programme": [
+    "Enjeux de la performance énergétique · logique de l'ISO 50001",
+    "Contexte, périmètre, équipe énergie",
+    "Revue énergétique : usages significatifs, consommations, facteurs pertinents",
+    "Indicateurs de performance énergétique (IPÉ) et situation énergétique de référence (SÉR)",
+    "Objectifs, cibles et plans d'actions",
+    "Conception, achats et maîtrise opérationnelle",
+    "Surveillance, mesurage, analyse",
+    "Audit interne, revue de direction, amélioration",
+    "Cas pratique : construire un IPÉ exploitable"
+  ],
+  "modalites": [
+    "inter",
+    "intra",
+    "sur-mesure"
+  ],
+  "attestation": "Attestation de formation délivrée par DMC, centre de formation certifié.",
+  "referentiels": [],
+  "normeLiee": {
+    "code": "ISO 50001",
+    "href": "/normes/iso-50001",
+    "label": "Accompagnement à la certification ISO 50001"
+  },
+  "formationsLiees": [
+    "iso-14001-mise-en-oeuvre",
+    "auditeur-interne-iso-19011"
+  ],
+  "phare": false,
+  "prix": null,
+  "ordre": 30,
+  "seo": {
+    "metaTitle": "Formation ISO 50001 en Tunisie - management de l'énergie | DMC",
+    "metaDescription": "Formation de 3 jours à l'ISO 50001 : revue énergétique, indicateurs de performance énergétique, plan d'actions, certification."
+  }
+}

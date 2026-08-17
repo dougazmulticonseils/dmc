@@ -1,0 +1,51 @@
+{
+  "titreCourt": "Nouveautés ISO 14001:2026",
+  "titre": "Les nouveautés de l'ISO 14001 version 2026",
+  "domaine": "Environnement",
+  "resume": "Comprendre les évolutions de la révision 2026 de l'ISO 14001 et planifier sa transition. Proposée en pack avec l'ISO 9001:2026.",
+  "dureeJours": 1,
+  "dureeHeures": 7,
+  "objectifs": [
+    "Identifier les évolutions de la révision 2026",
+    "Mesurer leur impact sur un SME existant",
+    "Construire un plan de transition",
+    "Anticiper les attentes des auditeurs de certification"
+  ],
+  "public": [
+    "Organisations déjà certifiées ISO 14001",
+    "Responsables environnement et QSE",
+    "Auditeurs internes"
+  ],
+  "prerequis": "Connaissance de l'ISO 14001 en vigueur.",
+  "programme": [
+    "Contexte et calendrier de la révision · période de transition",
+    "Ce qui ne change pas : structure HLS, analyse environnementale, conformité",
+    "Les évolutions majeures et leur portée pratique",
+    "Impacts sur la documentation, les processus et les indicateurs existants",
+    "Construire son plan de transition",
+    "Ce que les auditeurs de certification vont regarder"
+  ],
+  "modalites": [
+    "inter",
+    "intra",
+    "sur-mesure"
+  ],
+  "attestation": "Attestation de formation délivrée par DMC, centre de formation certifié.",
+  "referentiels": [],
+  "normeLiee": {
+    "code": "ISO 14001",
+    "href": "/normes/iso-14001",
+    "label": "Accompagnement à la transition ISO 14001:2026"
+  },
+  "formationsLiees": [
+    "nouveautes-iso-9001-2026",
+    "iso-14001-mise-en-oeuvre"
+  ],
+  "phare": false,
+  "prix": null,
+  "ordre": 130,
+  "seo": {
+    "metaTitle": "Formation transition ISO 14001 version 2026 en Tunisie | DMC",
+    "metaDescription": "Formation d'une journée sur les nouveautés de l'ISO 14001:2026 : évolutions, impacts, plan de transition. Pack possible avec l'ISO 9001:2026."
+  }
+}

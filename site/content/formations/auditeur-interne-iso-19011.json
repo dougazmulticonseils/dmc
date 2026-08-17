@@ -1,0 +1,56 @@
+{
+  "titreCourt": "Auditeur interne ISO 19011",
+  "titre": "Auditeur interne des systèmes de management (ISO 19011)",
+  "domaine": "Audit",
+  "resume": "Préparer, conduire et restituer un audit interne selon l'ISO 19011, avec mises en situation.",
+  "dureeJours": 3,
+  "dureeHeures": 21,
+  "objectifs": [
+    "Maîtriser les principes et le vocabulaire de l'audit selon l'ISO 19011",
+    "Programmer et préparer un audit interne",
+    "Conduire un entretien d'audit",
+    "Formuler des constats et des écarts recevables",
+    "Rédiger un rapport d'audit exploitable",
+    "Suivre les actions correctives"
+  ],
+  "public": [
+    "Futurs auditeurs internes",
+    "Responsables qualité et QSE",
+    "Pilotes de processus",
+    "Encadrement"
+  ],
+  "prerequis": "Connaissance préalable de la norme auditée (une formation de la famille « mise en œuvre », ou une expérience équivalente).",
+  "programme": [
+    "Principes de l'audit · terminologie ISO 19011 · types d'audit (interne, fournisseur, certification)",
+    "Programme d'audit : planification annuelle, compétences, indépendance",
+    "Préparation : revue documentaire, plan d'audit, guide d'entretien",
+    "Conduite de l'audit : réunion d'ouverture, techniques de questionnement, recueil de preuves, gestion des situations difficiles",
+    "Constats : conformité, écart majeur, écart mineur, piste d'amélioration - savoir formuler un écart",
+    "Réunion de clôture et rapport d'audit",
+    "Suivi des actions correctives et clôture",
+    "Jeux de rôle et mises en situation"
+  ],
+  "modalites": [
+    "inter",
+    "intra",
+    "sur-mesure"
+  ],
+  "attestation": "Attestation d'auditeur interne délivrée par DMC, centre de formation certifié.",
+  "referentiels": [],
+  "normeLiee": {
+    "code": "Audit",
+    "href": "/services/audit",
+    "label": "Audits à blanc et audits internes externalisés"
+  },
+  "formationsLiees": [
+    "auditeur-interne-qse",
+    "iso-9001-mise-en-oeuvre"
+  ],
+  "phare": false,
+  "prix": null,
+  "ordre": 100,
+  "seo": {
+    "metaTitle": "Formation auditeur interne ISO 19011 en Tunisie | DMC",
+    "metaDescription": "Formation de 3 jours d'auditeur interne selon l'ISO 19011 : préparation, conduite d'entretien, formulation des écarts, rapport. Mises en situation."
+  }
+}

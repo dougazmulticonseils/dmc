@@ -1,0 +1,57 @@
+{
+  "titreCourt": "MRPG - résolution de problèmes",
+  "titre": "Méthode de résolution de problèmes en groupe (MRPG)",
+  "domaine": "Outils qualité",
+  "resume": "Structurer le traitement des problèmes récurrents et animer un groupe de résolution avec les outils classiques de la qualité.",
+  "dureeJours": 2,
+  "dureeHeures": 14,
+  "objectifs": [
+    "Structurer le traitement d'un problème récurrent",
+    "Maîtriser les outils d'analyse causale",
+    "Animer un groupe de résolution",
+    "Sécuriser l'efficacité des actions correctives",
+    "Articuler la méthode avec les exigences d'amélioration des normes ISO"
+  ],
+  "public": [
+    "Animateurs qualité",
+    "Pilotes de processus",
+    "Encadrement de production",
+    "Membres d'équipes d'amélioration continue"
+  ],
+  "prerequis": "Aucun.",
+  "programme": [
+    "Qu'est-ce qu'un problème · problème ponctuel vs récurrent",
+    "Le cycle PDCA appliqué à la résolution de problèmes",
+    "Poser le problème : QQOQCP, indicateurs, périmètre",
+    "Rechercher les causes : brainstorming, 5 Pourquoi, diagramme d'Ishikawa, Pareto",
+    "Vérifier les causes racines par les faits",
+    "Rechercher et choisir les solutions : matrice de décision",
+    "Plan d'actions, mise en œuvre, vérification d'efficacité",
+    "Standardisation et capitalisation",
+    "Animation du groupe : rôles, posture, gestion des désaccords",
+    "Cas pratique complet sur un problème apporté par les participants"
+  ],
+  "modalites": [
+    "inter",
+    "intra",
+    "sur-mesure"
+  ],
+  "attestation": "Attestation de formation délivrée par DMC, centre de formation certifié.",
+  "referentiels": [],
+  "normeLiee": {
+    "code": "ISO 9001",
+    "href": "/normes/iso-9001",
+    "label": "Accompagnement à l'amélioration continue"
+  },
+  "formationsLiees": [
+    "iso-9001-mise-en-oeuvre",
+    "auditeur-interne-iso-19011"
+  ],
+  "phare": false,
+  "prix": null,
+  "ordre": 140,
+  "seo": {
+    "metaTitle": "Formation résolution de problèmes MRPG en Tunisie | DMC",
+    "metaDescription": "Formation de 2 jours à la méthode de résolution de problèmes en groupe : QQOQCP, 5 Pourquoi, Ishikawa, Pareto, animation de groupe."
+  }
+}

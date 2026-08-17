@@ -1,0 +1,35 @@
+# Dépendances et artefacts de compilation
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets. `.env.example` est versionné, les valeurs réelles jamais.
+.env
+.env.local
+.env.*.local
+
+# Demandes reçues en développement : données personnelles, jamais dans le dépôt.
+site/content/_demandes/
+
+# Captures de concurrents (114 Mo) et vidéos de démonstration (35 Mo).
+# Ce sont des livrables d'étude, pas du code. Le dépôt est reconstruit à chaque
+# publication de contenu : l'y inclure ralentirait chaque déploiement.
+# À livrer séparément au client.
+research/
+tools/video/
+tools/_*.mjs
+tools/_capture-*.txt
+
+# Playwright installé localement pour les scripts de recette
+tools/node_modules/
+test-results/
+playwright-report/
+
+# Système
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*

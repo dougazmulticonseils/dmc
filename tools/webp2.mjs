@@ -1,0 +1,11 @@
+﻿import { chromium } from "playwright-core";
+import fs from "node:fs";
+const f = "c:/Users/zenbook/Desktop/Dougaz/research/Content/https___live-resources-e2e-sales.ksb.com_resource_blob_445904_84284ae9a98820c1fbe836f3ac1a30ad_pic-pharma-production-data.webp";
+const b = await chromium.launch({ channel: "msedge", headless: true });
+const p = await (await b.newContext({ viewport: { width: 1100, height: 700 } })).newPage();
+const data = fs.readFileSync(f).toString("base64");
+await p.setContent(`<body style="margin:0;background:#eee;display:flex;align-items:center;justify-content:center;height:700px"><img src="data:image/webp;base64,${data}" style="max-width:1050px;max-height:660px"></body>`);
+await p.waitForTimeout(600);
+console.log(await p.evaluate(() => { const i=document.querySelector("img"); return i.naturalWidth+"x"+i.naturalHeight; }));
+await p.screenshot({ path: "c:/Users/zenbook/Desktop/Dougaz/tools/shots/pharma.png" });
+await b.close();

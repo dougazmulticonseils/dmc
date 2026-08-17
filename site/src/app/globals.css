@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens — docs/08-ui-ux-visual-identity.md §2.3             */
+/*  RÈGLE : le vert clair montre, le vert foncé agit.                  */
+/*  --color-brand-500 (#00BF63) = 2,43:1 sur blanc → JAMAIS de texte   */
+/*  ni de fond de bouton sur blanc. Utiliser brand-700 / brand-800.    */
+/* ------------------------------------------------------------------ */
+@theme {
+  /* Identité */
+  --color-brand-50: #ecfbf3;
+  --color-brand-500: #00bf63; /* VERT DU LOGO — fond de bouton avec texte foncé (6:1) */
+  --color-brand-encre: #04301e; /* texte posé sur le vert du logo */
+  --color-brand-600: #00a455; /* 3,3:1 — bordures, icônes, grand texte */
+  --color-brand-700: #00733c; /* 5,7:1 ✓AA — liens et texte vert sur blanc */
+  --color-brand-800: #005c30; /* 8:1 — hover, focus */
+  --color-brand-900: #004324;
+  --color-brand-300: #7fe8b4; /* 6,1:1 — texte vert sur fond vert foncé */
+
+  /* Ancrage institutionnel */
+  --color-ink-900: #0b2239;
+  --color-ink-700: #16374f;
+  /* ink-500 et ink-300 passent tous deux AA sur blanc : la nuance atténuée ne
+     doit jamais se payer en lisibilité. L'ancien #94A3B8 tombait à 2,6:1. */
+  --color-ink-500: #475569; /* 7,5:1 */
+  /* Calibré pour passer AA aussi sur --color-surface-2, pas seulement sur blanc :
+     sur le gris clair, #64748B retombait à 4,47:1. */
+  --color-ink-300: #5d6c82; /* 5,4:1 sur blanc · 5,1:1 sur surface-2 ✓AA */
+
+  /* Secondaire (issue de la variante dégradé du logo) — jamais dans le logo */
+  --color-teal-600: #079bad;
+
+  /* Surfaces */
+  --color-surface: #ffffff;
+  --color-surface-2: #f6f8fa;
+  /* Gris franc des bandeaux de carte : surface-2 se confondait avec le fond de
+     page et la carte n'avait plus de pied. Encre à 11,3:1 dessus. */
+  --color-surface-3: #e7ecf1;
+  --color-line: #e2e8f0;
+
+  /* États */
+  --color-warning: #b45309;
+  --color-error: #b91c1c;
+
+  /* Typographie — échelle 1.25, base 17px (le français court ~15% plus long) */
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.65;
+  --text-body-lg: 1.1875rem;
+  --text-body-lg--line-height: 1.6;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.3;
+  --text-h2: 2rem;
+  --text-h2--line-height: 1.2;
+  --text-h1: 2.625rem;
+  --text-h1--line-height: 1.15;
+  --text-display: 3.5rem;
+  --text-display--line-height: 1.1;
+
+  /* Rayons */
+  --radius-card: 16px;
+  --radius-bloc: 30px; /* blocs de section encastrés (rythme type BCG) */
+  --radius-btn: 9999px; /* boutons en pilule — affordance nette */
+}
+
+/* Défilement continu du bandeau de logos clients */
+@keyframes defilement {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-surface);
+    color: var(--color-ink-500);
+    font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: var(--text-body);
+    line-height: 1.65;
+  }
+  /* ----------------------------------------------------------------
+     Échelle de graisses — Inter Variable (100→900).
+     C'est elle qui dirige le regard : une seule famille, six niveaux.
+       300  hero et très grands titres  (registre éditorial, cf. BCG / Mistral)
+       600  titres de section h1/h2/h3
+       500  intertitres, libellés, liens mis en avant
+       400  texte courant
+       600  surtitres en capitales (compense la petite taille)
+       700  chiffres clés uniquement
+     Ne jamais dépasser trois graisses dans un même écran.
+     ---------------------------------------------------------------- */
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-ink-900);
+    /* Serif en titrage : le trait des grands cabinets, et personne ne le fait
+       en Tunisie. Les surtitres et libellés restent en Inter. */
+    font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    /* Un serif supporte moins l'approche serrée qu'une grotesque. */
+    letter-spacing: -0.008em;
+    /* Le français aligne des mots longs (« Accompagnement », « Certification »)
+       qui, à 42 px sur un écran de 375 px, débordaient du conteneur. */
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  /* Un élément de grille ne se rétracte pas sous la largeur de son contenu
+     tant qu'on ne lui donne pas min-width: 0. C'est l'autre moitié du
+     débordement horizontal constaté en 375 px. */
+  main :where(article, aside, section) {
+    min-width: 0;
+  }
+  /* Focus visible partout — ne jamais supprimer (doc 08 §3.1) */
+  :focus-visible {
+    outline: 2px solid var(--color-brand-700);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important; /* sinon une animation infinie s'emballe */
+      transition-duration: 0.01ms !important;
+    }
+    /* Le défilement des logos s'arrête net plutôt que de sauter à sa fin */
+    .defilement {
+      animation: none !important;
+    }
+  }
+}
+
+@utility container-page {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* Colonne de texte : 65–75 caractères (doc 08 §2.4) */
+@utility prose-col {
+  max-width: 68ch;
+}

@@ -1,0 +1,150 @@
+import Hero from "@/components/Hero";
+import BandeauPreuve from "@/components/BandeauPreuve";
+import { Bloc, Surtitre, LienPilule } from "@/components/Bloc";
+import BlocExpert from "@/components/BlocExpert";
+import { MosaiqueNormes, CartesFormations } from "@/components/CartesAccueil";
+import { getFormations, getNormes, getParametres } from "@/lib/content";
+
+/**
+ * Photos de séances associées aux fiches. Les normes et formations sans photo
+ * retombent sur un dégradé - aucune carte n'est cassée par une absence.
+ *
+ * ⚠️ Ces photos portent le filigrane d'un client (« Tunisie Transformateurs ») :
+ * accord écrit ou versions propres requis avant mise en ligne (backlog E17-02).
+ */
+const PHOTOS_NORMES: Record<string, string> = {
+  "iso-37001": "/photos/animation-anti-corruption.jpg", // topique : diapositive sur la corruption
+  rse: "/photos/formation-iso-26000.jpg", // topique : diapositive ISO 26000
+  "iso-22716": "/photos/formation-iso-37001.jpg", // générique : salle de formation
+  "iso-18295": "/photos/atelier-normes.jpg", // générique : atelier normes
+};
+
+const PHOTOS_FORMATIONS: Record<string, string> = {
+  "iso-37001-anti-corruption": "/photos/formation-iso-37001.jpg",
+  "iso-26000-rse": "/photos/formation-iso-26000.jpg",
+  // Ligne de conditionnement cosmétique : seule image du site réellement
+  // topique pour les BPF. ⚠️ Provenance ksb.com, droits non acquis (backlog E17-02).
+  "iso-22716-bpf-cosmetiques": "/photos/production-bpf.webp",
+  "iso-18295-relation-client": "/photos/animation-anti-corruption.jpg",
+  "mrpg-resolution-de-problemes": "/photos/atelier-normes.jpg",
+  "auditeur-interne-iso-19011": "/photos/formation-iso-37001.jpg",
+};
+
+/**
+ * Accueil.
+ * Rythme de blocs encastrés repris de BCG : chaque section est une unité arrondie
+ * posée sur le fond de page, avec surtitre, titre, contenu et une action.
+ * Les blocs missions récentes et témoignages du PRD §5.1 attendent les contenus
+ * client (backlog E6).
+ */
+export default async function Home() {
+  const [formations, normes, params] = await Promise.all([
+    getFormations(),
+    getNormes(),
+    getParametres(),
+  ]);
+  const aLaUne = formations.filter((f) => f.phare).slice(0, 3);
+  const normesPhares = normes.filter((n) => n.phare);
+
+  // Les compteurs vides ne s'affichent pas du tout, plutôt qu'un « 00 » (doc 08 §1.5).
+  // Normes et formations sont comptées automatiquement depuis le CMS.
+  // Calculé et non écrit en dur : « 17 ans » deviendrait faux l'an prochain.
+  const annee = Number(params?.anneeCreation);
+  const anciennete = Number.isFinite(annee)
+    ? `+${new Date().getFullYear() - annee}`
+    : null;
+
+  // Le premier de la liste est affiché en dominant dans le hero.
+  const chiffres = [
+    [params?.nbClients, "clients accompagnés"],
+    [anciennete, "ans d'expérience"],
+    [String(normes.length), "normes et référentiels"],
+    [String(formations.length), "formations"],
+    [params?.nbCertifications, "certifications obtenues"],
+    [params?.nbPersonnesFormees, "personnes formées"],
+  ].filter(([n]) => Boolean(n)) as [string, string][];
+
+  return (
+    <div className="bg-surface-2 pb-3 md:pb-5">
+      <Hero chiffres={chiffres} />
+
+      <BandeauPreuve />
+
+      {/* Expertises rares */}
+      {normesPhares.length > 0 && (
+        <Bloc fond="clair">
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <Surtitre>Ce qui nous distingue</Surtitre>
+              <h2 className="text-h2 mb-3">Nos expertises rares</h2>
+              <p className="prose-col">
+                Cosmétiques, relation client, anti-corruption : des référentiels sur
+                lesquels très peu de cabinets tunisiens interviennent.
+              </p>
+            </div>
+            <LienPilule href="/normes">Les {normes.length} référentiels</LienPilule>
+          </div>
+
+          <MosaiqueNormes
+            cartes={normesPhares.slice(0, 3).map((n) => ({
+              surtitre: n.code,
+              titre: n.intitule,
+              resume: n.resume,
+              href: `/normes/${n.slug}`,
+              action: "Découvrir",
+              image: PHOTOS_NORMES[n.slug],
+            }))}
+          />
+        </Bloc>
+      )}
+
+      {/* Bloc expert - le différenciateur. Remplace l'ancien bloc « Notre méthode »,
+          qui faisait doublon avec les pages normes et se sautait à la lecture. */}
+      <Bloc fond="vert">
+        <BlocExpert />
+      </Bloc>
+
+      {/* Formations */}
+      {aLaUne.length > 0 && (
+        <Bloc fond="clair">
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <Surtitre>Formation</Surtitre>
+              <h2 className="text-h2 mb-3">Se former avant de se certifier</h2>
+              <p className="prose-col">
+                {formations.length} formations animées par un consultant-formateur
+                certifié AFAQ AFNOR, du premier contact avec la norme jusqu&apos;à
+                l&apos;audit interne.
+              </p>
+            </div>
+            <LienPilule href="/formations">Le catalogue</LienPilule>
+          </div>
+
+          <CartesFormations
+            cartes={aLaUne.map((f) => ({
+              etiquette: f.domaine,
+              meta: `${f.dureeJours} jour${f.dureeJours > 1 ? "s" : ""} · ${f.dureeHeures} h`,
+              titre: f.titreCourt,
+              href: `/formations/${f.slug}`,
+              image: PHOTOS_FORMATIONS[f.slug],
+            }))}
+          />
+        </Bloc>
+      )}
+
+      {/* Action finale */}
+      <Bloc fond="teinte">
+        <div className="flex flex-wrap items-center justify-between gap-8">
+          <div>
+            <h2 className="text-h2 mb-3">Un projet de certification ?</h2>
+            <p className="max-w-[52ch]">
+              Décrivez-nous votre situation et l&apos;échéance visée. Nous revenons vers
+              vous sous 48 heures ouvrées.
+            </p>
+          </div>
+          <LienPilule href="/devis">Demander un devis</LienPilule>
+        </div>
+      </Bloc>
+    </div>
+  );
+}

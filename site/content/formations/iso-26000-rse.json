@@ -1,0 +1,56 @@
+{
+  "titreCourt": "ISO 26000 - démarche RSE",
+  "titre": "Déployer une démarche de responsabilité sociétale ISO 26000",
+  "domaine": "RSE",
+  "resume": "Structurer une démarche RSE à partir des sept questions centrales de l'ISO 26000 et préparer une évaluation de type ACESIA.",
+  "dureeJours": 2,
+  "dureeHeures": 14,
+  "objectifs": [
+    "Comprendre les 7 questions centrales de l'ISO 26000",
+    "Identifier les parties prenantes et les domaines d'action pertinents",
+    "Construire une démarche RSE structurée",
+    "Préparer une évaluation de type ACESIA",
+    "Communiquer sur sa performance sociétale"
+  ],
+  "public": [
+    "Dirigeants",
+    "Responsables RSE",
+    "Responsables QSE",
+    "Ressources humaines",
+    "Communication"
+  ],
+  "prerequis": "Aucun.",
+  "programme": [
+    "RSE, développement durable, ODD · positionnement de l'ISO 26000",
+    "Les 7 principes de responsabilité sociétale",
+    "Les 7 questions centrales : gouvernance, droits de l'Homme, relations et conditions de travail, environnement, loyauté des pratiques, consommateurs, communautés",
+    "Identification et dialogue avec les parties prenantes",
+    "Détermination de la pertinence et de la priorité des domaines d'action",
+    "Intégration de la RSE dans les processus existants",
+    "Évaluation : référentiels d'évaluation, notation, ACESIA",
+    "Reporting et communication responsable"
+  ],
+  "modalites": [
+    "inter",
+    "intra",
+    "sur-mesure"
+  ],
+  "attestation": "Attestation de formation délivrée par DMC, centre de formation certifié.",
+  "referentiels": [],
+  "normeLiee": {
+    "code": "RSE",
+    "href": "/normes/rse",
+    "label": "Accompagnement à la démarche RSE"
+  },
+  "formationsLiees": [
+    "iso-37001-anti-corruption",
+    "iso-14001-mise-en-oeuvre"
+  ],
+  "phare": false,
+  "prix": null,
+  "ordre": 40,
+  "seo": {
+    "metaTitle": "Formation ISO 26000 en Tunisie - démarche RSE | DMC",
+    "metaDescription": "Formation de 2 jours à l'ISO 26000 : sept questions centrales, parties prenantes, plan d'actions RSE, préparation à une évaluation ACESIA."
+  }
+}

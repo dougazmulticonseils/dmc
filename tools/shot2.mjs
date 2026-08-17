@@ -1,0 +1,13 @@
+﻿import { chromium } from "playwright-core";
+const b = await chromium.launch({ channel: "msedge", headless: true });
+const p = await (await b.newContext({ viewport: { width: 1440, height: 900 }, locale: "fr-FR" })).newPage();
+await p.goto("http://localhost:3000/", { waitUntil: "networkidle" });
+const f = p.locator("footer");
+await f.scrollIntoViewIfNeeded();
+await p.waitForTimeout(800);
+await f.screenshot({ path: "c:/Users/zenbook/Desktop/Dougaz/tools/shots/footer.png" });
+const img = f.locator("img").first();
+console.log("img footer visible :", await img.isVisible());
+console.log("box :", JSON.stringify(await img.boundingBox()));
+console.log("naturalWidth :", await img.evaluate(e => e.naturalWidth));
+await b.close();

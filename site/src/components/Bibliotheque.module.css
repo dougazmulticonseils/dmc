@@ -1,0 +1,444 @@
+/* ------------------------------------------------------------------ */
+/*  Étagère 3D des normes                                              */
+/*                                                                     */
+/*  Géométrie : chaque livre est une boîte en `preserve-3d` de         */
+/*  --e (épaisseur du dos) × --h (hauteur) × --l (largeur de couverture)*/
+/*  Cinq faces suffisent : le dessous n'est jamais visible.            */
+/*                                                                     */
+/*  Repère : le dos fait face au lecteur (z = +l/2), la couverture est */
+/*  la face gauche (x = -e/2). Un rotateY(90deg) du livre ramène donc  */
+/*  la couverture vers le lecteur - c'est tout le geste d'ouverture.   */
+/*                                                                     */
+/*  Deux étages de transformation, et c'est volontaire :               */
+/*    .sortie  translation - le livre quitte le rayon                  */
+/*    .bloc    rotation    - le livre se retourne                      */
+/*  Les enchaîner par des `transition-delay` croisés donne un geste en */
+/*  deux temps (sortir puis tourner, refermer puis ranger) qu'une seule*/
+/*  transformation composée ne sait pas produire.                      */
+/*                                                                     */
+/*  Lumière : rasante, en haut à gauche. Tous les dégradés en          */
+/*  découlent - dos bombé, tranches sombres, ombre portée vers la      */
+/*  droite. Aucun `overflow: hidden` dans les ancêtres : il aplatirait */
+/*  la 3D.                                                             */
+/* ------------------------------------------------------------------ */
+
+.scene {
+  --h: 340px; /* repli : chaque livre reçoit sa propre hauteur du composant */
+  --l: 232px;
+  --ecart: 104px; /* écartement des voisins quand un livre sort */
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 580px;
+  perspective: 1700px;
+  perspective-origin: 50% 42%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.scene:active {
+  cursor: grabbing;
+}
+
+.plateau {
+  transform-style: preserve-3d;
+  transform: rotateX(7deg) rotateY(-11deg);
+  will-change: transform;
+}
+
+.support {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.rangee {
+  display: flex;
+  align-items: flex-end; /* les livres reposent sur la planche, pas centrés */
+  gap: 13px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  transform-style: preserve-3d;
+}
+
+/* ----------------------------- le livre ---------------------------- */
+
+.livre {
+  position: relative;
+  width: var(--e);
+  height: var(--h);
+  transform-style: preserve-3d;
+  transform: translateX(var(--dx, 0px));
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Étage 1 : la sortie du rayon. --dz désaligne légèrement les livres en
+   profondeur, comme sur une étagère réelle où rien n'est jamais affleurant. */
+.sortie {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--dz, 0px)) rotate(var(--incline, 0deg));
+  transition: transform 380ms cubic-bezier(0.34, 0.9, 0.3, 1);
+  transition-delay: 300ms; /* fermeture : on tourne d'abord, on range ensuite */
+  border-radius: 2px;
+  /* Sans quoi le navigateur démarre son propre glisser-déposer de lien dès le
+     premier pixel et coupe le flux de pointermove : l'étagère ne pivotait plus. */
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Étage 2 : le retournement. */
+.bloc {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform 460ms cubic-bezier(0.34, 0.9, 0.3, 1);
+  transition-delay: 0ms;
+}
+
+/* Sorti du rayon : avancé vers le lecteur, redressé, puis retourné. */
+/* Levée volontairement faible : au-delà, le bord bas de la couverture - incliné
+   par la perspective - découvre un coin du livre reculé juste derrière, qui se
+   lit comme une barre sombre en travers de la couverture. */
+.livre[data-actif="true"] .sortie {
+  transform: translate3d(0, -5px, 252px) scale(1.05);
+  transition-delay: 0ms;
+}
+
+.livre[data-actif="true"] .bloc {
+  transform: rotateY(90deg);
+  transition-delay: 300ms; /* ouverture : on sort d'abord, on tourne ensuite */
+}
+
+/* Les autres reculent d'un cran. Sans cet écart, l'arête d'un voisin traverse
+   la couverture sortie : en `preserve-3d`, aucun z-index ne départage deux
+   plans presque coplanaires. */
+.livre[data-recule="true"] .sortie {
+  transform: translateZ(-46px) rotate(var(--incline, 0deg));
+}
+
+/* ----------------------------- les faces --------------------------- */
+
+.face {
+  position: absolute;
+  backface-visibility: hidden;
+  background: var(--fond);
+  color: var(--encre);
+}
+
+/* Dos : face avant de la boîte, seule visible sur l'étagère.
+   Le dégradé horizontal simule un dos bombé - sombre aux deux arêtes, clair
+   au sommet de la courbe. C'est ce qui distingue le plus un livre d'un
+   rectangle coloré. */
+.dos {
+  inset: 0;
+  transform: translateZ(calc(var(--l) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 26px 0 22px;
+  background:
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.34) 0%,
+      rgba(0, 0, 0, 0.12) 9%,
+      rgba(255, 255, 255, 0.13) 34%,
+      rgba(255, 255, 255, 0.05) 58%,
+      rgba(0, 0, 0, 0.14) 84%,
+      rgba(0, 0, 0, 0.36) 100%
+    ),
+    var(--fond);
+}
+
+/* Nerfs : les deux filets en relief d'une reliure cousue. */
+.dos::before,
+.dos::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(0, 0, 0, 0.22);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.dos::before {
+  top: 15px;
+}
+
+.dos::after {
+  bottom: 15px;
+}
+
+.texteDos {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: 100%;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+
+.codeDos {
+  font-weight: 700;
+}
+
+.intituleDos {
+  opacity: 0.78;
+}
+
+/* Chevron repris du repère visuel du bas de dos. */
+.chevron {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.5;
+}
+
+/* Couverture : face gauche de la boîte. Le liseré sombre à gauche est la
+   pliure du mors, là où la couverture rejoint le dos. */
+.couverture {
+  top: 0;
+  left: 50%;
+  width: var(--l);
+  height: var(--h);
+  margin-left: calc(var(--l) / -2);
+  transform: rotateY(-90deg) translateZ(calc(var(--e) / 2));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 26px 24px;
+  background:
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.3) 0%,
+      rgba(0, 0, 0, 0.06) 3.5%,
+      rgba(255, 255, 255, 0.07) 22%,
+      rgba(0, 0, 0, 0.05) 100%
+    ),
+    var(--fond);
+}
+
+.surtitreCouv {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.codeCouv {
+  display: block;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.intituleCouv {
+  display: block;
+  margin-top: 12px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.piedCouv {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+/* Quatrième de couverture : face droite. Visible en permanence au-dessus des
+   voisins plus courts, et non pas seulement en fin de rotation - elle a donc
+   besoin d'un vrai ombrage. La lumière vient de la gauche : ce flanc est le
+   plus sombre du livre. Sans ce dégradé, les dépassements se lisaient comme
+   des aplats découpés posés derrière l'étagère. */
+.dosArriere {
+  top: 0;
+  left: 50%;
+  width: var(--l);
+  height: var(--h);
+  margin-left: calc(var(--l) / -2);
+  transform: rotateY(90deg) translateZ(calc(var(--e) / 2));
+  background:
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.46) 0%,
+      rgba(0, 0, 0, 0.28) 46%,
+      rgba(0, 0, 0, 0.5) 100%
+    ),
+    var(--fond);
+}
+
+/* Tranche : le champ de pages, opposé au dos. Il est en retrait du bord de
+   couverture sur un vrai livre, d'où les deux ombres latérales. */
+.tranche {
+  inset: 0;
+  transform: translateZ(calc(var(--l) / -2)) rotateY(180deg);
+  background:
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.3) 0%,
+      rgba(0, 0, 0, 0) 16%,
+      rgba(0, 0, 0, 0) 84%,
+      rgba(0, 0, 0, 0.3) 100%
+    ),
+    repeating-linear-gradient(
+      to right,
+      #e3ddcf 0px,
+      #e3ddcf 1px,
+      #f7f4ec 1px,
+      #f7f4ec 3px
+    );
+}
+
+/* Dessus : visible parce que la caméra plonge légèrement. */
+.haut {
+  top: 50%;
+  left: 0;
+  width: var(--e);
+  height: var(--l);
+  margin-top: calc(var(--l) / -2);
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2));
+  background:
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.26) 0%,
+      rgba(0, 0, 0, 0) 22%,
+      rgba(0, 0, 0, 0) 78%,
+      rgba(0, 0, 0, 0.26) 100%
+    ),
+    repeating-linear-gradient(
+      to right,
+      #e0dacb 0px,
+      #e0dacb 1px,
+      #f7f4ec 1px,
+      #f7f4ec 3px
+    );
+  filter: brightness(1.03);
+}
+
+/* ------------------------------ ombres ----------------------------- */
+
+/* Ombre portée sur la planche. Couchée dans le plan de l'étagère plutôt que
+   dessinée sous le livre : c'est ce qui la fait fuir en perspective avec le
+   reste de la scène au lieu de coller à l'écran. */
+.ombre {
+  position: absolute;
+  top: 100%;
+  left: -10px;
+  width: calc(var(--e) + 26px);
+  height: calc(var(--l) * 0.92);
+  transform-origin: top center;
+  transform: translateZ(calc(var(--l) / 2)) rotateX(-90deg);
+  background: radial-gradient(
+    ellipse 54% 100% at 54% 0%,
+    rgba(4, 20, 14, 0.55) 0%,
+    rgba(4, 20, 14, 0.18) 38%,
+    rgba(4, 20, 14, 0) 72%
+  );
+  /* Le flou est calculé avant la mise à plat : couchée, l'ombre l'écrase
+     verticalement. Il en faut plus qu'à l'œil pour un rendu doux. */
+  filter: blur(11px);
+  pointer-events: none;
+  transition:
+    transform 380ms cubic-bezier(0.34, 0.9, 0.3, 1),
+    filter 380ms ease,
+    opacity 380ms ease;
+}
+
+/* Le livre sorti s'éloigne de la planche : son ombre s'élargit, se dilue et
+   n'avance que peu. La faire suivre tout le déplacement la sortait de la
+   planche, où elle redevenait une dalle nette flottant dans le vide. */
+.livre[data-actif="true"] .ombre {
+  transform: translateZ(calc(var(--l) / 2 + 64px)) rotateX(-90deg) scale(1.7, 1.25);
+  filter: blur(19px);
+  opacity: 0.3;
+}
+
+/* Les voisins reculés passent sous la couverture sortie : leur ombre y
+   apparaissait en barre nette. Elle s'efface avec eux. */
+.livre[data-recule="true"] .ombre {
+  opacity: 0.45;
+}
+
+/* ------------------------- l'étagère elle-même --------------------- */
+
+.planche {
+  position: absolute;
+  top: 100%;
+  /* Assez large pour rester sous les voisins écartés quand un livre sort. */
+  left: -132px;
+  right: -132px;
+  height: var(--l);
+  transform-origin: top center;
+  transform: translateZ(calc(var(--l) / 2)) rotateX(-90deg);
+  background: linear-gradient(to bottom, #ddd7c9 0%, #cbc4b4 62%, #bfb8a7 100%);
+  box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.18);
+}
+
+.chant {
+  position: absolute;
+  top: 100%;
+  left: -132px;
+  right: -132px;
+  height: 18px;
+  transform: translateZ(calc(var(--l) / 2));
+  background: linear-gradient(to bottom, #d2cbba 0%, #b8b09d 70%, #a49c88 100%);
+  border-radius: 0 0 3px 3px;
+  box-shadow: 0 16px 26px rgba(11, 34, 57, 0.16);
+}
+
+/* ------------------------------ divers ----------------------------- */
+
+/* L'anneau de focus se pose sur les faces, jamais sur le lien.
+   Le lien est un plan au centre de la boîte : une fois le livre pivoté, il est
+   vu de profil et son contour dégénère en un trait qui traverse la couverture.
+   Les faces, elles, sont toujours de plein pied face au lecteur. */
+.sortie:focus-visible {
+  outline: none;
+}
+
+/* L'anneau reprend l'encre de la reliure : par construction elle contraste
+   avec le fond du livre (6:1 sur le vert, blanc sur l'encre, encre sur
+   l'ivoire). Une couleur fixe passait sous le seuil sur l'une des trois. */
+.sortie:focus-visible .dos,
+.sortie:focus-visible .couverture {
+  outline: 3px solid var(--encre);
+  outline-offset: -4px;
+}
+
+.indices {
+  margin-top: 26px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-ink-300);
+}
+
+/* Mouvement réduit : l'étagère reste utilisable, sans animation ni décalage. */
+@media (prefers-reduced-motion: reduce) {
+  .livre,
+  .sortie,
+  .bloc,
+  .ombre {
+    transition: none;
+    transition-delay: 0ms;
+  }
+}

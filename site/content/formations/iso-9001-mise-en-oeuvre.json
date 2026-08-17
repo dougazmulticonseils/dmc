@@ -1,0 +1,58 @@
+{
+  "titreCourt": "ISO 9001 - mise en œuvre",
+  "titre": "Mettre en œuvre un système de management de la qualité ISO 9001",
+  "domaine": "Qualité",
+  "resume": "Comprendre les exigences de l'ISO 9001 et construire un système de management de la qualité prêt pour la certification.",
+  "dureeJours": 3,
+  "dureeHeures": 21,
+  "objectifs": [
+    "Comprendre la structure et la logique de l'ISO 9001",
+    "Identifier les exigences applicables à son organisation",
+    "Construire une cartographie des processus",
+    "Piloter par les risques et les opportunités",
+    "Préparer l'organisation à l'audit de certification"
+  ],
+  "public": [
+    "Responsables qualité",
+    "Animateurs qualité",
+    "Chefs de projet certification",
+    "Membres de la direction"
+  ],
+  "prerequis": "Aucun. Une expérience en entreprise facilite l'appropriation.",
+  "programme": [
+    "Contexte, enjeux et bénéfices d'un SMQ · structure HLS commune aux normes ISO",
+    "Contexte de l'organisme, parties intéressées, domaine d'application",
+    "Leadership, politique qualité, rôles et responsabilités",
+    "Approche processus et cartographie",
+    "Approche par les risques et opportunités",
+    "Support : compétences, documentation, communication",
+    "Réalisation des activités opérationnelles",
+    "Évaluation des performances : indicateurs, audit interne, revue de direction",
+    "Amélioration : non-conformités, actions correctives",
+    "Feuille de route vers la certification · cas pratique fil rouge"
+  ],
+  "modalites": [
+    "inter",
+    "intra",
+    "sur-mesure"
+  ],
+  "attestation": "Attestation de formation délivrée par DMC, centre de formation certifié.",
+  "referentiels": [],
+  "normeLiee": {
+    "code": "ISO 9001",
+    "href": "/normes/iso-9001",
+    "label": "Accompagnement à la certification ISO 9001"
+  },
+  "formationsLiees": [
+    "iso-14001-mise-en-oeuvre",
+    "auditeur-interne-iso-19011",
+    "nouveautes-iso-9001-2026"
+  ],
+  "phare": false,
+  "prix": null,
+  "ordre": 10,
+  "seo": {
+    "metaTitle": "Formation ISO 9001 en Tunisie - mise en œuvre d'un SMQ | DMC",
+    "metaDescription": "Formation de 3 jours à la mise en œuvre de l'ISO 9001 : exigences, cartographie des processus, approche risques, préparation à la certification. Tunis."
+  }
+}

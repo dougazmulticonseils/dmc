@@ -1,0 +1,56 @@
+{
+  "titreCourt": "ISO 14001 - mise en œuvre",
+  "titre": "Mettre en œuvre un système de management environnemental ISO 14001",
+  "domaine": "Environnement",
+  "resume": "Maîtriser l'analyse environnementale et construire un système de management environnemental conforme à l'ISO 14001.",
+  "dureeJours": 3,
+  "dureeHeures": 21,
+  "objectifs": [
+    "Maîtriser les exigences de l'ISO 14001",
+    "Identifier et hiérarchiser les aspects et impacts environnementaux",
+    "Construire un programme de management environnemental",
+    "Intégrer les obligations de conformité réglementaire tunisiennes",
+    "Préparer la certification"
+  ],
+  "public": [
+    "Responsables HSE et environnement",
+    "Responsables QSE",
+    "Ingénieurs process"
+  ],
+  "prerequis": "Aucun. Des notions de réglementation environnementale sont un plus.",
+  "programme": [
+    "Enjeux environnementaux et logique de l'ISO 14001 · structure HLS",
+    "Contexte, parties intéressées, domaine d'application",
+    "Analyse environnementale : aspects, impacts, cotation de significativité",
+    "Obligations de conformité et veille réglementaire",
+    "Risques et opportunités · objectifs environnementaux",
+    "Maîtrise opérationnelle · situations d'urgence",
+    "Surveillance, mesure, évaluation de la conformité",
+    "Audit interne et revue de direction",
+    "Amélioration continue · feuille de route certification"
+  ],
+  "modalites": [
+    "inter",
+    "intra",
+    "sur-mesure"
+  ],
+  "attestation": "Attestation de formation délivrée par DMC, centre de formation certifié.",
+  "referentiels": [],
+  "normeLiee": {
+    "code": "ISO 14001",
+    "href": "/normes/iso-14001",
+    "label": "Accompagnement à la certification ISO 14001"
+  },
+  "formationsLiees": [
+    "iso-9001-mise-en-oeuvre",
+    "nouveautes-iso-14001-2026",
+    "iso-50001-mise-en-oeuvre"
+  ],
+  "phare": false,
+  "prix": null,
+  "ordre": 20,
+  "seo": {
+    "metaTitle": "Formation ISO 14001 en Tunisie - management environnemental | DMC",
+    "metaDescription": "Formation de 3 jours à l'ISO 14001 : analyse environnementale, conformité réglementaire, maîtrise opérationnelle, préparation à la certification."
+  }
+}
