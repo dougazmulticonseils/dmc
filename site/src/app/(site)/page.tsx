@@ -21,6 +21,13 @@ const PHOTOS_NORMES: Record<string, string> = {
   "iso-18295": "/photos/atelier-normes.jpg", // générique : atelier normes
 };
 
+/**
+ * ⚠️ Toute formation pouvant figurer au carrousel doit avoir une entrée ici.
+ * Sans image, la diapositive se réduisait à un aplat noir - défaut visible sur
+ * l'accueil, invisible en recette : la page répondait, la carte existait, elle
+ * était simplement vide. À terme, ce champ a sa place dans le CMS, pour que le
+ * client ne dépende pas de nous en choisissant une formation à mettre en avant.
+ */
 const PHOTOS_FORMATIONS: Record<string, string> = {
   "iso-37001-anti-corruption": "/photos/formation-iso-37001.jpg",
   "iso-26000-rse": "/photos/formation-iso-26000.jpg",
@@ -30,6 +37,16 @@ const PHOTOS_FORMATIONS: Record<string, string> = {
   "iso-18295-relation-client": "/photos/animation-anti-corruption.jpg",
   "mrpg-resolution-de-problemes": "/photos/atelier-normes.jpg",
   "auditeur-interne-iso-19011": "/photos/formation-iso-37001.jpg",
+  // Photographies sous licence Pexels, déjà utilisées sur les fiches normes.
+  "iso-9001-mise-en-oeuvre": "/photos/normes/iso-9001.jpg",
+  "iso-14001-mise-en-oeuvre": "/photos/normes/iso-14001.jpg",
+  "iso-45001-mise-en-oeuvre": "/photos/normes/iso-45001.jpg",
+  "iso-22000-mise-en-oeuvre": "/photos/normes/iso-22000.jpg",
+  "iso-50001-mise-en-oeuvre": "/photos/normes/iso-50001.jpg",
+  "auditeur-interne-par-norme": "/photos/atelier-normes.jpg",
+  "auditeur-interne-qse": "/photos/normes/iso-45001.jpg",
+  "nouveautes-iso-9001-2026": "/photos/normes/iso-9001.jpg",
+  "nouveautes-iso-14001-2026": "/photos/normes/iso-14001.jpg",
 };
 
 /**

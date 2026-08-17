@@ -94,6 +94,32 @@ export default function CarrouselFormations({
     [actif, total, aller],
   );
 
+  /**
+   * Balayage tactile.
+   *
+   * Sans lui, un carrousel sur téléphone n'a aucune commande : il ne reste que
+   * les puces, minuscules sous le pouce, et l'avance automatique qui s'arrête
+   * au bout d'un tour. Le geste est attendu, ne pas le gérer se remarque.
+   *
+   * Le seuil de 45 px et la comparaison avec le déplacement vertical évitent de
+   * changer de diapositive quand l'utilisateur fait simplement défiler la page.
+   */
+  const geste = useRef({ x: 0, y: 0, actif: false });
+
+  const debutGeste = (e: React.PointerEvent) => {
+    geste.current = { x: e.clientX, y: e.clientY, actif: true };
+  };
+
+  const finGeste = (e: React.PointerEvent) => {
+    if (!geste.current.actif) return;
+    geste.current.actif = false;
+    const dx = e.clientX - geste.current.x;
+    const dy = e.clientY - geste.current.y;
+    if (Math.abs(dx) < 45 || Math.abs(dx) <= Math.abs(dy)) return;
+    if (dx < 0) suivant();
+    else precedent();
+  };
+
   if (total === 0) return null;
 
   return (
@@ -128,11 +154,24 @@ export default function CarrouselFormations({
         aria-roledescription="carrousel"
         aria-label="Formations mises en avant"
       >
-        <div className="relative aspect-[16/10] sm:aspect-[21/9]">
+        {/* Grille d'une seule case où toutes les diapositives se superposent.
+            Un rapport d'aspect fixe avec des diapositives en position absolue
+            imposait une hauteur : sur téléphone, le titre et le résumé étaient
+            plus hauts que la carte et débordaient par le haut. Ici la case
+            prend la hauteur de la plus grande, et la mise en page suit le
+            contenu au lieu de le contraindre.
+            `touch-action: pan-y` laisse défiler la page verticalement tout en
+            réservant le balayage horizontal au carrousel. */}
+        <div
+          className="grid touch-pan-y"
+          onPointerDown={debutGeste}
+          onPointerUp={finGeste}
+          onPointerCancel={() => (geste.current.actif = false)}
+        >
           {formations.map((f, i) => (
             <article
               key={f.slug}
-              className="absolute inset-0 transition-opacity duration-700"
+              className="relative col-start-1 row-start-1 min-h-[26rem] transition-opacity duration-700 sm:min-h-0 sm:aspect-[21/9]"
               style={{ opacity: i === actif ? 1 : 0 }}
               aria-hidden={i !== actif}
               // Sans cela, la tabulation entre dans une diapositive invisible
@@ -163,7 +202,9 @@ export default function CarrouselFormations({
                 <p className="mb-2 text-xs font-semibold tracking-[0.14em] text-white/85 uppercase">
                   {f.domaine} &middot; {f.duree}
                 </p>
-                <h3 className="text-h2 mb-3 max-w-[20ch] text-white">
+                {/* Un cran plus petit sur téléphone : à 32 px, un titre de
+                    formation prenait quatre lignes et chassait le reste. */}
+                <h3 className="text-h3 sm:text-h2 mb-3 max-w-[20ch] text-white">
                   <Link href={`/formations/${f.slug}`} className="hover:underline">
                     {f.titre}
                   </Link>
