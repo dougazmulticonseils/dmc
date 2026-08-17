@@ -98,14 +98,25 @@ export function Fleche({ className = "" }: { className?: string }) {
 export function LienPilule({
   href,
   children,
+  clair = false,
 }: {
   href: string;
   children: React.ReactNode;
+  /**
+   * Sur fond sombre ou vert. Le vert foncé du bouton se confondait avec la
+   * bande verte : l'action principale de la page devenait invisible. Le vert
+   * du logo avec du texte encre s'en détache, et mesure 6:1.
+   */
+  clair?: boolean;
 }) {
   return (
     <Link
       href={href}
-      className="group inline-flex shrink-0 items-center gap-2.5 rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-800"
+      className={`group inline-flex shrink-0 items-center gap-2.5 rounded-full px-5 py-2.5 text-sm font-semibold transition ${
+        clair
+          ? "bg-brand-500 text-brand-encre hover:bg-brand-300"
+          : "bg-brand-700 text-white hover:bg-brand-800"
+      }`}
     >
       {children}
       <Fleche />

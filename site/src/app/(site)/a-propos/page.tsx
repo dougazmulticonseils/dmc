@@ -96,11 +96,13 @@ export default async function AProposPage() {
         <Bloc fond="teinte">
           <Surtitre>Nos partenaires</Surtitre>
           <h2 className="text-h2 mb-3 max-w-[26ch]">
-            Des indépendants mobilisés selon le besoin
+            Des expertises complémentaires
           </h2>
           <p className="prose-col mb-10">
-            Plutôt qu&apos;une structure lourde portée par vos honoraires, un réseau
-            de consultants indépendants mobilisés quand la mission l&apos;exige.
+            Certaines missions appellent une compétence pointue que nous ne portons
+            pas en interne. Nous nous appuyons alors sur des consultants
+            indépendants dont nous connaissons le travail, choisis pour ce
+            qu&apos;ils ajoutent à la nôtre.
           </p>
           <FichesPersonnes personnes={partenaires} />
         </Bloc>

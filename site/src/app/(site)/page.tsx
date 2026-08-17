@@ -1,6 +1,7 @@
 import Hero from "@/components/Hero";
 import BandeauPreuve from "@/components/BandeauPreuve";
-import { Bloc, Surtitre, LienPilule } from "@/components/Bloc";
+import { LienPilule } from "@/components/Bloc";
+import Tranche, { EnteteTranche } from "@/components/Tranche";
 import { MosaiqueNormes } from "@/components/CartesAccueil";
 import CarrouselFormations from "@/components/CarrouselFormations";
 import BlocVideo from "@/components/BlocVideo";
@@ -79,25 +80,21 @@ export default async function Home() {
   ].filter(([n]) => Boolean(n)) as [string, string][];
 
   return (
-    <div className="bg-surface-2 pb-3 md:pb-5">
+    // Enchaînement de tranches pleine largeur : le fond change, donc le sujet
+    // change. Remplace le rythme de blocs encastrés, où chaque section se
+    // lisait comme un objet posé plutôt que comme un chapitre.
+    <div>
       <Hero chiffres={chiffres} />
 
       <BandeauPreuve />
 
       {/* Expertises rares */}
       {normesPhares.length > 0 && (
-        <Bloc fond="clair">
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <Surtitre>Ce qui nous distingue</Surtitre>
-              <h2 className="text-h2 mb-3">Nos expertises rares</h2>
-              <p className="prose-col">
-                Cosmétiques, relation client, anti-corruption : des référentiels sur
-                lesquels très peu de cabinets tunisiens interviennent.
-              </p>
-            </div>
-            <LienPilule href="/normes">Les {normes.length} référentiels</LienPilule>
-          </div>
+        <Tranche fond="clair">
+          <EnteteTranche surtitre="Ce qui nous distingue" titre="Nos expertises rares">
+            Cosmétiques, relation client, anti-corruption : des référentiels sur
+            lesquels très peu de cabinets tunisiens interviennent.
+          </EnteteTranche>
 
           <MosaiqueNormes
             cartes={normesPhares.slice(0, 3).map((n) => ({
@@ -109,39 +106,43 @@ export default async function Home() {
               image: PHOTOS_NORMES[n.slug],
             }))}
           />
-        </Bloc>
+
+          <div className="mt-12 text-center">
+            <LienPilule href="/normes">Les {normes.length} référentiels</LienPilule>
+          </div>
+        </Tranche>
       )}
 
       {/* La vidéo occupe la place de l'ancien bloc expert. Les accréditations
-          qu'il portait sont reprises sur la fiche de M. Dougaz, page cabinet. */}
+          qu'il portait sont reprises sur la fiche de M. Dougaz, page cabinet.
+          Fond encre et non vert : le vert est réservé à la bande d'action
+          finale, qui doit se détacher du pied de page - lui aussi sombre. Deux
+          sombres consécutifs se lisaient comme une seule masse. */}
       {params?.videoYoutube && (
-        <Bloc fond="clair">
-          <Surtitre>Le cabinet</Surtitre>
-          <h2 className="text-h2 mb-8 max-w-[24ch]">
-            {params.videoTitre || "Découvrir le cabinet en une minute"}
-          </h2>
+        <Tranche fond="sombre">
+          <EnteteTranche
+            sombre
+            surtitre="Le cabinet"
+            titre={params.videoTitre || "Découvrir le cabinet en une minute"}
+          >
+            Dix-sept ans d&apos;accompagnement à la certification, résumés par celui
+            qui les a menés.
+          </EnteteTranche>
           <BlocVideo
             identifiant={params.videoYoutube}
             titre={params.videoTitre || "Découvrir le cabinet en une minute"}
           />
-        </Bloc>
+        </Tranche>
       )}
 
       {/* Formations */}
       {aLaUne.length > 0 && (
-        <Bloc fond="clair">
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <Surtitre>Formation</Surtitre>
-              <h2 className="text-h2 mb-3">Se former avant de se certifier</h2>
-              <p className="prose-col">
-                {formations.length} formations animées par un consultant-formateur
-                certifié AFAQ AFNOR, du premier contact avec la norme jusqu&apos;à
-                l&apos;audit interne.
-              </p>
-            </div>
-            <LienPilule href="/formations">Le catalogue</LienPilule>
-          </div>
+        <Tranche fond="teinte">
+          <EnteteTranche surtitre="Formation" titre="Se former avant de se certifier">
+            {formations.length} formations animées par un consultant-formateur
+            certifié AFAQ AFNOR, du premier contact avec la norme jusqu&apos;à
+            l&apos;audit interne.
+          </EnteteTranche>
 
           {/* Carrousel plutôt que trois cartes côte à côte : à trois, on montre
               trois formations sur quinze et le visiteur croit avoir tout vu.
@@ -157,22 +158,27 @@ export default async function Home() {
               image: PHOTOS_FORMATIONS[f.slug],
             }))}
           />
-        </Bloc>
+
+          <div className="mt-12 text-center">
+            <LienPilule href="/formations">Le catalogue</LienPilule>
+          </div>
+        </Tranche>
       )}
 
-      {/* Action finale */}
-      <Bloc fond="teinte">
-        <div className="flex flex-wrap items-center justify-between gap-8">
-          <div>
-            <h2 className="text-h2 mb-3">Un projet de certification ?</h2>
-            <p className="max-w-[52ch]">
-              Décrivez-nous votre situation et l&apos;échéance visée. Nous revenons vers
-              vous sous 48 heures ouvrées.
-            </p>
-          </div>
-          <LienPilule href="/devis">Demander un devis</LienPilule>
+      {/* Action finale sur le vert de marque : c'est la couleur qui agit, et
+          elle tranche avec l'encre du pied de page juste en dessous. */}
+      <Tranche fond="vert">
+        <div className="mx-auto max-w-[46rem] text-center">
+          <h2 className="text-h2 mb-4 text-white">Un projet de certification ?</h2>
+          <p className="text-body-lg mb-9 text-white/80">
+            Décrivez-nous votre situation et l&apos;échéance visée. Nous revenons vers
+            vous sous 48 heures ouvrées.
+          </p>
+          <LienPilule href="/devis" clair>
+            Demander un devis
+          </LienPilule>
         </div>
-      </Bloc>
+      </Tranche>
     </div>
   );
 }
