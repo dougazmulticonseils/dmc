@@ -30,6 +30,21 @@ const PAGES = [
   "/mentions-legales", "/confidentialite", "/page-qui-nexiste-pas",
 ];
 
+/**
+ * Contenu attendu sur les pages de liste.
+ *
+ * Cette vérification manquait, et elle a coûté cher : le catalogue en ligne
+ * affichait « 0 formation » tout en répondant 200, avec un `h1` correct, aucun
+ * lien cassé et zéro défaut de contraste. Tous les contrôles passaient sur une
+ * page vide. Un audit qui ne regarde que la forme valide une coquille.
+ */
+const CONTENU_ATTENDU = [
+  { url: "/formations", motif: /\/formations\/[a-z0-9-]{6,}/g, mini: 12, quoi: "fiches formation" },
+  { url: "/normes", motif: /\/normes\/[a-z0-9-]{3,}/g, mini: 9, quoi: "fiches norme" },
+  { url: "/services", motif: /\/services\/[a-z0-9-]{4,}/g, mini: 4, quoi: "fiches service" },
+  { url: "/ressources", motif: /\/ressources\/[a-z0-9-]{6,}/g, mini: 1, quoi: "ressources" },
+];
+
 const luminance = (r, g, b) => {
   const f = (c) => {
     c /= 255;
@@ -200,6 +215,14 @@ for (const url of PAGES) {
   );
   if (deborde) problemes.push(`${url} — débordement horizontal en 375 px`);
   await page.setViewportSize({ width: 1440, height: 900 });
+}
+
+// Les pages de liste contiennent-elles vraiment quelque chose ?
+for (const { url, motif, mini, quoi } of CONTENU_ATTENDU) {
+  const r = await page.request.get(BASE + url);
+  const html = await r.text();
+  const n = new Set(html.match(motif) ?? []).size;
+  if (n < mini) problemes.push(`${url} — ${n} ${quoi} listées, ${mini} attendues au minimum`);
 }
 
 // Liens internes cassés
