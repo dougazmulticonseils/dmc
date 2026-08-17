@@ -72,7 +72,15 @@ for (const moteur of MOTEURS) {
     if (!ok) problemes.push(`${moteur.nom} — ${nom} non supporté`);
   }
   const absents = supports.filter(([, ok]) => !ok).map(([n]) => n);
-  console.log(`  CSS : ${absents.length ? "MANQUE " + absents.join(", ") : "8/8 supportées"}`);
+  // Compte calculé et non écrit en dur : la liste s'allonge, le rapport doit
+  // suivre. Il annonçait « 8/8 » alors que neuf propriétés étaient vérifiées.
+  console.log(
+    `  CSS : ${
+      absents.length
+        ? "MANQUE " + absents.join(", ")
+        : `${SUPPORTS.length}/${SUPPORTS.length} supportées`
+    }`,
+  );
 
   // 2. Chaque page se charge, a un h1, et ne déborde pas en 375 px
   for (const url of PAGES) {
