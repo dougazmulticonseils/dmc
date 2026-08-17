@@ -94,7 +94,7 @@ export default async function ArticlePage({
             en forme est portée par le site, le client ne saisit que du texte. */}
         <ContenuMdx source={corps} />
 
-        <div className="prose-col mt-12 rounded-bloc border border-line border-l-4 border-l-brand-500 bg-brand-50 p-7">
+        <div className="prose-col mt-12 rounded-bloc border border-line bg-brand-50 p-7">
           <h2 className="text-h3 mb-2">Une question sur ce sujet ?</h2>
           <p className="mb-5 text-[15px]">
             Nous répondons sous 48 heures ouvrées.

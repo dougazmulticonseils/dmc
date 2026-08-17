@@ -119,7 +119,7 @@ export default async function SamiDougazPage() {
               {ACCREDITATIONS.map((a) => (
                 <li
                   key={a.titre}
-                  className="rounded-card border border-line border-l-4 border-l-brand-500 bg-surface-2 p-6"
+                  className="rounded-card border border-line bg-surface-2 p-6"
                 >
                   <h3 className="mb-1.5 font-semibold text-ink-900">{a.titre}</h3>
                   <p className="text-[15px]">{a.detail}</p>

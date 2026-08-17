@@ -239,7 +239,7 @@ export function Formulaire({
     return (
       <div
         role="status"
-        className="rounded-bloc border border-line border-l-4 border-l-brand-700 bg-brand-50 p-8"
+        className="rounded-bloc border border-line bg-brand-50 p-8"
       >
         <h2 className="text-h3 mb-3">Demande bien reçue</h2>
         <p className="prose-col">{etat.message}</p>

@@ -46,7 +46,7 @@ export default async function DevisPage({
         </p>
 
         {formationVisee && (
-          <div className="mb-10 rounded-card border border-line border-l-4 border-l-brand-500 bg-brand-50 px-6 py-4">
+          <div className="mb-10 rounded-card border border-line bg-brand-50 px-6 py-4">
             <p className="text-[15px]">
               Votre demande porte sur la formation{" "}
               <strong className="text-ink-900">{formationVisee.titreCourt}</strong> - {" "}

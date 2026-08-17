@@ -164,7 +164,7 @@ export default async function FichePage({
 
           {/* Passerelle formation → conseil : cœur du modèle d'acquisition (Q14) */}
           {f.normeLiee.href && (
-            <section className="rounded-card border border-line border-l-4 border-l-brand-700 bg-brand-50 p-6">
+            <section className="rounded-card border border-line bg-brand-50 p-6">
               <h2 className="text-h3 mb-2">Aller plus loin que la formation</h2>
               <p className="prose-col mb-4 text-[15px]">
                 Cette formation prépare à la mise en œuvre de{" "}

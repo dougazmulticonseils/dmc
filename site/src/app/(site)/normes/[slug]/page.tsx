@@ -252,7 +252,7 @@ export default async function NormePage({
             </section>
           )}
 
-          <section className="rounded-card border border-line border-l-4 border-l-brand-700 bg-brand-50 p-6">
+          <section className="rounded-card border border-line bg-brand-50 p-6">
             <h2 className="text-h3 mb-2">Un projet {n.code} ?</h2>
             <p className="prose-col mb-5 text-[15px]">
               Décrivez-nous votre situation et l&apos;échéance visée. Le diagnostic initial

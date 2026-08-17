@@ -99,7 +99,7 @@ export default async function RessourcePage({
 
           <ContenuMdx source={corps} />
 
-          <section className="prose-col mt-14 rounded-bloc border border-line border-l-4 border-l-brand-500 bg-brand-50 p-7">
+          <section className="prose-col mt-14 rounded-bloc border border-line bg-brand-50 p-7">
             <h2 className="text-h3 mb-2">Un projet sur ce sujet ?</h2>
             <p className="mb-5 text-[15px]">
               Le diagnostic initial permet de vous donner une échéance ferme dès les

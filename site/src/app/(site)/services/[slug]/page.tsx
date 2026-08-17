@@ -142,7 +142,7 @@ export default async function ServicePage({
             </ul>
           </section>
 
-          <section className="rounded-bloc border border-line border-l-4 border-l-brand-500 bg-brand-50 p-7">
+          <section className="rounded-bloc border border-line bg-brand-50 p-7">
             <h2 className="text-h3 mb-2">Un projet sur ce périmètre ?</h2>
             <p className="prose-col mb-5 text-[15px]">
               Décrivez-nous votre situation et l&apos;échéance visée. Le diagnostic
