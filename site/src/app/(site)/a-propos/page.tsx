@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Bloc, Surtitre, LienPilule } from "@/components/Bloc";
-import BlocExpert from "@/components/BlocExpert";
 import FriseDemarche from "@/components/FriseDemarche";
-import { getNormes, getFormations, getParametres } from "@/lib/content";
+import FichesPersonnes from "@/components/FichesPersonnes";
+import BlocVideo from "@/components/BlocVideo";
+import { getNormes, getFormations, getParametres, getPersonnes } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Le cabinet",
@@ -12,11 +13,14 @@ export const metadata: Metadata = {
 };
 
 export default async function AProposPage() {
-  const [normes, formations, params] = await Promise.all([
+  const [normes, formations, params, personnes] = await Promise.all([
     getNormes(),
     getFormations(),
     getParametres(),
+    getPersonnes(),
   ]);
+  const equipe = personnes.filter((p) => p.groupe === "equipe");
+  const partenaires = personnes.filter((p) => p.groupe === "partenaire");
   const methode = normes[0]?.demarche ?? [];
   const annee = Number(params?.anneeCreation);
   const anciennete = Number.isFinite(annee)
@@ -62,9 +66,45 @@ export default async function AProposPage() {
         </dl>
       </div>
 
-      <Bloc fond="vert">
-        <BlocExpert />
-      </Bloc>
+      {/* La vidéo remplace l'ancien bloc expert. Les deux accréditations qu'il
+          portait ne sont pas perdues : elles figurent sur la fiche de M. Dougaz
+          ci-dessous, où elles restent lisibles sans avoir à lancer la vidéo. */}
+      {params?.videoYoutube && (
+        <Bloc fond="clair">
+          <Surtitre>Le cabinet</Surtitre>
+          <h2 className="text-h2 mb-8 max-w-[24ch]">
+            {params.videoTitre || "Découvrir le cabinet en une minute"}
+          </h2>
+          <BlocVideo
+            identifiant={params.videoYoutube}
+            titre={params.videoTitre || "Découvrir le cabinet en une minute"}
+          />
+        </Bloc>
+      )}
+
+      {equipe.length > 0 && (
+        <Bloc fond="clair">
+          <Surtitre>Notre équipe</Surtitre>
+          <h2 className="text-h2 mb-10 max-w-[24ch]">
+            Les personnes qui interviennent chez vous
+          </h2>
+          <FichesPersonnes personnes={equipe} />
+        </Bloc>
+      )}
+
+      {partenaires.length > 0 && (
+        <Bloc fond="teinte">
+          <Surtitre>Nos partenaires</Surtitre>
+          <h2 className="text-h2 mb-3 max-w-[26ch]">
+            Des indépendants mobilisés selon le besoin
+          </h2>
+          <p className="prose-col mb-10">
+            Plutôt qu&apos;une structure lourde portée par vos honoraires, un réseau
+            de consultants indépendants mobilisés quand la mission l&apos;exige.
+          </p>
+          <FichesPersonnes personnes={partenaires} />
+        </Bloc>
+      )}
 
       <Bloc fond="clair">
         <Surtitre>Ce que nous faisons</Surtitre>

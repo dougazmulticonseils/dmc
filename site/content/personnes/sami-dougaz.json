@@ -1,0 +1,15 @@
+{
+  "nom": "Sami Dougaz",
+  "groupe": "equipe",
+  "role": "Fondateur, auditeur et formateur",
+  "lieu": "Tunis",
+  "bio": "Accompagne depuis 2009 les organisations tunisiennes vers la certification. Un grand cabinet coûte plus cher, un consultant indépendant n'a pas les accréditations : DMC réunit les deux.",
+  "photo": "/photos/personnes/sami-dougaz.jpg",
+  "email": "contact@dougazmulticonseils.tn",
+  "linkedin": "",
+  "accreditations": [
+    "Auditeur et consultant certifié AFAQ AFNOR",
+    "Centre de formation certifié, habilité à délivrer des attestations"
+  ],
+  "ordre": 10
+}

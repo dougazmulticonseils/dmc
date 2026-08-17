@@ -73,6 +73,7 @@ export default config({
     brand: { name: "Dougaz Multi Conseils" },
     navigation: {
       Contenus: ["normes", "formations", "sessions", "ressources", "articles"],
+      Cabinet: ["personnes"],
       Réglages: ["parametres"],
     },
   },
@@ -506,6 +507,70 @@ export default config({
         }),
         corps: fields.mdx({ label: "Contenu" }),
         seo,
+      },
+    }),
+
+    /**
+     * Équipe et partenaires, dans une seule collection.
+     *
+     * Deux collections séparées auraient dupliqué un schéma identique et obligé
+     * à déplacer une fiche d'un dossier à l'autre le jour où un partenaire
+     * rejoint le cabinet. Un champ « groupe » suffit à les répartir.
+     */
+    personnes: collection({
+      label: "Équipe & partenaires",
+      slugField: "nom",
+      path: "content/personnes/*",
+      format: { data: "json" },
+      columns: ["nom", "groupe", "role"],
+      entryLayout: "form",
+      schema: {
+        nom: fields.slug({
+          name: { label: "Nom et prénom", description: "Ex. « Sami Dougaz »." },
+        }),
+        groupe: fields.select({
+          label: "Rattachement",
+          options: [
+            { label: "Notre équipe", value: "equipe" },
+            { label: "Nos partenaires", value: "partenaire" },
+          ],
+          defaultValue: "equipe",
+        }),
+        role: fields.text({
+          label: "Fonction",
+          description: "Ex. « Fondateur, auditeur et formateur ».",
+        }),
+        lieu: fields.text({
+          label: "Ville",
+          description: "Affichée après la fonction. Facultatif.",
+        }),
+        bio: fields.text({
+          label: "Présentation",
+          description: "Deux à trois phrases. C'est ce qui donne envie d'écrire.",
+          multiline: true,
+        }),
+        photo: fields.image({
+          label: "Portrait",
+          directory: "public/photos/personnes",
+          publicPath: "/photos/personnes/",
+          description:
+            "Cadrage serré sur le visage : l'image est affichée en rond. Sans photo, les initiales s'affichent.",
+        }),
+        email: fields.text({
+          label: "Email",
+          description: "Facultatif. Affiché comme lien de contact.",
+        }),
+        linkedin: fields.url({
+          label: "Profil LinkedIn",
+          description: "Facultatif. Adresse complète.",
+        }),
+        accreditations: fields.array(fields.text({ label: "Accréditation" }), {
+          label: "Accréditations",
+          description:
+            "Affichées avec une coche. Ex. « Auditeur et consultant certifié AFAQ AFNOR ».",
+          itemLabel: (p) => p.value || "Accréditation",
+        }),
+        ordre: fields.integer({ label: "Ordre d'affichage", defaultValue: 100 }),
       },
     }),
   },

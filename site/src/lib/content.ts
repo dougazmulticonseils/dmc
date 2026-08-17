@@ -94,6 +94,20 @@ export const getNorme = cache(async (slug: string): Promise<Norme | null> => {
   return entry ? { ...entry, slug } : null;
 });
 
+export type Personne = Awaited<
+  ReturnType<typeof reader.collections.personnes.all>
+>[number]["entry"] & { slug: string };
+
+/** Équipe et partenaires, triés par `ordre`. */
+export const getPersonnes = cache(async (): Promise<Personne[]> =>
+  memoise("personnes", async () => {
+    const entries = await reader.collections.personnes.all();
+    return entries
+      .map((e) => ({ ...e.entry, slug: e.slug }))
+      .sort((a, b) => (a.ordre ?? 999) - (b.ordre ?? 999));
+  }),
+);
+
 /** Chiffres clés et coordonnées - singleton éditable par le client. */
 export const getParametres = cache(async () => {
   return await reader.singletons.parametres.read();

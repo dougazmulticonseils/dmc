@@ -1,0 +1,12 @@
+{
+  "nom": "Prénom Nom",
+  "groupe": "partenaire",
+  "role": "Consultant indépendant",
+  "lieu": "Tunis",
+  "bio": "[FICHE D'EXEMPLE] Partenaire indépendant intervenant en renfort sur les missions. À remplacer dans le CMS.",
+  "photo": null,
+  "email": "",
+  "linkedin": "",
+  "accreditations": [],
+  "ordre": 10
+}

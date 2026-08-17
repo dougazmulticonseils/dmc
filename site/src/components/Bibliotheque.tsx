@@ -279,9 +279,9 @@ export default function Bibliotheque({ normes }: { normes: LivreNorme[] }) {
         </div>
       </div>
 
-      <p className={styles.indices} aria-hidden>
-        Survol &middot; Clic &middot; Glisser &middot; Flèches
-      </p>
+      {/* La ligne « Survol · Clic · Glisser · Flèches » a été retirée : une
+          interface qui doit expliquer son mode d'emploi avoue qu'elle n'est pas
+          évidente. Ici, approcher la souris suffit à sortir un livre. */}
     </div>
   );
 }

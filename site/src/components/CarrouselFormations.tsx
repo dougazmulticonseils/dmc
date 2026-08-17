@@ -34,7 +34,7 @@ export interface DiapoFormation {
   image?: string;
 }
 
-const INTERVALLE = 3000;
+const INTERVALLE = 2500;
 
 export default function CarrouselFormations({
   formations,
@@ -57,12 +57,28 @@ export default function CarrouselFormations({
     return () => mq.removeEventListener("change", appliquer);
   }, []);
 
+  // Le défilement s'arrête de lui-même après un tour complet.
+  //
+  // C'est ce qui remplace le bouton Pause, retiré à la demande. La règle WCAG
+  // 2.2.2 exige qu'un mouvement automatique de plus de cinq secondes puisse
+  // être arrêté ; un carrousel qui tourne indéfiniment sans commande visible ne
+  // laisse aucune issue à qui ne survole pas. En bornant le cycle, le mouvement
+  // cesse au bout de ~13 s et la page redevient stable, sans rien ajouter à
+  // l'écran.
   useEffect(() => {
     if (arrete || enPause || total < 2) return;
-    const t = window.setInterval(
-      () => setActif((i) => (i + 1) % total),
-      INTERVALLE,
-    );
+    let tours = 0;
+    const t = window.setInterval(() => {
+      setActif((i) => {
+        const suivant = (i + 1) % total;
+        if (suivant === 0) tours += 1;
+        return suivant;
+      });
+      if (tours >= 1) {
+        window.clearInterval(t);
+        setArrete(true);
+      }
+    }, INTERVALLE);
     return () => window.clearInterval(t);
   }, [arrete, enPause, total]);
 
@@ -168,48 +184,25 @@ export default function CarrouselFormations({
         </div>
       </div>
 
-      {/* -------------------------------- commandes ------------------------- */}
-      <div className="mt-5 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2">
-          {formations.map((f, i) => (
-            <button
-              key={f.slug}
-              type="button"
-              onClick={() => aller(i)}
-              aria-label={`Formation ${i + 1} sur ${total} : ${f.titre}`}
-              aria-current={i === actif ? "true" : undefined}
-              className={`h-2.5 rounded-full transition-all ${
-                i === actif ? "bg-brand-700 w-8" : "bg-ink-300/45 hover:bg-ink-300 w-2.5"
-              }`}
-            />
-          ))}
-        </div>
-
-        <div className="flex items-center gap-2">
+      {/* Puces seules, centrées. Les flèches et le bouton Pause ont été retirés :
+          la navigation reste possible au clic sur une puce, au survol qui met en
+          pause, et aux flèches du clavier - qui, elles, ne coûtent rien à
+          l'écran. */}
+      <div className="mt-5 flex items-center justify-center gap-2.5">
+        {formations.map((f, i) => (
           <button
+            key={f.slug}
             type="button"
-            onClick={() => setArrete((v) => !v)}
-            className="border-line text-ink-500 hover:border-ink-300 hover:text-ink-900 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition"
-          >
-            {arrete ? "Lecture" : "Pause"}
-          </button>
-          <button
-            type="button"
-            onClick={precedent}
-            aria-label="Formation précédente"
-            className="border-line text-ink-500 hover:border-ink-300 hover:text-ink-900 rounded-full border px-3 py-1.5 text-sm transition"
-          >
-            &#8592;
-          </button>
-          <button
-            type="button"
-            onClick={suivant}
-            aria-label="Formation suivante"
-            className="border-line text-ink-500 hover:border-ink-300 hover:text-ink-900 rounded-full border px-3 py-1.5 text-sm transition"
-          >
-            &#8594;
-          </button>
-        </div>
+            onClick={() => aller(i)}
+            aria-label={`Formation ${i + 1} sur ${total} : ${f.titre}`}
+            aria-current={i === actif ? "true" : undefined}
+            className={`h-2.5 rounded-full transition-all ${
+              i === actif
+                ? "bg-brand-700 w-9"
+                : "bg-brand-700/25 hover:bg-brand-700/55 w-2.5"
+            }`}
+          />
+        ))}
       </div>
     </div>
   );

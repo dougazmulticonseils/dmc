@@ -1,7 +1,6 @@
 import Hero from "@/components/Hero";
 import BandeauPreuve from "@/components/BandeauPreuve";
 import { Bloc, Surtitre, LienPilule } from "@/components/Bloc";
-import BlocExpert from "@/components/BlocExpert";
 import { MosaiqueNormes } from "@/components/CartesAccueil";
 import CarrouselFormations from "@/components/CarrouselFormations";
 import BlocVideo from "@/components/BlocVideo";
@@ -113,11 +112,20 @@ export default async function Home() {
         </Bloc>
       )}
 
-      {/* Bloc expert - le différenciateur. Remplace l'ancien bloc « Notre méthode »,
-          qui faisait doublon avec les pages normes et se sautait à la lecture. */}
-      <Bloc fond="vert">
-        <BlocExpert />
-      </Bloc>
+      {/* La vidéo occupe la place de l'ancien bloc expert. Les accréditations
+          qu'il portait sont reprises sur la fiche de M. Dougaz, page cabinet. */}
+      {params?.videoYoutube && (
+        <Bloc fond="clair">
+          <Surtitre>Le cabinet</Surtitre>
+          <h2 className="text-h2 mb-8 max-w-[24ch]">
+            {params.videoTitre || "Découvrir le cabinet en une minute"}
+          </h2>
+          <BlocVideo
+            identifiant={params.videoYoutube}
+            titre={params.videoTitre || "Découvrir le cabinet en une minute"}
+          />
+        </Bloc>
+      )}
 
       {/* Formations */}
       {aLaUne.length > 0 && (
@@ -148,21 +156,6 @@ export default async function Home() {
               resume: f.resume,
               image: PHOTOS_FORMATIONS[f.slug],
             }))}
-          />
-        </Bloc>
-      )}
-
-      {/* Vidéo de présentation. Absente tant que l'identifiant n'est pas
-          renseigné dans le CMS - pas de bloc vide sur l'accueil. */}
-      {params?.videoYoutube && (
-        <Bloc fond="clair">
-          <Surtitre>Le cabinet</Surtitre>
-          <h2 className="text-h2 mb-8 max-w-[24ch]">
-            {params.videoTitre || "Découvrir le cabinet en une minute"}
-          </h2>
-          <BlocVideo
-            identifiant={params.videoYoutube}
-            titre={params.videoTitre || "Découvrir le cabinet en une minute"}
           />
         </Bloc>
       )}
