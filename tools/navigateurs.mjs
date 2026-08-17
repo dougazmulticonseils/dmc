@@ -38,6 +38,9 @@ const SUPPORTS = [
   ["object-fit cover", "(object-fit: cover)"],
   [":has()", "selector(:has(*))"],
   ["unité svh", "(height: 10svh)"],
+  // Réserve la hauteur du titre du hero : sans elle, le décalage de mise en
+  // page revient à l'arrivée de la police.
+  ["unité lh", "(min-height: 4lh)"],
 ];
 
 const problemes = [];

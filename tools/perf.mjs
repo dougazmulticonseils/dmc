@@ -1,12 +1,17 @@
 /**
  * Mesure des Core Web Vitals sur le build de production.
- * Usage : node perf.mjs   — `npm start` doit tourner sur :3000
+ * Usage : node perf.mjs [https://…]   — sans cible, `npm start` sur :3000
  *
  * Les seuils appliqués sont ceux du PRD §9 : LCP < 2,5 s, CLS < 0,1.
  * La mesure se fait en 4G bridée et CPU ralentie ×4, pour approcher un
  * Android d'entrée de gamme — le terminal majoritaire du trafic B2B tunisien.
  */
 import { chromium } from "playwright-core";
+
+// Cible : `node perf.mjs https://…` ou BASE_URL, sinon le poste local.
+const BASE = (process.argv.find((a) => a.startsWith("http")) ??
+  process.env.BASE_URL ??
+  "http://localhost:3000").replace(/\/$/, "");
 
 const PAGES = [
   "/",
@@ -43,7 +48,7 @@ for (const url of PAGES) {
     } catch {}
   });
 
-  await page.goto("http://localhost:3000" + url, { waitUntil: "load", timeout: 90000 });
+  await page.goto(BASE + url, { waitUntil: "load", timeout: 90000 });
   await page.waitForTimeout(3500);
 
   const vitals = await page.evaluate(
