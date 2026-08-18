@@ -20,8 +20,14 @@ const FONDS = {
   clair: "bg-surface",
   /** Gris très clair : sépare deux sections claires sans rupture de ton. */
   teinte: "bg-surface-2",
-  /** Vert de marque, dégradé du plus profond au plus clair. */
-  vert: "bg-[linear-gradient(160deg,#04301E_0%,#065334_55%,#0A6B44_100%)] text-white/85",
+  /**
+   * Vert de marque, dégradé du plus profond au plus clair. L'écart entre les
+   * bornes est franc : trop resserré, le dégradé se lisait comme un aplat sali
+   * plutôt que comme une intention. La borne claire s'arrête à #0B7A4D, qui
+   * garde 5,6:1 avec du blanc - au-delà, le texte de la bande passait sous le
+   * seuil dans le coin le plus clair.
+   */
+  vert: "bg-[linear-gradient(155deg,#02170E_0%,#064B30_48%,#0B7A4D_100%)] text-white/85",
   /** Encre : réservé aux ruptures fortes. */
   sombre: "bg-[linear-gradient(160deg,#0B2239_0%,#16374F_100%)] text-white/85",
 } as const;

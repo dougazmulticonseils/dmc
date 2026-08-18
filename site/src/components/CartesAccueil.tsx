@@ -142,7 +142,20 @@ function CarteMosaiqueBloc({
           {carte.resume}
         </p>
 
-        <span className="inline-flex w-fit items-center gap-2.5 rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white transition group-hover:bg-brand-800">
+        {/* Lien souligné plutôt que pilule pleine. Sur une carte à fond
+            photographique, un bouton opaque ajoute une surface de plus à un
+            visuel déjà chargé ; le trait suffit à dire qu'on peut cliquer.
+            Le vert vif n'apparaît qu'au survol - il devient alors le seul
+            élément coloré de la carte, donc le point de mire.
+            `border-b` et non `underline` : le trait se place où on veut, garde
+            son épaisseur quel que soit le corps, et s'anime proprement. */}
+        <span
+          className={`inline-flex w-fit items-center gap-2.5 border-b-2 pb-1.5 text-sm font-semibold transition-colors duration-200 ${
+            sombre
+              ? "border-white/70 text-white group-hover:border-brand-500 group-hover:text-brand-500"
+              : "border-ink-900/60 text-ink-900 group-hover:border-brand-600 group-hover:text-brand-600"
+          }`}
+        >
           {carte.action}
           <Fleche />
         </span>

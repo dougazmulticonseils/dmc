@@ -138,18 +138,30 @@ export default async function Home() {
           l'action juste au-dessus. */}
       {params?.videoYoutube && (
         <Tranche fond="vert">
-          <EnteteTranche
-            sombre
-            surtitre="Le cabinet"
-            titre={params.videoTitre || "Découvrir le cabinet en une minute"}
-          >
-            Dix-sept ans d&apos;accompagnement à la certification, résumés par celui
-            qui les a menés.
-          </EnteteTranche>
-          <BlocVideo
-            identifiant={params.videoYoutube}
-            titre={params.videoTitre || "Découvrir le cabinet en une minute"}
-          />
+          {/* Deux colonnes plutôt qu'un titre centré au-dessus d'une vidéo
+              pleine largeur. Le lecteur perd environ 40 % de sa largeur, donc
+              45 % de sa hauteur : la section cesse d'occuper un écran entier
+              pour une invitation d'une minute. Le texte reprend à sa gauche la
+              place laissée libre - rien n'est perdu, tout est resserré. */}
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+            <div>
+              <p className="mb-4 text-xs font-semibold tracking-[0.16em] text-white/60 uppercase">
+                Le cabinet
+              </p>
+              <h2 className="text-h2 mb-4 max-w-[18ch] text-white">
+                {params.videoTitre || "Découvrir le cabinet en une minute"}
+              </h2>
+              <p className="text-body-lg max-w-[38ch] text-white/80">
+                Dix-sept ans d&apos;accompagnement à la certification, résumés par
+                celui qui les a menés.
+              </p>
+            </div>
+
+            <BlocVideo
+              identifiant={params.videoYoutube}
+              titre={params.videoTitre || "Découvrir le cabinet en une minute"}
+            />
+          </div>
         </Tranche>
       )}
 

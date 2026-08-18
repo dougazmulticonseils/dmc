@@ -167,9 +167,12 @@ export default function Header({ index = [] }: { index?: EntreeIndex[] }) {
 
             {/* Texte vert sur blanc : brand-800 (5,8:1). Le vert du logo lui-même
                 ne tient que 2,4:1 en texte sur blanc - il reste réservé aux aplats. */}
+            {/* Corps réduit et `whitespace-nowrap` sous sm : à 15 px, l'intitulé
+                se coupait en « Demander un » / « devis » et la pilule de
+                l'en-tête passait sur deux lignes. Le libellé reste entier. */}
             <Link
               href="/devis"
-              className="rounded-full px-4 py-2.5 text-[15px] font-semibold text-brand-800 transition hover:bg-brand-50"
+              className="rounded-full px-3 py-2.5 text-[13px] font-semibold whitespace-nowrap text-brand-800 transition hover:bg-brand-50 sm:px-4 sm:text-[15px]"
             >
               Demander un devis
             </Link>
