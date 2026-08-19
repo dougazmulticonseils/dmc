@@ -20,6 +20,8 @@ site/content/_demandes/
 # À livrer séparément au client.
 research/
 tools/video/
+# Un script lancé depuis la racine écrit ici plutôt que dans tools/.
+video/
 tools/_*.mjs
 tools/_capture-*.txt
 
