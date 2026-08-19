@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { getRessources } from "@/lib/content";
 
@@ -66,8 +67,23 @@ export default async function RessourcesPage() {
                 </h2>
                 {une.chapo && <p className="prose-col text-body-lg">{une.chapo}</p>}
               </div>
-              <div className="flex items-end md:justify-end">
-                <span className="inline-flex items-center gap-2.5 rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white transition group-hover:bg-brand-800">
+              {/* Colonne de droite : l'illustration quand elle existe, sinon
+                  le seul bouton comme avant. La grille de la carte est
+                  inchangée - l'image occupe la colonne déjà prévue, elle n'en
+                  ajoute pas. Sans image, rien ne bouge. */}
+              <div className="flex flex-col justify-end gap-6 md:items-end">
+                {une.image && (
+                  <Image
+                    src={une.image}
+                    alt=""
+                    aria-hidden
+                    width={640}
+                    height={400}
+                    sizes="(max-width: 768px) 100vw, 34vw"
+                    className="rounded-card aspect-[8/5] w-full object-cover"
+                  />
+                )}
+                <span className="inline-flex w-fit items-center gap-2.5 rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white transition group-hover:bg-brand-800">
                   Lire le guide
                 </span>
               </div>

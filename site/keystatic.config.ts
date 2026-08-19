@@ -26,7 +26,15 @@ import { config, collection, fields, singleton } from "@keystatic/core";
  * `createReader` le lit sur le disque du serveur dans les deux cas.
  */
 
-const DEPOT = process.env.KEYSTATIC_GITHUB_REPO as
+/**
+ * Préfixe `NEXT_PUBLIC_` obligatoire : ce fichier de configuration est chargé
+ * des DEUX côtés - le serveur pour l'API, le navigateur pour l'interface
+ * d'édition. Sans le préfixe, la variable n'existe pas dans le paquet client,
+ * qui retombait silencieusement en stockage local pendant que le serveur, lui,
+ * croyait être en mode GitHub. Le nom d'un dépôt n'est pas un secret ; les
+ * identifiants de l'application, eux, restent côté serveur.
+ */
+const DEPOT = process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB_REPO as
   | `${string}/${string}`
   | undefined;
 
@@ -41,11 +49,24 @@ const DEPOT = process.env.KEYSTATIC_GITHUB_REPO as
  * serait ouverte à tous et écrirait dans un disque éphémère, où chaque
  * modification disparaîtrait à la fin de la requête.
  */
-export const GITHUB_PRET = Boolean(
-  DEPOT &&
-    process.env.KEYSTATIC_GITHUB_CLIENT_ID &&
+const IDENTIFIANTS_APP = Boolean(
+  process.env.KEYSTATIC_GITHUB_CLIENT_ID &&
     process.env.KEYSTATIC_GITHUB_CLIENT_SECRET &&
     process.env.KEYSTATIC_SECRET,
+);
+
+/**
+ * En développement, on bascule en mode GitHub dès que le dépôt est renseigné,
+ * même sans les identifiants : c'est précisément dans cet état que Keystatic
+ * sert son assistant de création de l'application, à /keystatic/setup. Exiger
+ * les quatre valeurs ici rendait cet assistant inatteignable - or c'est lui qui
+ * produit les trois manquantes.
+ *
+ * En production, Keystatic lève une erreur au démarrage si elles manquent : les
+ * quatre restent donc obligatoires.
+ */
+export const GITHUB_PRET = Boolean(
+  DEPOT && (IDENTIFIANTS_APP || process.env.NODE_ENV === "development"),
 );
 
 const seo = fields.object(
@@ -467,6 +488,13 @@ export default config({
           label: "Normes concernées",
           description: "Identifiants (slugs) des pages normes à relier.",
           itemLabel: (p) => p.value || "Norme",
+        }),
+        image: fields.image({
+          label: "Illustration",
+          directory: "public/photos/ressources",
+          publicPath: "/photos/ressources/",
+          description:
+            "Facultative, affichée à droite du texte dans la liste. Format paysage. Sans image, la carte occupe toute la largeur comme aujourd'hui.",
         }),
         corps: fields.mdx({ label: "Contenu" }),
         aLaUne: fields.checkbox({

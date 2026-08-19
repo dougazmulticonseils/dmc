@@ -2,6 +2,15 @@ import type { NextConfig } from "next";
 import path from "node:path";
 
 const nextConfig: NextConfig = {
+  /**
+   * Le serveur de développement n'accepte par défaut que l'origine avec
+   * laquelle il a démarré. Un navigateur qui résout « localhost » en
+   * « 127.0.0.1 » se voit alors refuser les ressources en 403, et l'interface
+   * d'édition reste une page blanche - symptôme déroutant, cause triviale.
+   * Sans effet en production.
+   */
+  allowedDevOrigins: ["127.0.0.1", "localhost"],
+
   // Un package-lock.json traîne dans C:\Users\zenbook ; sans cette ligne Turbopack
   // remonte jusque-là pour déterminer la racine du projet.
   turbopack: {
