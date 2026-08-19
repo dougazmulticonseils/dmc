@@ -36,6 +36,29 @@ export interface DiapoFormation {
 
 const INTERVALLE = 2500;
 
+/**
+ * Chevron sans hampe. La flèche du reste du site (`Fleche`) porte une hampe qui
+ * signifie « aller vers » ; ici il s'agit de faire défiler sur place, et le
+ * chevron seul est la convention établie pour ce geste.
+ */
+function Chevron({ vers }: { vers: "gauche" | "droite" }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 24 24"
+      width="26"
+      height="26"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={vers === "gauche" ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} />
+    </svg>
+  );
+}
+
 export default function CarrouselFormations({
   formations,
 }: {
@@ -150,7 +173,7 @@ export default function CarrouselFormations({
           ce qui interromprait la lecture en cours toutes les trois secondes.
           Le contenu reste atteignable par la tabulation et par les puces. */}
       <div
-        className="rounded-bloc relative overflow-hidden bg-ink-900"
+        className="group/carrousel rounded-bloc relative overflow-hidden bg-ink-900"
         aria-roledescription="carrousel"
         aria-label="Formations mises en avant"
       >
@@ -212,9 +235,14 @@ export default function CarrouselFormations({
                 <p className="mb-6 max-w-[52ch] text-[15px] leading-relaxed text-white/90">
                   {f.resume}
                 </p>
+                {/* Même traitement que les cartes de normes : lien souligné
+                    plutôt que pilule pleine. Sur un fond photographique, un
+                    bouton opaque ajoute une surface de plus à un visuel déjà
+                    chargé ; le trait suffit à dire qu'on peut cliquer, et le
+                    vert vif du survol devient le seul élément coloré. */}
                 <Link
                   href={`/formations/${f.slug}`}
-                  className="group bg-brand-500 text-brand-encre hover:bg-brand-300 inline-flex w-fit items-center gap-2.5 rounded-full px-5 py-2.5 text-sm font-semibold transition"
+                  className="group/lien hover:border-brand-500 hover:text-brand-500 inline-flex w-fit items-center gap-2.5 border-b-2 border-white/70 pb-1.5 text-sm font-semibold text-white transition-colors duration-200"
                 >
                   Voir la formation
                   <Fleche />
@@ -223,6 +251,32 @@ export default function CarrouselFormations({
             </article>
           ))}
         </div>
+
+        {/* Chevrons de défilement, révélés au survol de la carte.
+            `hidden lg:flex` : au toucher il n'y a pas de survol, et le
+            balayage y remplit déjà ce rôle - deux cibles permanentes
+            mangeraient l'image pour rien.
+            `opacity` et non `hidden` au repos : un bouton retiré du flux ne
+            peut pas recevoir le focus clavier. Ici il reste atteignable, et
+            `focus-visible` le rend visible à qui tabule. */}
+        {total > 1 && (
+          <div className="pointer-events-none absolute inset-0 hidden items-center justify-between px-4 lg:flex">
+            {[
+              ["gauche", "Formation précédente", precedent],
+              ["droite", "Formation suivante", suivant],
+            ].map(([vers, libelle, action]) => (
+              <button
+                key={vers as string}
+                type="button"
+                onClick={action as () => void}
+                aria-label={libelle as string}
+                className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full text-white opacity-0 transition-opacity duration-200 group-hover/carrousel:opacity-100 hover:bg-white/15 focus-visible:opacity-100"
+              >
+                <Chevron vers={vers as "gauche" | "droite"} />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Puces seules, centrées. Les flèches et le bouton Pause ont été retirés :
