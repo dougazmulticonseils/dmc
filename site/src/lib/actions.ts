@@ -37,7 +37,7 @@ const DOSSIER = path.resolve(process.cwd(), "content", "_demandes");
 /** Repli quand la demande n'a pas pu être transmise : on donne un autre canal. */
 const ECHEC =
   "Votre demande n'a pas pu être transmise. Merci de nous appeler au " +
-  "+216 28 701 729 ou d'écrire directement à contact@dougazmulticonseils.tn.";
+  "+216 28 701 729 ou d'écrire directement à contact@dougazmulticonseil.tn.";
 
 /** Champs obligatoires par type de demande. */
 const REQUIS: Record<string, string[]> = {
