@@ -32,6 +32,10 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# ... sauf le modèle, qui ne contient aucune valeur et documente les variables
+# attendues. Sans cette exception, `.env*` l'avale aussi : un dépôt cloné
+# n'indique alors nulle part ce qu'il faut renseigner pour démarrer.
+!.env.example
 
 # vercel
 .vercel

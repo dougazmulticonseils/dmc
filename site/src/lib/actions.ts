@@ -2,7 +2,7 @@
 
 import fs from "node:fs/promises";
 import path from "node:path";
-import { envoiConfigure, envoyerNotification } from "./email";
+import { envoiConfigure, envoyerAccuse, envoyerNotification } from "./email";
 
 /**
  * Traitement des demandes entrantes (contact, devis, rendez-vous, formation).
@@ -132,6 +132,17 @@ export async function envoyerDemande(
     // Journalisé avec le contenu : c'est le dernier filet avant la perte sèche.
     console.error("ÉCHEC D'ENVOI - demande perdue :", JSON.stringify(demande), e);
     return { ok: false, message: ECHEC };
+  }
+
+  // À partir d'ici la demande EST arrivée. L'accusé de réception n'est qu'un
+  // confort pour le visiteur : le faire échouer la requête reviendrait à
+  // afficher « votre demande n'a pas pu être transmise » alors qu'elle est
+  // dans la boîte du cabinet - et à provoquer un doublon si l'internaute
+  // renvoie le formulaire. On journalise et on continue.
+  try {
+    await envoyerAccuse(demande);
+  } catch (e) {
+    console.error("Accusé de réception non envoyé (demande bien reçue) :", e);
   }
 
   return {
