@@ -595,7 +595,7 @@ export default config({
         accreditations: fields.array(fields.text({ label: "Accréditation" }), {
           label: "Accréditations",
           description:
-            "Affichées avec une coche. Ex. « Auditeur et consultant certifié AFAQ AFNOR ».",
+            "Affichées avec une coche. Ex. « Auditeur et consultant certifié ». N'inscrivez qu'une accréditation réellement détenue et vérifiable : c'est un engagement public du cabinet.",
           itemLabel: (p) => p.value || "Accréditation",
         }),
         ordre: fields.integer({ label: "Ordre d'affichage", defaultValue: 100 }),

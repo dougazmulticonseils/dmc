@@ -4,15 +4,19 @@ import Image from "next/image";
 import { getNormes } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Sami Dougaz - auditeur et consultant certifié AFAQ AFNOR",
+  title: "Sami Dougaz - auditeur et consultant certifié ISO",
   description:
-    "Sami Dougaz, fondateur de Dougaz Multi Conseils : auditeur, consultant et formateur certifié AFAQ AFNOR, accompagnant les organisations tunisiennes depuis 2009.",
+    "Sami Dougaz, fondateur de Dougaz Multi Conseils : auditeur, consultant et formateur certifié, accompagnant les organisations tunisiennes depuis 2009.",
   alternates: { canonical: "/a-propos/sami-dougaz" },
 };
 
 const ACCREDITATIONS = [
   {
-    titre: "Auditeur et consultant certifié AFAQ AFNOR",
+    // ⚠️ Libellé volontairement générique depuis le 27/08/2026. La mention
+    // « certifié AFAQ AFNOR » qui figurait ici était inexacte. Les registres
+    // réellement détenus sont IRCA et ICA ; l'intitulé exact et les numéros
+    // d'enregistrement restent à fournir par le cabinet avant mise en ligne.
+    titre: "Auditeur et consultant certifié",
     detail:
       "Certification portant sur la personne : elle atteste des compétences d'audit et de conseil sur les systèmes de management.",
   },

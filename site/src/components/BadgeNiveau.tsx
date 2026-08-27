@@ -34,8 +34,12 @@ const NIVEAUX: Record<
     bord: "#475569",
     marque: "#475569", // 7,5:1 sur blanc
   },
+  // La clé reste `avancee` : renommer imposerait de migrer les 15 fiches JSON
+  // pour un gain nul. Seul le libellé affiché change.
+  // « Lead Implementer » est un nom de parcours certifiant, pas un adjectif de
+  // niveau : à ne porter que sur les formations qui en relèvent réellement.
   avancee: {
-    libelle: "Avancé",
+    libelle: "Lead Implementer",
     fond: "#0b2239",
     texte: "#ffffff",
     bord: "#0b2239",
@@ -63,6 +67,22 @@ export default function BadgeNiveau({
 }) {
   const n = NIVEAUX[niveau ?? "basique"];
 
+  /**
+   * Le libellé occupe la moitié basse d'un disque, et un disque se rétrécit
+   * vers le bas : à hauteur du texte il ne reste qu'une soixantaine de pixels
+   * utiles, pas les 84 du diamètre. Un mot long y est rogné par la courbe -
+   * c'est ce qui était arrivé à « Fondamentaux ».
+   *
+   * On mesure donc le mot le plus long, seul responsable du débordement : un
+   * libellé de deux mots courts se replie, un mot de onze caractères non. Au
+   * delà de dix, on descend d'un cran de taille plutôt que de laisser la
+   * césure produire « IMPLEMEN-TER ».
+   */
+  const motLePlusLong = Math.max(
+    ...n.libelle.split(/\s+/).map((m) => m.length),
+  );
+  const tailleTexte = motLePlusLong > 10 ? "0.46rem" : "0.56rem";
+
   return (
     <span
       // Le médaillon est décoratif : le niveau est déjà énoncé en toutes lettres
@@ -81,8 +101,12 @@ export default function BadgeNiveau({
       <span
         // `hyphens-auto` et `break-words` : filet pour un libellé plus long
         // ajouté plus tard - il se coupera au lieu d'être rogné par le disque.
-        className="flex flex-1 items-center justify-center px-1.5 text-center text-[0.56rem] leading-[1.15] font-semibold tracking-[0.04em] break-words hyphens-auto uppercase"
-        style={{ background: n.fond, color: n.texte }}
+        // `pb-[9%]` remonte le texte vers la partie large du disque. Centré, il
+        // se plaçait 21 px sous le centre, là où la corde ne mesure plus que
+        // 73 px ; remonté de quatre, elle en fait 78. On gagne ainsi plus de
+        // place qu'en réduisant la police, et sans rien perdre en lisibilité.
+        className="flex flex-1 items-center justify-center px-1.5 pb-[9%] text-center leading-[1.15] font-semibold tracking-[0.04em] break-words hyphens-auto uppercase"
+        style={{ background: n.fond, color: n.texte, fontSize: tailleTexte }}
       >
         {n.libelle}
       </span>

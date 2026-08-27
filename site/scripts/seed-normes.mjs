@@ -344,7 +344,7 @@ for (const n of NORMES) {
       // ≤ 155 caractères visés (le schéma refuse au-delà de 170)
       metaDescription: `Accompagnement à ${
         n.slug === "rse" ? "la démarche RSE" : `la certification ${n.code}`
-      } en Tunisie : démarche, durée, formations associées. Cabinet dirigé par un auditeur certifié AFAQ AFNOR.`,
+      } en Tunisie : démarche, durée, formations associées. Cabinet dirigé par un auditeur certifié.`,
     },
   };
   fs.writeFileSync(

@@ -207,9 +207,9 @@ export default async function FichePage({
               <div className="flex justify-between gap-4">
                 <dt className="text-sm text-ink-500">Formateur</dt>
                 <dd className="text-right text-sm font-medium text-ink-900">
-                  Consultant certifié
+                  Consultant-formateur
                   <br />
-                  AFAQ AFNOR
+                  certifié
                 </dd>
               </div>
             </dl>

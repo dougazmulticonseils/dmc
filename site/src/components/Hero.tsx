@@ -147,12 +147,18 @@ export default function Hero({
           vous aurez besoin.
         </h1>
 
-        {/* Le titre ne porte plus ni « ISO » ni « Tunisie » : le sous-titre les
-            reprend, sans quoi la page d'accueil n'aurait plus aucun des termes
-            que vise toute la stratégie de référencement. */}
+        {/* Le titre ne porte ni « ISO » ni « Tunisie » : ce sous-titre était le
+            seul endroit visible de la page d'accueil à reprendre les termes que
+            vise la stratégie de référencement.
+            ⚠️ « en Tunisie » en a été retiré le 27/08/2026 sur demande du
+            client, au profit d'un positionnement international. La page
+            d'accueil ne contient donc plus le mot « Tunisie » au-dessus de la
+            ligne de flottaison, alors que les 9 fiches de normes et les titres
+            de pages continuent de l'employer. Si le référencement local
+            décroche, c'est ici qu'il faut revenir. */}
         <p className="mb-9 max-w-[38ch] text-lg leading-relaxed font-light text-ink-500 md:text-xl">
-          Conseil, formation et audit ISO en Tunisie, par un auditeur certifié
-          AFAQ AFNOR.
+          Conseil, formation, audit et évaluation ISO à l&apos;international, par
+          des auditeurs certifiés.
         </p>
 
         <div className="flex flex-wrap items-center gap-3">

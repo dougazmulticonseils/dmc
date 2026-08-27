@@ -40,7 +40,26 @@ export default async function NormePage({
   const formations = n.formationsLiees
     .map((s) => toutesFormations.find((f) => f.slug === s))
     .filter((x): x is NonNullable<typeof x> => Boolean(x));
-  const autres = toutesNormes.filter((x) => x.slug !== slug).slice(0, 3);
+  /**
+   * Voisines proposées en fin de colonne : fenêtre glissante et circulaire.
+   *
+   * Auparavant : `toutesNormes.filter(…).slice(0, 3)`. Toutes les fiches
+   * renvoyaient donc vers les trois premières de la liste, et les autres ne
+   * recevaient aucun lien de leurs sœurs. À neuf normes le défaut restait
+   * discret ; à quatorze, onze pages seraient devenues orphelines du maillage
+   * latéral - exactement ce que ce bloc est censé empêcher.
+   *
+   * En partant de la suivante et en bouclant, chaque norme est citée par
+   * exactement trois autres : la distribution est parfaitement égale, et
+   * déterministe, donc identique pour un robot d'indexation et pour un
+   * visiteur.
+   */
+  const rang = toutesNormes.findIndex((x) => x.slug === slug);
+  const combien = Math.min(3, toutesNormes.length - 1);
+  const autres = Array.from(
+    { length: Math.max(0, combien) },
+    (_, k) => toutesNormes[(rang + 1 + k) % toutesNormes.length],
+  );
 
   const faqUtiles = n.faq.filter((q) => q.question && q.reponse);
 

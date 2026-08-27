@@ -90,7 +90,7 @@ export default async function CataloguePage({
             Se former aux normes avec un auditeur accrédité
           </h1>
           <p className="prose-col text-body-lg">
-            Nos formations sont animées par un consultant-formateur certifié AFAQ AFNOR.
+            Nos formations sont animées par des consultants-formateurs certifiés.
             Elles se poursuivent naturellement par un accompagnement à la certification
             lorsque votre organisation décide de franchir le pas.
           </p>

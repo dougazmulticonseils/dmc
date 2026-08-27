@@ -15,10 +15,17 @@ import Image from "next/image";
 
 const PORTRAIT: string | null = "/sami-dougaz.jpg";
 
-/** Les deux accréditations confirmées par le client le 06/08/2026 :
- *  l'une porte sur la personne, l'autre sur le cabinet. */
+/** Les deux accréditations : l'une porte sur la personne, l'autre sur le
+ *  cabinet.
+ *
+ *  ⚠️ Le client avait confirmé « certifié AFAQ AFNOR » le 06/08/2026, puis
+ *  s'est repris le 27/08/2026 : la mention était fausse. Les registres
+ *  réellement détenus sont IRCA et ICA. Le libellé reste générique - donc
+ *  vrai - tant que l'intitulé exact et les numéros d'enregistrement n'ont pas
+ *  été fournis. AFAQ AFNOR figure désormais parmi les partenaires, pas parmi
+ *  les accréditations. */
 const ACCREDITATIONS = [
-  "Auditeur et consultant certifié AFAQ AFNOR",
+  "Auditeur et consultant certifié",
   "Centre de formation certifié, habilité à délivrer des attestations",
 ];
 

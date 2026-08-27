@@ -75,7 +75,7 @@ export default function Image() {
               display: "flex",
             }}
           >
-            Conseil, formation et audit - auditeur certifié AFAQ AFNOR
+            Conseil, formation, audit et évaluation ISO à l&apos;international
           </div>
         </div>
 

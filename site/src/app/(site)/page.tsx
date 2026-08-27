@@ -169,8 +169,8 @@ export default async function Home() {
       {aLaUne.length > 0 && (
         <Tranche fond="teinte">
           <EnteteTranche surtitre="Formation" titre="Se former avant de se certifier">
-            {formations.length} formations animées par un consultant-formateur
-            certifié AFAQ AFNOR, du premier contact avec la norme jusqu&apos;à
+            {formations.length} formations animées par des consultants-formateurs
+            certifiés, du premier contact avec la norme jusqu&apos;à
             l&apos;audit interne.
           </EnteteTranche>
 

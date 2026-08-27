@@ -573,7 +573,10 @@ function bandeauPreuves() {
   const P: [string, string][] = [
     ["2009", "Année de création"],
     ["100+", "Organisations accompagnées"],
-    ["AFAQ AFNOR", "Auditeur certifié"],
+    // Comptée plutôt qu'écrite en dur : la plaquette suit le catalogue si un
+    // cinquième domaine apparaît. Remplace une mention d'accréditation qui
+    // s'est révélée inexacte (voir BlocExpert).
+    [String(services.length), "Domaines d'intervention"],
   ];
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
 ${P.map(

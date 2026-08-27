@@ -39,7 +39,7 @@ const HABILLAGE: Record<
 export const metadata: Metadata = {
   title: "Nos services",
   description:
-    "Conseil et accompagnement à la certification, audit et évaluation, formation, veille normative. Cabinet tunisien accrédité AFAQ AFNOR depuis 2009.",
+    "Conseil et accompagnement à la certification, audit et évaluation, formation, veille normative. Cabinet tunisien de conseil et d'audit ISO depuis 2009.",
 };
 
 export default function ServicesPage() {

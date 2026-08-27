@@ -96,7 +96,7 @@ export const services: Service[] = [
     ],
     metaTitle: "Audit à blanc et audit interne ISO en Tunisie | DMC",
     metaDescription:
-      "Audits à blanc, audits internes externalisés et audits fournisseurs par un auditeur certifié AFAQ AFNOR. Constats exploitables, pas une liste de reproches.",
+      "Audits à blanc, audits internes externalisés et audits fournisseurs par des auditeurs certifiés. Constats exploitables, pas une liste de reproches.",
   },
   {
     slug: "formation",
@@ -105,7 +105,7 @@ export const services: Service[] = [
     resume:
       "Un catalogue complet, en inter-entreprises, en intra ou sur mesure.",
     accroche:
-      "Nos formations sont animées par un consultant-formateur certifié AFAQ AFNOR, qui audite les mêmes systèmes le reste de l'année. Les cas pratiques viennent du terrain, pas d'un manuel.",
+      "Nos formations sont animées par des consultants-formateurs certifiés, qui auditent les mêmes systèmes le reste de l'année. Les cas pratiques viennent du terrain, pas d'un manuel.",
     prestations: [
       {
         titre: "Comprendre et mettre en œuvre une norme",
