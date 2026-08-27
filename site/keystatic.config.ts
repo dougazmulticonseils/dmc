@@ -353,12 +353,24 @@ export default config({
           label: "Niveau",
           description:
             "Détermine le badge affiché dans le catalogue. « Rare » remplace l'ancienne case « Expertise rare ».",
+          // Les libellés doivent reproduire ceux du médaillon affiché sur le
+          // site (BadgeNiveau.tsx) : sans quoi on choisit « Avancé » ici et le
+          // visiteur lit « Lead Implementer ».
+          // « Lead Implementer » nomme un parcours certifiant, pas un niveau de
+          // difficulté : à ne retenir que pour les formations qui en relèvent.
           options: [
-            { label: "Fondamentaux", value: "basique" },
-            { label: "Avancé", value: "avancee" },
+            { label: "Initiation", value: "basique" },
+            { label: "Lead Implementer", value: "avancee" },
             { label: "Expertise rare", value: "rare" },
           ],
           defaultValue: "basique",
+        }),
+        programmeCnfcpp: fields.file({
+          label: "Programme au format CNFCPP",
+          directory: "public/programmes",
+          publicPath: "/programmes/",
+          description:
+            "Facultatif. Téléversez le programme depuis votre ordinateur (PDF ou tableur). Il apparaîtra en téléchargement sur la fiche, sous les formations liées - c'est le document que l'entreprise cliente présente pour faire valoir la formation auprès du fonds de formation. Sans fichier, aucun bloc n'est affiché.",
         }),
         prix: fields.number({
           label: "Tarif HT (TND)",

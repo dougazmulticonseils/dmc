@@ -1,3 +1,5 @@
+import fs from "node:fs/promises";
+import path from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -10,6 +12,46 @@ import {
 } from "@/lib/content";
 import ReferentielSelector from "@/components/ReferentielSelector";
 import SessionsFormation from "@/components/SessionsFormation";
+
+/** Types de fichiers attendus, nommés comme le lecteur les reconnaît. */
+const TYPES: Record<string, string> = {
+  pdf: "PDF",
+  xlsx: "Excel",
+  xls: "Excel",
+  csv: "CSV",
+  doc: "Word",
+  docx: "Word",
+};
+
+/**
+ * Décrit le programme téléversé : son type réel et son poids.
+ *
+ * Le libellé suit ce que le client a effectivement déposé, il ne le présume
+ * pas : un bouton annonçant « PDF » qui délivre un tableur est un défaut de
+ * confiance, et le champ CMS accepte les deux.
+ *
+ * Renvoie `null` si le fichier est introuvable - il a pu être retiré du dépôt
+ * sans que la fiche soit mise à jour. Mieux vaut ne rien afficher qu'un lien
+ * mort. La lecture disque a lieu au moment de la génération statique, où
+ * `public/` est présent en entier.
+ */
+async function decrireProgramme(cheminPublic: string) {
+  const ext = (cheminPublic.split(".").pop() ?? "").toLowerCase();
+  try {
+    const { size } = await fs.stat(
+      path.join(process.cwd(), "public", cheminPublic),
+    );
+    return {
+      type: TYPES[ext] ?? ext.toUpperCase(),
+      poids:
+        size < 1024 * 1024
+          ? `${Math.max(1, Math.round(size / 1024))} ko`
+          : `${(size / 1024 / 1024).toFixed(1)} Mo`,
+    };
+  } catch {
+    return null;
+  }
+}
 
 export async function generateStaticParams() {
   const formations = await getFormations();
@@ -51,6 +93,10 @@ export default async function FichePage({
   const liees = f.formationsLiees
     .map((s) => toutes.find((x) => x.slug === s))
     .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+  const programme = f.programmeCnfcpp
+    ? await decrireProgramme(f.programmeCnfcpp)
+    : null;
 
   // JSON-LD Course - backlog E10-14
   const jsonLd = {
@@ -254,6 +300,33 @@ export default async function FichePage({
                   </li>
                 ))}
               </ul>
+            </div>
+          )}
+
+          {/* Le programme au format CNFCPP est ce que l'entreprise cliente
+              présente pour faire valoir la formation auprès du fonds de
+              formation - autrement dit pour s'en faire rembourser une part.
+              C'est un argument de vente, pas une pièce jointe anodine.
+              Le bloc n'existe que si un fichier a réellement été téléversé et
+              qu'il est lisible sur le disque : voir decrireProgramme(). */}
+          {programme && f.programmeCnfcpp && (
+            <div className="mt-6 rounded-card border border-line p-6">
+              <h2 className="text-h3 mb-2">Programme de formation</h2>
+              <p className="mb-4 text-sm text-ink-300">
+                Au format CNFCPP, à joindre à votre dossier de prise en charge.
+              </p>
+              <a
+                href={f.programmeCnfcpp}
+                download
+                className="block rounded-btn border border-brand-700 px-4 py-3 text-center font-semibold text-brand-700 transition hover:bg-brand-700 hover:text-white"
+              >
+                Télécharger
+                {/* Type et poids annoncés : on ne fait pas cliquer à l'aveugle,
+                    et c'est le fichier réel qui parle, pas une supposition. */}
+                <span className="block text-xs font-normal opacity-80">
+                  {programme.type} · {programme.poids}
+                </span>
+              </a>
             </div>
           )}
         </aside>

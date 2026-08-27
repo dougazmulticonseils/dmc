@@ -70,7 +70,13 @@ export async function envoyerDemande(
     // recopiées dans la notification - illisible, et le jeton d'action n'a rien
     // à faire dans un e-mail.
     if (cle.startsWith("$")) continue;
-    champs[cle] = valeur.trim();
+    const v = valeur.trim();
+    if (!v) continue;
+    // Un groupe de cases à cocher poste une entrée PAR case cochée, toutes sous
+    // le même nom. Une simple affectation ne gardait que la dernière : un
+    // prospect cochant ISO 9001, 14001 et 45001 ne voyait remonter que 45001,
+    // et le devis partait sur un périmètre faux sans que personne le sache.
+    champs[cle] = champs[cle] ? `${champs[cle]}, ${v}` : v;
   }
 
   const erreurs: Record<string, string> = {};

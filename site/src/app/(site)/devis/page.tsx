@@ -16,10 +16,25 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
+/**
+ * Les deux natures de mission qu'un devis peut couvrir.
+ *
+ * L'ordre compte : la valeur reçue en paramètre d'URL est résolue par index,
+ * et l'accompagnement reste le choix par défaut.
+ */
+const PRESTATIONS = [
+  "Accompagnement à la certification",
+  "Audit et évaluation",
+] as const;
+
 export default async function DevisPage({
   searchParams,
 }: {
-  searchParams: Promise<{ norme?: string; formation?: string }>;
+  searchParams: Promise<{
+    norme?: string;
+    formation?: string;
+    prestation?: string;
+  }>;
 }) {
   const [normes, formations, params] = await Promise.all([
     getNormes(),
@@ -32,6 +47,12 @@ export default async function DevisPage({
   // pour que le prospect n'ait pas à ressaisir ce qu'il vient de lire.
   const normePrechoisie = normes.find((n) => n.slug === params.norme)?.code;
   const formationVisee = formations.find((f) => f.slug === params.formation);
+
+  // Une page de norme propose désormais deux portes d'entrée. Le paramètre
+  // choisit laquelle est pré-sélectionnée ; toute autre valeur retombe sur
+  // l'accompagnement, qui reste la demande la plus fréquente.
+  const prestationPrechoisie =
+    params.prestation === "audit" ? PRESTATIONS[1] : PRESTATIONS[0];
 
   return (
     <div className="container-page grid gap-14 py-14 md:py-20 lg:grid-cols-[1fr_320px] lg:gap-20">
@@ -100,6 +121,15 @@ export default async function DevisPage({
               </GroupeChamps>
 
               <GroupeChamps numero={2} titre="Votre besoin">
+                {/* En tête du groupe : c'est la question qui oriente toutes les
+                    suivantes, et celle qui décide qui traitera la demande. */}
+                <Selection
+                  nom="prestation"
+                  label="Nature de la prestation"
+                  requis
+                  options={[...PRESTATIONS]}
+                  defaut={prestationPrechoisie}
+                />
                 <CasesMultiples
                   nom="normes"
                   label="Norme ou référentiel visé"

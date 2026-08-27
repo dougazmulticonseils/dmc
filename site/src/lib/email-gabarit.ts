@@ -92,21 +92,39 @@ const LOGO_H = 82;
 
 /* ------------------------------------------------------------- vocabulaire */
 
+/**
+ * Noms lisibles des champs.
+ *
+ * ⚠️ Les clés doivent correspondre EXACTEMENT aux attributs `name` des
+ * formulaires. Elles avaient divergé : neuf champs réellement postés
+ * (`formationSouhaitee`, `nbParticipants`, `dateSession`, `creneau`,
+ * `format`, `situation`, `normes`, `fonction`, `session`) n'y figuraient pas
+ * et arrivaient dans les courriers sous leur nom technique, tandis que quatre
+ * entrées décrivaient des champs qui n'existaient plus.
+ *
+ * En ajouter un ici sans l'ajouter à ORDRE le renvoie en fin de message.
+ */
 export const LIBELLES: Record<string, string> = {
   type: "Type de demande",
-  nom: "Nom",
+  prestation: "Prestation demandée",
   societe: "Société",
+  secteur: "Secteur d'activité",
+  effectif: "Effectif",
+  normes: "Normes visées",
+  situation: "Situation actuelle",
+  echeance: "Échéance souhaitée",
+  formation: "Formation",
+  formationSouhaitee: "Formation souhaitée",
+  session: "Session",
+  dateSession: "Date de session",
+  nbParticipants: "Nombre de participants",
+  format: "Modalité",
+  creneau: "Créneau souhaité",
+  nom: "Nom",
+  fonction: "Fonction",
   email: "Email",
   telephone: "Téléphone",
   message: "Message",
-  norme: "Norme concernée",
-  formation: "Formation",
-  effectif: "Effectif",
-  secteur: "Secteur",
-  echeance: "Échéance visée",
-  disponibilites: "Disponibilités",
-  participants: "Participants",
-  modalite: "Modalité",
   consentement: "Consentement",
   recuLe: "Reçu le",
 };
@@ -129,18 +147,27 @@ const TITRES_VISITEUR: Record<string, string> = {
 /** Ordre de lecture imposé. Sans lui, les champs sortent dans l'ordre du
  *  FormData, qui suit le DOM et change dès qu'on déplace un champ. */
 const ORDRE = [
+  // Ce que le demandeur veut, avant qui il est : le sujet du courrier.
+  "prestation",
   "societe",
-  "nom",
-  "email",
-  "telephone",
-  "norme",
-  "formation",
   "secteur",
   "effectif",
-  "participants",
-  "modalite",
+  "normes",
+  "situation",
   "echeance",
-  "disponibilites",
+  "formation",
+  "formationSouhaitee",
+  "session",
+  "dateSession",
+  "nbParticipants",
+  "format",
+  "creneau",
+  "nom",
+  "fonction",
+  "email",
+  "telephone",
+  // Toujours en dernier : c'est le seul champ de longueur libre, et le placer
+  // ailleurs couperait la lecture du tableau en deux.
   "message",
 ];
 
@@ -186,14 +213,22 @@ export function dateLisible(iso: string) {
   }).format(d);
 }
 
-/** Champs à afficher, ordonnés et nettoyés des rouages internes. */
-function champsUtiles(demande: Record<string, string>) {
+/**
+ * Champs à afficher, ordonnés et nettoyés des rouages internes.
+ *
+ * La clé technique est conservée à côté du libellé : les appelants filtrent
+ * dessus. Filtrer sur le libellé rendait le tri muet dès qu'un intitulé
+ * changeait - un champ exclu réapparaissait sans que rien ne le signale.
+ */
+type Ligne = [cle: string, libelle: string, valeur: string];
+
+function champsUtiles(demande: Record<string, string>): Ligne[] {
   const vus = new Set<string>();
-  const sortie: [string, string][] = [];
+  const sortie: Ligne[] = [];
   for (const cle of ORDRE) {
     const v = demande[cle];
     if (v) {
-      sortie.push([LIBELLES[cle] ?? cle, v]);
+      sortie.push([cle, LIBELLES[cle] ?? cle, v]);
       vus.add(cle);
     }
   }
@@ -203,7 +238,7 @@ function champsUtiles(demande: Record<string, string>) {
   for (const [cle, v] of Object.entries(demande)) {
     if (!v || vus.has(cle)) continue;
     if (cle === "type" || cle === "recuLe" || cle === "consentement") continue;
-    sortie.push([LIBELLES[cle] ?? cle, v]);
+    sortie.push([cle, LIBELLES[cle] ?? cle, v]);
   }
   return sortie;
 }
@@ -241,13 +276,13 @@ function bouton(libelle: string, href: string) {
  * colonne de libellés en `nowrap` volait un tiers de la largeur au contenu, et
  * sur téléphone elle écrasait les messages longs en colonne d'un mot.
  */
-function tableauChamps(lignes: [string, string][]) {
+function tableauChamps(lignes: Ligne[]) {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 ${lignes
   .map(
-    ([cle, val], i) => `<tr><td style="padding:${i === 0 ? "0" : "22px"} 0 0;">
+    ([, libelle, val], i) => `<tr><td style="padding:${i === 0 ? "0" : "22px"} 0 0;">
 ${i === 0 ? "" : `<div style="border-top:1px solid ${LIGNE};height:22px;line-height:22px;font-size:0;">&nbsp;</div>`}
-<div style="font-family:${POLICE};font-size:12px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:${GRIS};padding-bottom:7px;">${ech(cle)}</div>
+<div style="font-family:${POLICE};font-size:12px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:${GRIS};padding-bottom:7px;">${ech(libelle)}</div>
 <div style="font-family:${POLICE};font-size:16px;line-height:1.62;color:${ENCRE};">${multiligne(val)}</div>
 </td></tr>`,
   )
@@ -406,7 +441,7 @@ export function notificationInterne(demande: Record<string, string>): Courrier {
     titre.toUpperCase(),
     recu ? `Reçu le ${recu}` : "",
     "",
-    ...lignes.map(([c, v]) => `${c} : ${v}`),
+    ...lignes.map(([, c, v]) => `${c} : ${v}`),
     "",
     demande.consentement ? "Consentement : accordé" : "",
     `-- Notification automatique du site ${SITE}`,
@@ -472,11 +507,11 @@ export function accuseReception(demande: Record<string, string>): Courrier {
   const type = demande.type ?? "contact";
   const objet = TITRES_VISITEUR[type] ?? "votre demande";
   const prenom = (demande.nom ?? "").trim().split(/\s+/)[0] ?? "";
-  const lignes = champsUtiles(demande).filter(
-    // Inutile de lui réciter ses propres coordonnées : ce qui compte, c'est la
-    // trace de ce qu'il a demandé.
-    ([cle]) => cle !== "Nom" && cle !== "Email" && cle !== "Téléphone",
-  );
+  // Inutile de lui réciter ses propres coordonnées : ce qui compte, c'est la
+  // trace de ce qu'il a demandé. Filtré sur la clé technique, pas sur le
+  // libellé - celui-ci peut changer sans qu'on y pense.
+  const IDENTITE = new Set(["nom", "fonction", "email", "telephone"]);
+  const lignes = champsUtiles(demande).filter(([cle]) => !IDENTITE.has(cle));
 
   const texte = [
     `Bonjour${prenom ? ` ${prenom}` : ""},`,
@@ -489,7 +524,7 @@ export function accuseReception(demande: Record<string, string>): Courrier {
       ? [
           "Récapitulatif de votre demande :",
           "",
-          ...lignes.map(([c, v]) => `${c} : ${v}`),
+          ...lignes.map(([, c, v]) => `${c} : ${v}`),
           "",
         ]
       : []),

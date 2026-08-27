@@ -271,18 +271,34 @@ export default async function NormePage({
             </section>
           )}
 
+          {/* Deux portes d'entrée plutôt qu'une. L'audit et l'évaluation
+              constituent une mission à part entière - un audit à blanc, un
+              audit interne externalisé - et pas seulement une étape d'un
+              accompagnement. Confondus dans un unique « demander un devis »,
+              ils restaient invisibles depuis les pages de normes, qui sont
+              pourtant le premier point d'entrée des visiteurs.
+              Chaque lien pré-règle le formulaire : le prospect arrive sur la
+              bonne nature de prestation, avec sa norme déjà cochée. */}
           <section className="rounded-card border border-line bg-brand-50 p-6">
             <h2 className="text-h3 mb-2">Un projet {n.code} ?</h2>
             <p className="prose-col mb-5 text-[15px]">
               Décrivez-nous votre situation et l&apos;échéance visée. Le diagnostic initial
               permet de vous donner une date ferme dès les premières semaines.
             </p>
-            <Link
-              href={`/devis?norme=${slug}`}
-              className="inline-block rounded-btn bg-brand-700 px-5 py-3 font-semibold text-white transition hover:bg-brand-800"
-            >
-              Demander un devis
-            </Link>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href={`/devis?norme=${slug}`}
+                className="inline-block rounded-btn bg-brand-700 px-5 py-3 font-semibold text-white transition hover:bg-brand-800"
+              >
+                Devis accompagnement
+              </Link>
+              <Link
+                href={`/devis?norme=${slug}&prestation=audit`}
+                className="inline-block rounded-btn border border-brand-700 bg-surface px-5 py-3 font-semibold text-brand-700 transition hover:bg-brand-700 hover:text-white"
+              >
+                Devis audit et évaluation
+              </Link>
+            </div>
           </section>
         </article>
 
