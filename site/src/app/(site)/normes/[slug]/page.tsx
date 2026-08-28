@@ -121,7 +121,39 @@ export default async function NormePage({
             {n.code} · {n.intitule}
           </p>
           <h1 className="text-h1 mb-5">{n.titre}</h1>
-          <p className="prose-col text-body-lg mb-12">{n.accroche}</p>
+          {/* L'encadré ci-dessous fournit sa propre respiration : sans lui,
+              l'accroche doit reprendre l'écart d'origine. */}
+          <p
+            className={`prose-col text-body-lg ${
+              n.regime !== "certification" ? "mb-8" : "mb-12"
+            }`}
+          >
+            {n.accroche}
+          </p>
+
+          {/* Dire tout de suite qu'une norme ne se certifie pas, plutôt que de
+              laisser le visiteur le découvrir en fin de parcours commercial.
+              Un cabinet qui vend de la conformité ne peut pas se permettre de
+              laisser croire à un certificat qui n'existe pas - et l'annoncer
+              franchement vaut argument : nous en appliquons les lignes
+              directrices, ce que beaucoup ne savent pas faire.
+              Encadré neutre et non alarmant : c'est une précision, pas une
+              mise en garde. */}
+          {n.regime !== "certification" && (
+            <aside className="mb-12 rounded-card border border-line bg-surface-2 p-6">
+              <p className="mb-1.5 text-sm font-semibold text-ink-900">
+                {n.regime === "verification"
+                  ? `${n.code} ne délivre pas de certificat`
+                  : `${n.code} n'est pas une norme certifiable`}
+              </p>
+              <p className="prose-col text-[15px] text-ink-500">
+                {n.regimeNote ||
+                  (n.regime === "verification"
+                    ? "Cette norme donne lieu à une vérification par une tierce partie, et non à une certification. Nous accompagnons la démarche et préparons cette vérification."
+                    : "Cette norme énonce des lignes directrices : aucun organisme ne délivre de certificat sur son fondement. Nous accompagnons la mise en œuvre de ses recommandations.")}
+              </p>
+            </aside>
+          )}
 
           {n.definition && (
             <section className="mb-10">
@@ -160,6 +192,37 @@ export default async function NormePage({
                       className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600"
                     />
                     <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {/* Le paysage autour d'une norme - labels nationaux, dispositifs de
+              notation, référentiels voisins - est illisible pour un visiteur
+              qui découvre le sujet. On le pose ici en disant à chaque fois ce
+              qui s'obtient réellement : un certificat, une évaluation ou une
+              simple vérification. */}
+          {n.associes.length > 0 && (
+            <section className="mb-10">
+              <h2 className="text-h2 mb-4">Labels et référentiels associés</h2>
+              <ul className="space-y-4">
+                {n.associes.map((a) => (
+                  <li
+                    key={a.nom}
+                    className="rounded-card border border-line p-5"
+                  >
+                    <p className="font-semibold text-ink-900">{a.nom}</p>
+                    {a.organisme && (
+                      <p className="mt-0.5 text-sm text-brand-700">
+                        {a.organisme}
+                      </p>
+                    )}
+                    {a.detail && (
+                      <p className="prose-col mt-2 text-[15px] text-ink-500">
+                        {a.detail}
+                      </p>
+                    )}
                   </li>
                 ))}
               </ul>

@@ -3,6 +3,8 @@
   "intitule": "Management de la qualité",
   "titre": "Certification ISO 9001 en Tunisie : accompagnement",
   "accroche": "Un client, un appel d'offres ou un donneur d'ordre exige votre certification ISO 9001 ? Nous accompagnons les organisations tunisiennes du diagnostic initial jusqu'à l'audit de certification : cartographie des processus, maîtrise des risques, documentation utile et préparation des équipes.",
+  "regime": "certification",
+  "regimeNote": "",
   "resume": "La norme de référence du management de la qualité, exigée par un nombre croissant de donneurs d'ordre.",
   "definition": "L'ISO 9001 définit les exigences d'un système de management de la qualité. Elle repose sur l'approche processus, la prise en compte des risques et l'amélioration continue. C'est la norme de management la plus répandue au monde et, dans la pratique, la porte d'entrée vers les autres référentiels.",
   "pourQui": "Toute organisation, quels que soient sa taille et son secteur. En Tunisie, la demande vient le plus souvent d'un donneur d'ordre, d'un appel d'offres public, ou d'un client à l'export qui impose la certification à ses fournisseurs.",
@@ -17,6 +19,7 @@
     "Clarifier les responsabilités et réduire les erreurs récurrentes par la maîtrise des processus",
     "Disposer d'indicateurs de pilotage partagés entre la direction et les équipes"
   ],
+  "associes": [],
   "demarche": [
     {
       "etape": "Diagnostic initial",

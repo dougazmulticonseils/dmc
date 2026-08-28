@@ -3,6 +3,8 @@
   "intitule": "Management environnemental",
   "titre": "Certification ISO 14001 en Tunisie : accompagnement",
   "accroche": "La certification ISO 14001 démontre que votre organisation maîtrise ses impacts environnementaux et ses obligations réglementaires. Nous vous accompagnons de l'analyse environnementale jusqu'à l'audit de certification, en intégrant les exigences de la réglementation tunisienne.",
+  "regime": "certification",
+  "regimeNote": "",
   "resume": "Maîtriser ses impacts environnementaux et sa conformité réglementaire, et pouvoir le prouver.",
   "definition": "L'ISO 14001 définit les exigences d'un système de management environnemental. Elle repose sur l'identification des aspects et impacts environnementaux, la maîtrise des obligations de conformité et l'amélioration continue de la performance environnementale.",
   "pourQui": "Les organisations dont l'activité a un impact environnemental significatif, celles soumises à autorisation d'exploitation, et celles dont les clients européens exigent une démarche environnementale formalisée.",
@@ -17,6 +19,7 @@
     "Répondre aux exigences environnementales des donneurs d'ordre européens",
     "Réduire les consommations et les coûts de traitement des déchets"
   ],
+  "associes": [],
   "demarche": [
     {
       "etape": "Diagnostic initial",

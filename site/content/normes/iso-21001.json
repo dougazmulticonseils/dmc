@@ -1,0 +1,77 @@
+{
+  "code": "ISO 21001",
+  "intitule": "Organismes d'éducation et de formation",
+  "titre": "Certification ISO 21001 en Tunisie : accompagnement",
+  "accroche": "L'ISO 21001 est la norme de management des organismes d'éducation et de formation. Sa particularité : elle place l'apprenant, et non le client payeur, au centre du système. Nous accompagnons les écoles, universités et centres de formation dans la construction de ce système, de la définition des besoins des apprenants jusqu'à la certification.",
+  "regime": "certification",
+  "regimeNote": "",
+  "resume": "Structurer un organisme de formation autour des besoins réels des apprenants.",
+  "definition": "L'ISO 21001 définit les exigences d'un système de management applicable aux organismes qui délivrent de l'éducation ou de la formation. Elle reprend la structure de l'ISO 9001 mais en déplace le centre de gravité : le bénéficiaire principal est l'apprenant, distinct du client qui finance. Elle couvre la conception pédagogique, l'évaluation des acquis, l'accessibilité et la protection des données des apprenants.",
+  "pourQui": "Les établissements d'enseignement privé, les universités, les centres de formation professionnelle et les organismes de formation continue qui veulent structurer leur offre et se distinguer sur un marché où la qualité est difficile à démontrer.",
+  "secteurs": [
+    "Éducation",
+    "Formation professionnelle",
+    "Enseignement supérieur",
+    "Services"
+  ],
+  "benefices": [
+    "Démontrer une qualité pédagogique par des preuves, sur un marché où chacun l'affirme",
+    "Distinguer le besoin de l'apprenant de celui du financeur, et cesser de les confondre",
+    "Répondre aux exigences des entreprises clientes et des bailleurs qui financent la formation",
+    "Structurer l'évaluation des acquis au lieu de s'en remettre à la satisfaction déclarée"
+  ],
+  "associes": [],
+  "demarche": [
+    {
+      "etape": "Diagnostic initial",
+      "description": "État des lieux de l'existant et analyse d'écart avec les exigences de la norme. C'est à l'issue de cette étape que nous vous donnons une échéance ferme.",
+      "duree": ""
+    },
+    {
+      "etape": "Plan de mise en conformité",
+      "description": "Feuille de route : chantiers, responsables, jalons et charge interne à prévoir, validés avec la direction.",
+      "duree": ""
+    },
+    {
+      "etape": "Mise en œuvre accompagnée",
+      "description": "Construction du système avec vos équipes - conception pédagogique, évaluation des acquis, suivi des apprenants, formation des acteurs. Nous travaillons avec vos équipes plutôt qu'à leur place, pour que le système reste vivant après la certification.",
+      "duree": ""
+    },
+    {
+      "etape": "Audit à blanc",
+      "description": "Audit complet dans les conditions réelles de l'audit de certification, suivi d'un plan d'actions correctives priorisé.",
+      "duree": ""
+    },
+    {
+      "etape": "Audit de certification",
+      "description": "Assistance pendant l'audit de l'organisme certificateur et traitement des écarts éventuels jusqu'à l'obtention du certificat.",
+      "duree": ""
+    }
+  ],
+  "dureeIndicative": "",
+  "coutIndicatif": "",
+  "financements": "",
+  "faq": [
+    {
+      "question": "Quelle différence avec l'ISO 9001 ?",
+      "reponse": "L'ISO 9001 raisonne en clients ; l'ISO 21001 distingue l'apprenant du financeur, qui n'ont pas les mêmes attentes. Un employeur veut des compétences opérationnelles, un stagiaire veut aussi une progression et une reconnaissance. La norme oblige à traiter les deux, là où l'ISO 9001 laisse cette confusion possible."
+    },
+    {
+      "question": "Un organisme déjà certifié ISO 9001 doit-il tout reprendre ?",
+      "reponse": "Non. La structure de haut niveau est commune : politique, processus, revue de direction, amélioration. L'effort porte sur les exigences propres à l'éducation - conception pédagogique, évaluation des acquis, accessibilité, données des apprenants. C'est une extension, pas une reconstruction."
+    },
+    {
+      "question": "La certification remplace-t-elle un agrément d'État ?",
+      "reponse": "Non, et il ne faut pas les confondre. Un agrément autorise à exercer ; l'ISO 21001 atteste d'une organisation interne. Les deux se complètent, aucune ne se substitue à l'autre."
+    }
+  ],
+  "formationsLiees": [],
+  "phare": false,
+  "brouillon": true,
+  "ordre": 75,
+  "reliure": "auto",
+  "seo": {
+    "metaTitle": "Certification ISO 21001 en Tunisie - accompagnement | DMC",
+    "metaDescription": "Accompagnement à la certification ISO 21001 en Tunisie : organismes de formation, conception pédagogique, évaluation des acquis. Cabinet dirigé par un auditeur certifié."
+  }
+}

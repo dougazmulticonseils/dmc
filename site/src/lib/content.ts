@@ -78,20 +78,34 @@ export type NormeEntry = Awaited<
 >;
 export type Norme = NonNullable<NormeEntry> & { slug: string };
 
-/** Toutes les normes, triées par `ordre`. */
+/**
+ * Toutes les normes publiées, triées par `ordre`.
+ *
+ * ⚠️ La case « Brouillon » existait dans le CMS depuis l'origine sans être
+ * lue nulle part : une fiche cochée brouillon s'affichait quand même, en
+ * ligne, avec son contenu de travail. Le filtre est ici, à la source, pour que
+ * toute page listant des normes en hérite sans avoir à y penser.
+ */
 export const getNormes = cache(
   async (): Promise<Norme[]> =>
     memoise("normes", async () => {
       const entries = await reader.collections.normes.all();
       return entries
         .map((e) => ({ ...e.entry, slug: e.slug }))
+        .filter((n) => !n.brouillon)
         .sort((a, b) => (a.ordre ?? 999) - (b.ordre ?? 999));
     }),
 );
 
+/**
+ * Une norme par son identifiant. Renvoie `null` pour un brouillon : sans quoi
+ * la fiche resterait atteignable par son adresse directe, et donc indexable,
+ * alors qu'elle a disparu de toutes les listes.
+ */
 export const getNorme = cache(async (slug: string): Promise<Norme | null> => {
   const entry = await reader.collections.normes.read(slug);
-  return entry ? { ...entry, slug } : null;
+  if (!entry || entry.brouillon) return null;
+  return { ...entry, slug };
 });
 
 export type Personne = Awaited<

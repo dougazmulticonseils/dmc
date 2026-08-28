@@ -3,6 +3,8 @@
   "intitule": "Sécurité des denrées alimentaires",
   "titre": "Certification ISO 22000 en Tunisie : accompagnement",
   "accroche": "L'ISO 22000 est le référentiel international de la sécurité des denrées alimentaires. Nous accompagnons la construction du plan HACCP, la mise en place des programmes prérequis et la traçabilité, jusqu'à la certification - y compris vers les référentiels privés type FSSC 22000.",
+  "regime": "certification",
+  "regimeNote": "",
   "resume": "Sécuriser toute la chaîne alimentaire, du plan HACCP jusqu'à la traçabilité et au rappel.",
   "definition": "L'ISO 22000 combine les principes du HACCP, les programmes prérequis et la structure d'un système de management. Elle couvre toute la chaîne alimentaire, de la production primaire à la distribution, en passant par l'emballage et le transport.",
   "pourQui": "Les entreprises agroalimentaires, leurs fournisseurs d'emballage et de transport, et la restauration collective. En Tunisie, l'exigence vient très souvent d'un acheteur européen ou d'une chaîne de distribution.",
@@ -17,6 +19,7 @@
     "Réduire le risque sanitaire et le coût des non-conformités",
     "Disposer d'une traçabilité opérationnelle en cas de retrait ou de rappel"
   ],
+  "associes": [],
   "demarche": [
     {
       "etape": "Diagnostic initial",

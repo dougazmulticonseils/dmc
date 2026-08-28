@@ -132,6 +132,31 @@ export default config({
             "60 à 80 mots. Répond immédiatement à la question du visiteur - surtout pas « Bienvenue sur notre site ».",
           multiline: true,
         }),
+        /**
+         * Toutes les normes ne se certifient pas, et l'annoncer honnêtement
+         * vaut mieux que de laisser planer l'ambiguïté : l'ISO 26000 ou
+         * l'ISO 26800 énoncent des lignes directrices, l'ISO 14064 donne lieu
+         * à une vérification par tierce partie et non à un certificat.
+         * Publier « Certification ISO 26800 » serait faux, et faux sur le
+         * terrain même où le cabinet vend sa crédibilité.
+         */
+        regime: fields.select({
+          label: "Ce que la norme permet d'obtenir",
+          description:
+            "Détermine l'avertissement affiché en haut de la fiche. Dans le doute, vérifiez auprès de l'ISO : une norme de lignes directrices ne délivre jamais de certificat.",
+          options: [
+            { label: "Certification par un organisme accrédité", value: "certification" },
+            { label: "Vérification par tierce partie (pas de certificat)", value: "verification" },
+            { label: "Lignes directrices - non certifiable", value: "directives" },
+          ],
+          defaultValue: "certification",
+        }),
+        regimeNote: fields.text({
+          label: "Précision sur ce régime",
+          description:
+            "Affichée en encadré sous l'accroche, uniquement si la norme n'est pas certifiable. Dire ce que le cabinet apporte malgré tout - accompagner la mise en œuvre, préparer la vérification.",
+          multiline: true,
+        }),
         resume: fields.text({
           label: "Résumé court",
           description: "Une phrase, affichée dans la grille des normes.",
@@ -155,6 +180,33 @@ export default config({
           description: "Des faits concrets, pas des adjectifs.",
           itemLabel: (p) => p.value || "Bénéfice",
         }),
+        /**
+         * Ce qui gravite autour d'une norme sans être elle : labels nationaux,
+         * dispositifs de notation, référentiels voisins qui se vérifient au
+         * lieu de se certifier.
+         *
+         * Rassembler cela sur une seule page vaut mieux que d'en faire des
+         * fiches minces : une page dense se référence mieux que trois pages
+         * qui se disputent les mêmes requêtes. Sert surtout à la RSE, où le
+         * paysage est morcelé et où le visiteur ne sait pas ce qui se certifie.
+         */
+        associes: fields.array(
+          fields.object({
+            nom: fields.text({ label: "Nom" }),
+            organisme: fields.text({
+              label: "Délivré par",
+              description:
+                "L'organisme exact. Attribuer un label au mauvais émetteur décrédibilise toute la page.",
+            }),
+            detail: fields.text({ label: "Ce qu'il atteste", multiline: true }),
+          }),
+          {
+            label: "Labels et référentiels associés",
+            itemLabel: (p) => p.fields.nom.value || "Label",
+            description:
+              "Affichés sous les bénéfices. Préciser pour chacun s'il donne lieu à un certificat, à une évaluation ou à une simple vérification.",
+          },
+        ),
         demarche: fields.array(
           fields.object({
             etape: fields.text({ label: "Étape" }),

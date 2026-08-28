@@ -3,6 +3,8 @@
   "intitule": "Management de l'énergie",
   "titre": "Certification ISO 50001 en Tunisie : accompagnement",
   "accroche": "L'ISO 50001 transforme la maîtrise de l'énergie en démarche mesurable. Nous accompagnons la revue énergétique, la construction d'indicateurs exploitables et le plan d'actions, jusqu'à la certification.",
+  "regime": "certification",
+  "regimeNote": "",
   "resume": "Piloter la performance énergétique par les données et réduire durablement la facture.",
   "definition": "L'ISO 50001 définit les exigences d'un système de management de l'énergie. Elle repose sur la revue énergétique, l'identification des usages énergétiques significatifs et le pilotage par indicateurs de performance énergétique rapportés à une situation de référence.",
   "pourQui": "Les organisations dont la facture énergétique pèse sur la compétitivité : industrie de process, utilités, transport, grands bâtiments tertiaires.",
@@ -17,6 +19,7 @@
     "Objectiver les investissements de performance énergétique",
     "Répondre aux exigences énergétiques des donneurs d'ordre et des financeurs"
   ],
+  "associes": [],
   "demarche": [
     {
       "etape": "Diagnostic initial",

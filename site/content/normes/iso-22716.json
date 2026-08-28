@@ -3,6 +3,8 @@
   "intitule": "Bonnes pratiques de fabrication cosmétiques",
   "titre": "Certification ISO 22716 en Tunisie : accompagnement",
   "accroche": "L'ISO 22716 définit les bonnes pratiques de fabrication des produits cosmétiques. Elle conditionne l'accès aux marchés d'export et la crédibilité auprès des donneurs d'ordre. Nous accompagnons l'organisation des locaux et des flux, la documentation de lot et le contrôle qualité jusqu'à la certification.",
+  "regime": "certification",
+  "regimeNote": "",
   "resume": "Les BPF cosmétiques, exigées par les marchés d'export et les donneurs d'ordre européens.",
   "definition": "L'ISO 22716 décrit les bonnes pratiques de fabrication, de contrôle, de stockage et d'expédition des produits cosmétiques. Elle couvre le personnel, les locaux, les équipements, la production, le contrôle qualité, la sous-traitance et la gestion des réclamations.",
   "pourQui": "Les fabricants de cosmétiques et leurs sous-traitants, notamment ceux qui exportent vers l'Union européenne, où le respect des BPF est attendu, ainsi que les façonniers travaillant pour des marques internationales.",
@@ -16,6 +18,7 @@
     "Sécuriser la qualité de fabrication et la traçabilité des lots",
     "Répondre aux audits des donneurs d'ordre et des marques"
   ],
+  "associes": [],
   "demarche": [
     {
       "etape": "Diagnostic initial",

@@ -1,0 +1,82 @@
+{
+  "code": "ISO 46001",
+  "intitule": "Management de l'usage de l'eau",
+  "titre": "Certification ISO 46001 en Tunisie : accompagnement",
+  "accroche": "La Tunisie figure parmi les pays les plus exposés au stress hydrique, et les quotas industriels se resserrent. L'ISO 46001 installe un pilotage de l'usage de l'eau fondé sur la mesure : cartographie des consommations, identification des usages significatifs, indicateurs rapportés à une situation de référence. Nous accompagnons la revue initiale, la construction du plan d'efficience et la préparation de l'audit, jusqu'à la certification.",
+  "regime": "certification",
+  "regimeNote": "",
+  "resume": "Réduire et sécuriser sa consommation d'eau sur des bases mesurées.",
+  "definition": "L'ISO 46001 définit les exigences d'un système de management de l'usage de l'eau. Elle repose sur une revue initiale des consommations, l'identification des usages significatifs, la définition d'indicateurs d'efficience hydrique et leur suivi par rapport à une situation de référence. La norme ne fixe aucun seuil : c'est l'organisation qui définit ses objectifs et démontre son amélioration dans la durée.",
+  "pourQui": "Les organisations dont l'activité dépend de volumes d'eau importants, ou dont l'approvisionnement devient incertain : agroalimentaire, textile et délavage, tannerie, industrie de process, hôtellerie, exploitations agricoles.",
+  "secteurs": [
+    "Agroalimentaire",
+    "Textile",
+    "Industrie",
+    "Tourisme",
+    "Agriculture"
+  ],
+  "benefices": [
+    "Réduire une facture qui augmente, sur des consommations mesurées et non estimées",
+    "Sécuriser l'approvisionnement en anticipant restrictions et quotas plutôt qu'en les subissant",
+    "Répondre aux exigences hydriques des donneurs d'ordre et des chargeurs européens",
+    "Objectiver les investissements de recyclage et de réutilisation avant de les engager"
+  ],
+  "associes": [],
+  "demarche": [
+    {
+      "etape": "Diagnostic initial",
+      "description": "État des lieux de l'existant et analyse d'écart avec les exigences de la norme. C'est à l'issue de cette étape que nous vous donnons une échéance ferme.",
+      "duree": ""
+    },
+    {
+      "etape": "Plan de mise en conformité",
+      "description": "Feuille de route : chantiers, responsables, jalons et charge interne à prévoir, validés avec la direction.",
+      "duree": ""
+    },
+    {
+      "etape": "Mise en œuvre accompagnée",
+      "description": "Construction du système avec vos équipes - comptage, cartographie des usages, indicateurs, formation des acteurs. Nous travaillons avec vos équipes plutôt qu'à leur place, pour que le système reste vivant après la certification.",
+      "duree": ""
+    },
+    {
+      "etape": "Audit à blanc",
+      "description": "Audit complet dans les conditions réelles de l'audit de certification, suivi d'un plan d'actions correctives priorisé.",
+      "duree": ""
+    },
+    {
+      "etape": "Audit de certification",
+      "description": "Assistance pendant l'audit de l'organisme certificateur et traitement des écarts éventuels jusqu'à l'obtention du certificat.",
+      "duree": ""
+    }
+  ],
+  "dureeIndicative": "",
+  "coutIndicatif": "",
+  "financements": "",
+  "faq": [
+    {
+      "question": "Combien de temps faut-il pour obtenir la certification ISO 46001 ?",
+      "reponse": "Le délai dépend de trois facteurs : la taille et la complexité de votre organisation, la maturité de votre comptage actuel, et la disponibilité de vos équipes pendant le projet. Le diagnostic initial permet de vous donner une échéance ferme dès les premières semaines."
+    },
+    {
+      "question": "L'ISO 46001 impose-t-elle des objectifs chiffrés de réduction ?",
+      "reponse": "Non. La norme exige que vous fixiez des objectifs, que vous les mesuriez et que vous démontriez une amélioration : elle ne dit pas lesquels. C'est un point souvent mal compris, et c'est ce qui la rend applicable aussi bien à une conserverie qu'à un hôtel."
+    },
+    {
+      "question": "Faut-il un comptage sur chaque poste avant de commencer ?",
+      "reponse": "Non, et c'est rarement le cas au départ. La revue initiale identifie les usages significatifs, et l'instrumentation se déploie ensuite là où elle apporte une information exploitable. Compter partout coûte cher et n'améliore rien en soi."
+    },
+    {
+      "question": "Peut-on la combiner avec l'ISO 14001 ou l'ISO 50001 ?",
+      "reponse": "Oui, et c'est fréquent. Les trois normes partagent la même structure de haut niveau : politique, revue, indicateurs, revue de direction. Un système déjà en place absorbe l'ISO 46001 avec un effort nettement moindre qu'une démarche isolée."
+    }
+  ],
+  "formationsLiees": [],
+  "phare": false,
+  "brouillon": true,
+  "ordre": 55,
+  "reliure": "auto",
+  "seo": {
+    "metaTitle": "Certification ISO 46001 en Tunisie - accompagnement | DMC",
+    "metaDescription": "Accompagnement à la certification ISO 46001 en Tunisie : usage de l'eau, revue initiale, indicateurs d'efficience, audit. Cabinet dirigé par un auditeur certifié."
+  }
+}

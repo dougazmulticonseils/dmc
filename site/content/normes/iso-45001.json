@@ -3,6 +3,8 @@
   "intitule": "Santé et sécurité au travail",
   "titre": "Certification ISO 45001 en Tunisie : accompagnement",
   "accroche": "L'ISO 45001 structure la prévention des risques professionnels et engage la direction sur des résultats mesurables. Nous accompagnons l'identification des dangers, l'évaluation des risques et la mise en place d'un système qui tient au-delà de l'audit.",
+  "regime": "certification",
+  "regimeNote": "",
   "resume": "Réduire les risques professionnels et structurer la participation réelle des travailleurs.",
   "definition": "L'ISO 45001 définit les exigences d'un système de management de la santé et de la sécurité au travail. Sa particularité tient à l'exigence de consultation et de participation effective des travailleurs, qui va au-delà d'une simple information.",
   "pourQui": "Les organisations exposées à des risques professionnels significatifs, celles dont les donneurs d'ordre auditent les conditions de travail, et celles qui souhaitent réduire un taux d'accidents ou de sinistralité.",
@@ -17,6 +19,7 @@
     "Répondre aux audits sociaux et aux exigences des donneurs d'ordre",
     "Sécuriser la conformité aux obligations réglementaires en santé et sécurité"
   ],
+  "associes": [],
   "demarche": [
     {
       "etape": "Diagnostic initial",

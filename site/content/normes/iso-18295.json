@@ -3,6 +3,8 @@
   "intitule": "Centres de contact clients",
   "titre": "Certification ISO 18295 en Tunisie : accompagnement",
   "accroche": "L'ISO 18295 est le référentiel international des centres de contact clients. Elle formalise les engagements de service, la mesure de la satisfaction et le traitement des réclamations. Nous accompagnons les centres internes comme externalisés jusqu'à la certification.",
+  "regime": "certification",
+  "regimeNote": "",
   "resume": "Structurer la relation client comme un système de management, engagements de service à l'appui.",
   "definition": "L'ISO 18295 se compose de deux parties : la partie 1 fixe les exigences applicables au centre de contact lui-même, la partie 2 celles applicables au donneur d'ordre qui lui confie sa relation client. Elle couvre la stratégie, les compétences, les processus, l'infrastructure et l'écoute client.",
   "pourQui": "Les centres de contact internes ou externalisés, et les entreprises qui confient leur relation client à un prestataire. La Tunisie accueille un secteur offshore francophone important, particulièrement concerné.",
@@ -17,6 +19,7 @@
     "Fiabiliser les engagements de service et leur mesure",
     "Structurer le traitement des réclamations et l'écoute client"
   ],
+  "associes": [],
   "demarche": [
     {
       "etape": "Diagnostic initial",
