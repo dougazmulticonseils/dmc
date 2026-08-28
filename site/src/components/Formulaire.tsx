@@ -74,6 +74,90 @@ export function Champ({
   );
 }
 
+/**
+ * Matricule fiscal tunisien, saisi en cinq parties.
+ *
+ * Il ne s'écrit pas d'un seul tenant : sept chiffres d'identifiant, une clé de
+ * contrôle, un code de régime de TVA, un code de catégorie, puis le numéro
+ * d'établissement - soit `1234567/A/M/000`. Un champ unique laisserait chacun
+ * choisir sa ponctuation, et la valeur arriverait inexploitable.
+ *
+ * ⚠️ Les trois lettres sont des saisies libres d'un caractère, et non des
+ * listes déroulantes. Le client doit fournir les valeurs admises pour chaque
+ * code ; les inventer reviendrait à refuser des matricules valides, ce qui sur
+ * un champ facultatif est pire que de ne rien demander. Le passage en liste
+ * déroulante se fera ici même, sans toucher au reste.
+ *
+ * Facultatif, mais indivisible : un matricule à moitié saisi ne sert à rien.
+ * C'est `actions.ts` qui applique cette règle et recompose la valeur.
+ */
+export function MatriculeFiscal() {
+  const erreur = useErreur("matriculeFiscal");
+  const CASE =
+    "rounded-card border border-line bg-surface-2 py-3 text-center text-ink-900 outline-none transition focus:border-brand-700 focus:bg-white";
+
+  const lettre = (nom: string, aria: string) => (
+    <input
+      name={nom}
+      aria-label={aria}
+      maxLength={1}
+      autoCapitalize="characters"
+      className={`${CASE} w-12 uppercase ${erreur ? "border-error" : ""}`}
+    />
+  );
+
+  return (
+    <fieldset aria-describedby="mf-aide">
+      <legend className="mb-1.5 font-medium text-ink-900">
+        Matricule fiscal
+      </legend>
+      <p id="mf-aide" className="mb-3 text-sm text-ink-300">
+        Facultatif, mais préférable : un devis peut comporter des mentions
+        fiscales - une exonération de TVA, par exemple - que nous ne pouvons
+        établir sans lui.
+      </p>
+      <div className="flex flex-wrap items-center gap-2">
+        <input
+          name="mfNum"
+          aria-label="Identifiant, sept chiffres"
+          inputMode="numeric"
+          maxLength={7}
+          placeholder="1234567"
+          className={`${CASE} w-32 px-3 ${erreur ? "border-error" : ""}`}
+        />
+        <span aria-hidden className="text-ink-300">
+          /
+        </span>
+        {lettre("mfCle", "Clé de contrôle, une lettre")}
+        <span aria-hidden className="text-ink-300">
+          /
+        </span>
+        {lettre("mfTva", "Code TVA, une lettre")}
+        <span aria-hidden className="text-ink-300">
+          /
+        </span>
+        {lettre("mfCat", "Code catégorie, une lettre")}
+        <span aria-hidden className="text-ink-300">
+          /
+        </span>
+        <input
+          name="mfEtab"
+          aria-label="Numéro d'établissement, trois chiffres"
+          inputMode="numeric"
+          maxLength={3}
+          placeholder="000"
+          className={`${CASE} w-20 px-3 ${erreur ? "border-error" : ""}`}
+        />
+      </div>
+      {erreur && (
+        <p className="mt-1.5 text-sm text-error" role="alert">
+          {erreur}
+        </p>
+      )}
+    </fieldset>
+  );
+}
+
 export function ZoneTexte({
   nom,
   label,

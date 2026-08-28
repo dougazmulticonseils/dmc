@@ -108,6 +108,7 @@ export const LIBELLES: Record<string, string> = {
   type: "Type de demande",
   prestation: "Prestation demandée",
   societe: "Société",
+  matriculeFiscal: "Matricule fiscal",
   secteur: "Secteur d'activité",
   effectif: "Effectif",
   normes: "Normes visées",
@@ -150,6 +151,7 @@ const ORDRE = [
   // Ce que le demandeur veut, avant qui il est : le sujet du courrier.
   "prestation",
   "societe",
+  "matriculeFiscal",
   "secteur",
   "effectif",
   "normes",

@@ -48,7 +48,11 @@ export default function ConfidentialitePage() {
               ],
               [
                 "Demande de devis",
-                "Coordonnées, société, secteur, effectif, norme visée, échéance. Finalité : établir une proposition adaptée.",
+                // Le matricule fiscal est une donnée d'identification de
+                // l'entreprise, facultative, ajoutée le 28/08/2026. L'omettre
+                // ici rendrait cette déclaration fausse dès la mise en ligne
+                // du champ.
+                "Coordonnées, société, matricule fiscal (facultatif), nature de la prestation, secteur, effectif, normes visées, échéance. Finalité : établir une proposition adaptée, et l'assortir des mentions fiscales exactes lorsque le matricule est fourni.",
               ],
               [
                 "Demande de rendez-vous",

@@ -6,6 +6,7 @@ import {
   Selection,
   CasesMultiples,
   GroupeChamps,
+  MatriculeFiscal,
 } from "@/components/Formulaire";
 import { getNormes, getFormations } from "@/lib/content";
 
@@ -89,6 +90,9 @@ export default async function DevisPage({
                   requis
                   autoComplete="organization"
                 />
+                {/* Juste sous la raison sociale : c'est le moment où le
+                    demandeur a la tête aux informations administratives. */}
+                <MatriculeFiscal />
                 <div className="grid gap-5 sm:grid-cols-2">
                   <Selection
                     nom="secteur"

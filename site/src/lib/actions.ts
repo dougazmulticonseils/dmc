@@ -79,7 +79,31 @@ export async function envoyerDemande(
     champs[cle] = champs[cle] ? `${champs[cle]}, ${v}` : v;
   }
 
+  /**
+   * Le matricule fiscal arrive en cinq morceaux ; on le recompose avant tout
+   * traitement, sinon la notification afficherait cinq lignes séparées au lieu
+   * de `1234567/A/M/000`.
+   *
+   * Facultatif mais indivisible : un matricule à moitié rempli n'est pas
+   * exploitable pour établir un devis. On refuse donc l'entre-deux - et
+   * seulement lui : tout vide reste parfaitement valide.
+   */
+  const MF = ["mfNum", "mfCle", "mfTva", "mfCat", "mfEtab"] as const;
+  const morceaux = MF.map((c) => (champs[c] ?? "").toUpperCase());
+  for (const c of MF) delete champs[c];
+  const remplis = morceaux.filter(Boolean).length;
+  let mfIncomplet = false;
+  if (remplis === MF.length) {
+    champs.matriculeFiscal = morceaux.join("/");
+  } else if (remplis > 0) {
+    mfIncomplet = true;
+  }
+
   const erreurs: Record<string, string> = {};
+  if (mfIncomplet) {
+    erreurs.matriculeFiscal =
+      "Matricule incomplet. Renseignez les cinq parties, ou laissez-les toutes vides.";
+  }
   for (const c of REQUIS[type] ?? REQUIS.contact) {
     if (!champs[c]) erreurs[c] = "Ce champ est obligatoire.";
   }
