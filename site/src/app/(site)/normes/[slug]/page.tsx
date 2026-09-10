@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -74,7 +75,7 @@ export default async function NormePage({
       provider: {
         "@type": "Organization",
         name: "Dougaz Multi Conseils",
-        url: "https://dougaz-conseils.tn",
+        url: SITE,
       },
     },
     faqUtiles.length > 0 && {

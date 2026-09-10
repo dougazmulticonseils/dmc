@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE } from "./sitemap";
+import { SITE } from "@/lib/site";
 
 /**
  * ⚠️ Tant que `NEXT_PUBLIC_INDEXABLE` n'est pas défini à "1", le site est

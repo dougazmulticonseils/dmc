@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/site";
 import { NAP } from "@/components/Footer";
 
 /**
@@ -14,12 +15,12 @@ export default function DonneesStructurees() {
   const donnees = {
     "@context": "https://schema.org",
     "@type": ["Organization", "ProfessionalService"],
-    "@id": "https://dougaz-conseils.tn/#organisation",
+    "@id": `${SITE}/#organisation`,
     name: "Dougaz Multi Conseils",
     alternateName: "DMC",
     description:
       "Cabinet tunisien de conseil, formation et audit en systèmes de management. Accompagnement à la certification ISO depuis 2009.",
-    url: "https://dougaz-conseils.tn",
+    url: SITE,
     telephone: NAP.tel,
     email: NAP.email,
     foundingDate: "2009",
@@ -34,7 +35,7 @@ export default function DonneesStructurees() {
       "@type": "Person",
       name: "Sami Dougaz",
       jobTitle: "Fondateur, auditeur et formateur",
-      url: "https://dougaz-conseils.tn/a-propos/sami-dougaz",
+      url: `${SITE}/a-propos/sami-dougaz`,
     },
     sameAs: ["https://www.linkedin.com/company/dougaz-multi-conseils/"],
     openingHoursSpecification: {

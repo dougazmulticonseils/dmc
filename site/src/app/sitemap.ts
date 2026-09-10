@@ -2,8 +2,9 @@ import type { MetadataRoute } from "next";
 import { getNormes, getFormations } from "@/lib/content";
 import { services } from "@/data/services";
 
-/** ⚠️ À confirmer avec le domaine réel (backlog E1-01). */
-export const SITE = "https://dougaz-conseils.tn";
+// La valeur vit dans src/lib/site.ts : elle était recopiée dans huit fichiers,
+// et toutes les copies portaient encore un domaine qui n'existe pas.
+import { SITE } from "@/lib/site";
 
 /**
  * Sitemap généré depuis le CMS : ajouter une norme ou une formation l'ajoute

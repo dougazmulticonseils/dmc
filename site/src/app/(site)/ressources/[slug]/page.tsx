@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -48,7 +49,7 @@ export default async function RessourcePage({
     author: {
       "@type": "Person",
       name: "Sami Dougaz",
-      url: "https://dougaz-conseils.tn/a-propos/sami-dougaz",
+      url: `${SITE}/a-propos/sami-dougaz`,
     },
     publisher: { "@type": "Organization", name: "Dougaz Multi Conseils" },
   };

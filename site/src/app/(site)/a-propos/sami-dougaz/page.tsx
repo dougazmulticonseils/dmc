@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -40,7 +41,7 @@ export default async function SamiDougazPage() {
     worksFor: {
       "@type": "Organization",
       name: "Dougaz Multi Conseils",
-      url: "https://dougaz-conseils.tn",
+      url: SITE,
     },
     knowsAbout: normes.map((n) => `${n.code} - ${n.intitule}`),
     hasCredential: ACCREDITATIONS.map((a) => ({

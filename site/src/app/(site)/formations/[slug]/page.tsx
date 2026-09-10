@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/site";
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { Metadata } from "next";
@@ -107,7 +108,7 @@ export default async function FichePage({
     provider: {
       "@type": "Organization",
       name: "Dougaz Multi Conseils",
-      url: "https://dougaz-conseils.tn",
+      url: SITE,
     },
     inLanguage: "fr",
     teaches: [...f.objectifs],
