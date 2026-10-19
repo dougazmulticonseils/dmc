@@ -662,6 +662,17 @@ export default config({
             "Affichées avec une coche. Ex. « Auditeur et consultant certifié ». N'inscrivez qu'une accréditation réellement détenue et vérifiable : c'est un engagement public du cabinet.",
           itemLabel: (p) => p.value || "Accréditation",
         }),
+        /**
+         * Garde une fiche en réserve sans la supprimer. Les deux fiches
+         * partenaires livrées en exemple sont cochées : elles ne s'affichent
+         * nulle part tant que de vrais noms n'ont pas remplacé « Prénom Nom ».
+         */
+        brouillon: fields.checkbox({
+          label: "Brouillon",
+          description:
+            "Coché, cette personne n'apparaît pas sur le site. Décochez quand la fiche est complète.",
+          defaultValue: false,
+        }),
         ordre: fields.integer({ label: "Ordre d'affichage", defaultValue: 100 }),
       },
     }),
@@ -707,13 +718,20 @@ export default config({
           },
         ),
 
-        // Identifiant YouTube seul, pas l'URL entière : le composant construit
-        // lui-même l'adresse youtube-nocookie, et une URL collée depuis la barre
-        // du navigateur emporte des paramètres de suivi.
-        videoYoutube: fields.text({
-          label: "Vidéo de présentation - identifiant YouTube",
+        /**
+         * Le film est désormais hébergé par le site lui-même, dans
+         * `public/films/`. Ce champ remplace l'ancien identifiant YouTube, qui
+         * pointait vers le film d'une autre organisation.
+         *
+         * Changer de film reste une opération de développeur : un fichier de
+         * dix mégaoctets n'a pas sa place dans une interface d'édition, où
+         * chaque version téléversée resterait dans l'historique à jamais.
+         */
+        videoAffichee: fields.checkbox({
+          label: "Afficher le film de présentation",
           description:
-            "Les 11 caractères après « youtu.be/ » ou « v= ». Vide = aucun bloc vidéo.",
+            "Décoché, le bloc vidéo disparaît de l'accueil et de la page du cabinet.",
+          defaultValue: true,
         }),
         videoTitre: fields.text({
           label: "Vidéo - titre affiché",

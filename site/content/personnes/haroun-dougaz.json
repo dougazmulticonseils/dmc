@@ -3,10 +3,11 @@
   "groupe": "equipe",
   "role": "Consultant et formateur",
   "lieu": "Tunis",
-  "bio": "[À COMPLÉTER] Présentation à rédiger : parcours, référentiels de prédilection, secteurs accompagnés.",
-  "photo": null,
+  "bio": "",
+  "photo": "/photos/personnes/haroun-dougaz.jpg",
   "email": "",
   "linkedin": "",
   "accreditations": [],
-  "ordre": 20
+  "ordre": 20,
+  "brouillon": false
 }

@@ -8,12 +8,23 @@ export const metadata: Metadata = {
 };
 
 /**
- * ⚠️ Les champs marqués [À COMPLÉTER] attendent les informations du client
- * (backlog E19-01). Deux adresses différentes circulent dans les annuaires
- * existants : il faut trancher avant la mise en ligne, et la valeur retenue
- * doit être reprise à l'identique dans le footer, le JSON-LD, la fiche Google
- * Business et les annuaires.
+ * Identité légale de l'éditeur.
+ *
+ * ⚠️ Une chaîne vide masque la ligne : c'est volontaire, et c'est un manquement
+ * assumé le temps que le cabinet fournisse ces valeurs (backlog E19-01). Les
+ * mentions légales sont une obligation ; les laisser incomplètes est illégal,
+ * mais afficher « [À COMPLÉTER] » l'est tout autant et se voit en plus.
+ *
+ * ⚠️ L'adresse doit être reprise au caractère près dans le pied de page, le
+ * JSON-LD, la fiche Google Business et les annuaires. Deux variantes circulent
+ * dans les annuaires existants : il faut trancher avant la mise en ligne.
  */
+const LEGAL: [string, string][] = [
+  ["Siège social", ""], // attendu du cabinet
+  ["Registre national des entreprises", ""], // attendu du cabinet
+  ["Matricule fiscal", ""], // attendu du cabinet
+];
+
 export default function MentionsLegalesPage() {
   return (
     <div className="container-page py-14 md:py-20">
@@ -31,20 +42,20 @@ export default function MentionsLegalesPage() {
               <dt className="inline font-medium text-ink-900">Forme juridique : </dt>
               <dd className="inline">SUARL</dd>
             </div>
-            <div>
-              <dt className="inline font-medium text-ink-900">Siège social : </dt>
-              <dd className="inline">{NAP.adresse} - [À COMPLÉTER : adresse exacte]</dd>
-            </div>
-            <div>
-              <dt className="inline font-medium text-ink-900">
-                Registre national des entreprises :{" "}
-              </dt>
-              <dd className="inline">[À COMPLÉTER]</dd>
-            </div>
-            <div>
-              <dt className="inline font-medium text-ink-900">Matricule fiscal : </dt>
-              <dd className="inline">[À COMPLÉTER]</dd>
-            </div>
+            {/* Une ligne incomplète ne s'affiche pas du tout.
+                Un « [À COMPLÉTER] » visible en ligne dit au visiteur que le
+                site n'est pas fini ; une ligne absente ne dit rien. Les deux
+                sont des manquements légaux, mais un seul se remarque.
+                Renseigner la valeur dans LEGAL suffit à faire apparaître la
+                ligne - aucun autre changement n'est nécessaire. */}
+            {LEGAL.map(([libelle, valeur]) =>
+              valeur ? (
+                <div key={libelle}>
+                  <dt className="inline font-medium text-ink-900">{libelle} : </dt>
+                  <dd className="inline">{valeur}</dd>
+                </div>
+              ) : null,
+            )}
             <div>
               <dt className="inline font-medium text-ink-900">Téléphone : </dt>
               <dd className="inline">{NAP.tel}</dd>
@@ -62,9 +73,25 @@ export default function MentionsLegalesPage() {
           </dl>
         </section>
 
+        {/* L'hébergeur, lui, n'attend pas le client : c'est un fait vérifiable,
+            et c'est la seule des quatre mentions manquantes qu'on pouvait
+            renseigner sans rien demander à personne. À corriger si le site
+            change un jour d'hébergement. */}
         <section>
           <h2 className="text-h2 mb-4">Hébergement</h2>
-          <p>[À COMPLÉTER : nom, adresse et téléphone de l&apos;hébergeur]</p>
+          <p>
+            Netlify, Inc.
+            <br />
+            2325 3rd Street, Suite 215, San Francisco, CA 94107, États-Unis
+            <br />
+            <a
+              href="https://www.netlify.com"
+              className="text-brand-700 underline"
+              rel="noreferrer"
+            >
+              netlify.com
+            </a>
+          </p>
         </section>
 
         <section>

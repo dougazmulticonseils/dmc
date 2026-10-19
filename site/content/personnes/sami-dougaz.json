@@ -11,5 +11,6 @@
     "Auditeur et consultant certifié",
     "Centre de formation certifié, habilité à délivrer des attestations"
   ],
-  "ordre": 10
+  "ordre": 10,
+  "brouillon": false
 }

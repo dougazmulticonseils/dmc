@@ -8,17 +8,21 @@ import BlocVideo from "@/components/BlocVideo";
 import { getFormations, getNormes, getParametres } from "@/lib/content";
 
 /**
- * Photos de séances associées aux fiches. Les normes et formations sans photo
- * retombent sur un dégradé - aucune carte n'est cassée par une absence.
+ * Photos associées aux fiches. Les normes et formations sans photo retombent
+ * sur un dégradé - aucune carte n'est cassée par une absence.
  *
- * ⚠️ Ces photos portent le filigrane d'un client (« Tunisie Transformateurs ») :
- * accord écrit ou versions propres requis avant mise en ligne (backlog E17-02).
+ * Toutes sont désormais sous licence Pexels. Quatre photographies de séances
+ * réelles du cabinet occupaient ces emplacements jusqu'au 19/10/2026 : elles
+ * portaient le filigrane d'un client (« Tunisie Transformateurs ») et ont été
+ * retirées du dépôt faute d'accord écrit. Ce sont de meilleures images que
+ * celles-ci - si le client fournit les versions propres, elles reprennent
+ * leur place.
  */
 const PHOTOS_NORMES: Record<string, string> = {
-  "iso-37001": "/photos/animation-anti-corruption.jpg", // topique : diapositive sur la corruption
-  rse: "/photos/formation-iso-26000.jpg", // topique : diapositive ISO 26000
-  "iso-22716": "/photos/formation-iso-37001.jpg", // générique : salle de formation
-  "iso-18295": "/photos/atelier-normes.jpg", // générique : atelier normes
+  "iso-37001": "/photos/normes/iso-37001.jpg",
+  rse: "/photos/normes/rse.jpg",
+  "iso-22716": "/photos/normes/iso-22716.jpg",
+  "iso-18295": "/photos/normes/iso-18295.jpg",
 };
 
 /**
@@ -29,21 +33,24 @@ const PHOTOS_NORMES: Record<string, string> = {
  * client ne dépende pas de nous en choisissant une formation à mettre en avant.
  */
 const PHOTOS_FORMATIONS: Record<string, string> = {
-  "iso-37001-anti-corruption": "/photos/formation-iso-37001.jpg",
-  "iso-26000-rse": "/photos/formation-iso-26000.jpg",
-  // Ligne de conditionnement cosmétique : seule image du site réellement
-  // topique pour les BPF. ⚠️ Provenance ksb.com, droits non acquis (backlog E17-02).
-  "iso-22716-bpf-cosmetiques": "/photos/production-bpf.webp",
-  "iso-18295-relation-client": "/photos/animation-anti-corruption.jpg",
-  "mrpg-resolution-de-problemes": "/photos/atelier-normes.jpg",
-  "auditeur-interne-iso-19011": "/photos/formation-iso-37001.jpg",
+  // Chaque formation reprend la photographie de la norme qu'elle enseigne :
+  // la cohérence entre le catalogue et les fiches se voit, et aucune image
+  // supplémentaire n'est à acquérir.
+  "iso-37001-anti-corruption": "/photos/normes/iso-37001.jpg",
+  "iso-26000-rse": "/photos/normes/rse.jpg",
+  "iso-22716-bpf-cosmetiques": "/photos/normes/iso-22716.jpg",
+  "iso-18295-relation-client": "/photos/normes/iso-18295.jpg",
+  // Outils qualité et audit interne ne portent pas sur un référentiel unique :
+  // on retombe sur l'ISO 9001 et sur l'illustration du service d'audit.
+  "mrpg-resolution-de-problemes": "/photos/normes/iso-9001.jpg",
+  "auditeur-interne-iso-19011": "/photos/services/audit.jpg",
   // Photographies sous licence Pexels, déjà utilisées sur les fiches normes.
   "iso-9001-mise-en-oeuvre": "/photos/normes/iso-9001.jpg",
   "iso-14001-mise-en-oeuvre": "/photos/normes/iso-14001.jpg",
   "iso-45001-mise-en-oeuvre": "/photos/normes/iso-45001.jpg",
   "iso-22000-mise-en-oeuvre": "/photos/normes/iso-22000.jpg",
   "iso-50001-mise-en-oeuvre": "/photos/normes/iso-50001.jpg",
-  "auditeur-interne-par-norme": "/photos/atelier-normes.jpg",
+  "auditeur-interne-par-norme": "/photos/services/audit.jpg",
   "auditeur-interne-qse": "/photos/normes/iso-45001.jpg",
   "nouveautes-iso-9001-2026": "/photos/normes/iso-9001.jpg",
   "nouveautes-iso-14001-2026": "/photos/normes/iso-14001.jpg",
@@ -136,14 +143,14 @@ export default async function Home() {
           finale - ne se touchent pas, la bande grise des formations les sépare.
           L'encre reste au pied de page, qui tranche ainsi avec le vert de
           l'action juste au-dessus. */}
-      {params?.videoYoutube && (
+      {params?.videoAffichee && (
         <Tranche fond="vert">
           {/* Deux colonnes plutôt qu'un titre centré au-dessus d'une vidéo
               pleine largeur. Le lecteur perd environ 40 % de sa largeur, donc
               45 % de sa hauteur : la section cesse d'occuper un écran entier
               pour une invitation d'une minute. Le texte reprend à sa gauche la
               place laissée libre - rien n'est perdu, tout est resserré. */}
-          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-16">
             <div>
               <p className="mb-4 text-xs font-semibold tracking-[0.16em] text-white/60 uppercase">
                 Le cabinet
@@ -158,7 +165,6 @@ export default async function Home() {
             </div>
 
             <BlocVideo
-              identifiant={params.videoYoutube}
               titre={params.videoTitre || "Découvrir le cabinet en une minute"}
             />
           </div>

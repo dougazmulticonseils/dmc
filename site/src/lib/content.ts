@@ -112,12 +112,20 @@ export type Personne = Awaited<
   ReturnType<typeof reader.collections.personnes.all>
 >[number]["entry"] & { slug: string };
 
-/** Équipe et partenaires, triés par `ordre`. */
+/**
+ * Équipe et partenaires publiés, triés par `ordre`.
+ *
+ * Même filtre que les normes : une fiche cochée « Brouillon » disparaît du
+ * site. C'est ce qui permet de garder en réserve les deux fiches partenaires
+ * en attendant de vrais noms, plutôt que de les supprimer et de devoir tout
+ * ressaisir.
+ */
 export const getPersonnes = cache(async (): Promise<Personne[]> =>
   memoise("personnes", async () => {
     const entries = await reader.collections.personnes.all();
     return entries
       .map((e) => ({ ...e.entry, slug: e.slug }))
+      .filter((p) => !p.brouillon)
       .sort((a, b) => (a.ordre ?? 999) - (b.ordre ?? 999));
   }),
 );

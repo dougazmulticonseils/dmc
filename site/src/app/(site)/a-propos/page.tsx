@@ -69,14 +69,13 @@ export default async function AProposPage() {
       {/* La vidéo remplace l'ancien bloc expert. Les deux accréditations qu'il
           portait ne sont pas perdues : elles figurent sur la fiche de M. Dougaz
           ci-dessous, où elles restent lisibles sans avoir à lancer la vidéo. */}
-      {params?.videoYoutube && (
+      {params?.videoAffichee && (
         <Bloc fond="clair">
           <Surtitre>Le cabinet</Surtitre>
           <h2 className="text-h2 mb-8 max-w-[24ch]">
             {params.videoTitre || "Découvrir le cabinet en une minute"}
           </h2>
           <BlocVideo
-            identifiant={params.videoYoutube}
             titre={params.videoTitre || "Découvrir le cabinet en une minute"}
           />
         </Bloc>
