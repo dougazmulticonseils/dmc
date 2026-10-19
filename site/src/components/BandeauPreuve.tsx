@@ -1,52 +1,43 @@
 import Image from "next/image";
+import { CLIENTS_VEDETTES, type Reference } from "@/data/references";
 
 /**
  * Bandeau de logos clients en défilement continu.
  *
- * Format repris de la référence Mistral : bande claire pleine largeur juste sous le
- * hero, logos discrets, aucun titre. Il doit se remarquer au deuxième regard, pas
- * capter l'attention.
+ * Format repris de la référence Mistral : bande pleine largeur juste sous le
+ * hero, logos discrets, aucun titre. Il doit se remarquer au deuxième regard,
+ * pas capter l'attention.
  *
- * ⚠️ AVANT MISE EN LIGNE (backlog E12-10 / E19-08)
- *   1. Obtenir l'accord écrit de chaque client cité.
- *   2. Remplacer `draxlmaier.webp` : le fichier fourni porte le filigrane « cleanpng »
- *      incrusté dans les zones transparentes. Demander le logo officiel au client ou
- *      au kit presse de la marque.
+ * ── Deux contraintes dictées par les fichiers ─────────────────────────────
  *
- * Traitement : niveaux de gris au repos, couleur au survol. Cinq logos aux chartes très
- * différentes (jaune, vert, brun, bleu) formeraient sinon un patchwork.
+ * **Fond blanc.** Aucun des logos fournis n'a de transparence : tous portent un
+ * aplat blanc opaque. Posés sur une bande teintée, ils dessinaient des
+ * rectangles. La bande est donc blanche, et `mix-blend-multiply` fait
+ * disparaître ce qui reste de blanc dans chaque fichier.
+ *
+ * **Hauteur commune.** Les logos vont de 250 à 5 568 px de large, avec des
+ * rapports très inégaux. Un `max-height` partagé et `object-contain` leur
+ * donnent le même poids optique sans qu'il faille mesurer chacun.
+ *
+ * Niveaux de gris au repos, couleur au survol : neuf chartes très différentes
+ * formeraient sinon un patchwork.
  */
-
-export interface LogoClient {
-  nom: string;
-  src: string;
-  /** Hauteur d'affichage - normalise le poids optique, les ratios sont très inégaux. */
-  hauteur: string;
-}
-
-const CLIENTS: LogoClient[] = [
-  { nom: "Poulina Group Holding", src: "/clients/poulina.webp", hauteur: "h-16" },
-  { nom: "DRÄXLMAIER", src: "/clients/draxlmaier.webp", hauteur: "h-11" },
-  { nom: "ADWYA", src: "/clients/adwya.png", hauteur: "h-14" },
-  { nom: "AE Solar", src: "/clients/ae-solar.png", hauteur: "h-20" },
-  { nom: "Barista's", src: "/clients/baristas.png", hauteur: "h-20" },
-];
 
 /** Durée d'un cycle complet. Très lent volontairement. */
 const DUREE_CYCLE = "240s";
 
 export default function BandeauPreuve({
-  logos = CLIENTS,
+  logos = CLIENTS_VEDETTES,
 }: {
-  logos?: LogoClient[];
+  logos?: Reference[];
 }) {
-  // La piste est dupliquée : la seconde moitié prend le relais quand la première sort.
+  // La piste est triplée : la suivante prend le relais quand la première sort.
   const piste = [...logos, ...logos, ...logos];
 
   return (
     <section
       aria-label="Ils nous font confiance"
-      className="border-y border-line bg-surface-2 py-12 md:py-14"
+      className="border-line bg-surface border-y py-12 md:py-14"
     >
       <div
         className="relative overflow-hidden"
@@ -64,17 +55,17 @@ export default function BandeauPreuve({
           {piste.map((l, i) => (
             <li
               key={i}
+              /* Les deux copies de relais sont des doublons visuels : les
+                 annoncer trois fois n'apprendrait rien à un lecteur d'écran. */
               aria-hidden={i >= logos.length}
               className="flex w-40 shrink-0 items-center justify-center md:w-52"
             >
               <Image
-                src={l.src}
+                src={l.logo}
                 alt={i >= logos.length ? "" : l.nom}
-                width={300}
-                height={160}
-                /* mix-blend-multiply : deux logos ont un fond blanc opaque et non
-                   transparent, qui dessinait un rectangle sur la bande grise. */
-                className={`${l.hauteur} w-auto max-w-full object-contain mix-blend-multiply grayscale transition duration-500 hover:grayscale-0`}
+                width={420}
+                height={180}
+                className="max-h-12 w-auto max-w-full object-contain mix-blend-multiply grayscale transition duration-500 hover:grayscale-0 md:max-h-14"
               />
             </li>
           ))}

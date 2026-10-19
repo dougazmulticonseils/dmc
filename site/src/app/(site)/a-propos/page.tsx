@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Bloc, Surtitre, LienPilule } from "@/components/Bloc";
 import FriseDemarche from "@/components/FriseDemarche";
 import FichesPersonnes from "@/components/FichesPersonnes";
+import MurReferences from "@/components/MurReferences";
 import BlocVideo from "@/components/BlocVideo";
 import { getNormes, getFormations, getParametres, getPersonnes } from "@/lib/content";
 
@@ -106,6 +107,23 @@ export default async function AProposPage() {
           <FichesPersonnes personnes={partenaires} />
         </Bloc>
       )}
+
+      {/* Les logos viennent du répertoire de références du cabinet. Ils sont
+          posés sur fond clair : aucun des fichiers fournis n'a de transparence,
+          et un aplat teinté les transformerait en rectangles blancs. */}
+      <Bloc fond="teinte">
+        <Surtitre>Références</Surtitre>
+        <h2 className="text-h2 mb-3 max-w-[28ch]">
+          Des organisations qui nous ont fait confiance
+        </h2>
+        <p className="prose-col mb-10">
+          Industrie, banque, santé, transport, coopération internationale,
+          secteur public. La diversité des secteurs accompagnés dit mieux que
+          tout ce qu&apos;une démarche de certification a d&apos;universel - et
+          ce qu&apos;elle a de spécifique à chaque métier.
+        </p>
+        <MurReferences />
+      </Bloc>
 
       <Bloc fond="clair">
         <Surtitre>Ce que nous faisons</Surtitre>
