@@ -23,8 +23,15 @@ import { CLIENTS_VEDETTES, type Reference } from "@/data/references";
  * formeraient sinon un patchwork.
  */
 
-/** Durée d'un cycle complet. Très lent volontairement. */
-const DUREE_CYCLE = "240s";
+/**
+ * Durée d'un cycle, c'est-à-dire du défilement d'une copie de la piste.
+ *
+ * Très lent volontairement : à cette allure le mouvement se remarque au
+ * deuxième regard, jamais au premier. Un bandeau qui défile vite attire l'œil
+ * et le retient - exactement ce qu'on ne veut pas d'un élément de preuve placé
+ * sous le hero.
+ */
+const DUREE_CYCLE = "300s";
 
 export default function BandeauPreuve({
   logos = CLIENTS_VEDETTES,

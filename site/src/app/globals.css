@@ -64,11 +64,15 @@
 
 /* Défilement continu du bandeau de logos clients */
 @keyframes defilement {
+  /* La piste est TRIPLÉE : une copie vaut donc un tiers de sa largeur, et
+     c'est exactement la distance à parcourir pour que la boucle soit
+     invisible. À -50 % elle parcourait une copie et demie, et sautait d'une
+     demi-copie à chaque cycle - défaut discret à 240 s, mais bien là. */
   from {
     transform: translateX(0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translateX(-33.3333%);
   }
 }
 

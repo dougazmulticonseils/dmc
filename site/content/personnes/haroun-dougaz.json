@@ -1,13 +1,15 @@
 {
   "nom": "Haroun Dougaz",
   "groupe": "equipe",
-  "role": "Consultant et formateur",
+  "role": "Consultant, formateur et auditeur QSE",
   "lieu": "Tunis",
-  "bio": "",
+  "bio": "Ingénieur agronome diplômé de l’Institut National Agronomique de Tunis, Haroun Dougaz intervient en qualité, sécurité, environnement et énergie. Il accompagne les organisations dans la mise en place et le suivi de leurs systèmes de management, et conduit les missions portant sur la sécurité des denrées alimentaires, la responsabilité sociétale et le bilan carbone.",
   "photo": "/photos/personnes/haroun-dougaz.jpg",
   "email": "",
   "linkedin": "",
-  "accreditations": [],
+  "accreditations": [
+    "Ingénieur agronome - Institut National Agronomique de Tunis"
+  ],
   "ordre": 20,
   "brouillon": false
 }
