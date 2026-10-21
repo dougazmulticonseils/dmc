@@ -139,11 +139,12 @@ export default function Hero({
             L'unité `lh` vaut une hauteur de ligne : la réserve suit donc les
             trois tailles de titre sans avoir à les recalculer. */}
         <h1 className="text-ink-900 mb-6 max-w-[15ch] min-h-[4lh] text-[2.6rem] leading-[1.08] font-light tracking-[-0.012em] text-balance sm:text-6xl lg:text-[4.25rem]">
-          {/* `break-normal` et `hyphens-none` annulent, sur ce seul mot, la
-              césure automatique appliquée à tous les titres : « exper-tise »
-              coupé en deux cassait le mot qui porte la promesse. */}
+          {/* `break-normal` protège le mot qui porte la promesse : plutôt
+              déborder un peu que livrer « exper-tise ». La césure automatique
+              des titres a depuis été retirée globalement, ce garde-fou reste
+              pour `overflow-wrap`. */}
           La seule{" "}
-          <em className="font-bold break-normal hyphens-none">expertise</em> dont
+          <em className="font-bold break-normal">expertise</em> dont
           vous aurez besoin.
         </h1>
 

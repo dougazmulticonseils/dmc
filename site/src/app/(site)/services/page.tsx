@@ -50,7 +50,7 @@ export default function ServicesPage() {
           <p className="mb-3 text-xs font-semibold tracking-[0.14em] text-brand-700 uppercase">
             Services
           </p>
-          <h1 className="text-h1 md:text-display mb-5 max-w-[20ch]">
+          <h1 className="text-h1 md:text-display mb-5 max-w-[38ch] text-balance">
             Quatre métiers, un même objet
           </h1>
           <p className="prose-col text-body-lg">

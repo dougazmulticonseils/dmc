@@ -34,7 +34,7 @@ export default async function AProposPage() {
         <p className="mb-3 text-xs font-semibold tracking-[0.14em] text-brand-700 uppercase">
           Le cabinet
         </p>
-        <h1 className="text-h1 md:text-display mb-6 max-w-[18ch]">
+        <h1 className="text-h1 md:text-display mb-6 max-w-[38ch] text-balance">
           Un cabinet à taille humaine, une expertise accréditée
         </h1>
         <p className="prose-col text-body-lg">

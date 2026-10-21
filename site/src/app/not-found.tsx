@@ -11,7 +11,7 @@ export default function NotFound() {
       <p className="mb-4 text-xs font-semibold tracking-[0.14em] text-brand-700 uppercase">
         Erreur 404
       </p>
-      <h1 className="text-h1 mb-5 max-w-[18ch]">Cette page n&apos;existe pas</h1>
+      <h1 className="text-h1 mb-5 max-w-[28ch] text-balance">Cette page n&apos;existe pas</h1>
       <p className="prose-col text-body-lg mb-10">
         Le lien est peut-être périmé, ou l&apos;adresse comporte une erreur. Voici par
         où reprendre.

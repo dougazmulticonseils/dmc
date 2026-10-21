@@ -57,7 +57,6 @@ const GRILLE = "grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4";
 
 export default function MurReferences() {
   const [deplie, setDeplie] = useState(false);
-  const total = CLIENTS_VEDETTES.length + CLIENTS_AUTRES.length;
 
   return (
     <div className="flex flex-col gap-12">
@@ -78,7 +77,7 @@ export default function MurReferences() {
         <h3 className="text-h3 mb-1.5">Ils nous font confiance</h3>
         <p className="text-ink-300 mb-5 text-[15px]">
           Du transport aérien à l&apos;agroalimentaire, de la banque au secteur
-          public — {total} organisations accompagnées.
+          public.
         </p>
 
         <ul className={GRILLE}>

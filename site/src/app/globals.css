@@ -111,9 +111,15 @@
     /* Un serif supporte moins l'approche serrée qu'une grotesque. */
     letter-spacing: -0.008em;
     /* Le français aligne des mots longs (« Accompagnement », « Certification »)
-       qui, à 42 px sur un écran de 375 px, débordaient du conteneur. */
+       qui, à 42 px sur un écran de 375 px, débordaient du conteneur.
+
+       ⚠️ `hyphens: auto` a été retiré. Il ne se contentait pas de sauver les
+       cas de débordement : il coupait dès qu'une coupure était possible, y
+       compris quand la place ne manquait pas - « Plus de 100 organisa-tions
+       accompagnées » sur un titre qui disposait de la moitié de l'écran.
+       `overflow-wrap` suffit, et n'agit que lorsqu'un mot seul dépasse
+       vraiment la ligne. */
     overflow-wrap: break-word;
-    hyphens: auto;
   }
 
   /* Un élément de grille ne se rétracte pas sous la largeur de son contenu

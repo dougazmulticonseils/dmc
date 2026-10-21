@@ -37,7 +37,7 @@ export default async function NormesPage() {
           <p className="mb-3 text-sm font-semibold tracking-wider text-brand-700 uppercase">
             Normes
           </p>
-          <h1 className="text-h1 md:text-display mb-5 max-w-[20ch]">
+          <h1 className="text-h1 md:text-display mb-5 max-w-[38ch] text-balance">
             Les référentiels sur lesquels nous vous accompagnons
           </h1>
           <p className="prose-col text-body-lg">

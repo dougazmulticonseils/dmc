@@ -39,7 +39,7 @@ export default async function ReferencesPage() {
         <p className="mb-3 text-xs font-semibold tracking-[0.14em] text-brand-700 uppercase">
           Références
         </p>
-        <h1 className="text-h1 md:text-display mb-5 max-w-[20ch]">
+        <h1 className="text-h1 md:text-display mb-5 max-w-[38ch] text-balance">
           Plus de 100 organisations accompagnées
         </h1>
         <p className="prose-col text-body-lg">

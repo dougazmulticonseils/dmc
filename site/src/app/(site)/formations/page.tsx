@@ -86,7 +86,7 @@ export default async function CataloguePage({
           <p className="mb-3 text-xs font-semibold tracking-[0.14em] text-brand-700 uppercase">
             Formations
           </p>
-          <h1 className="text-h1 md:text-display mb-5 max-w-[20ch]">
+          <h1 className="text-h1 md:text-display mb-5 max-w-[38ch] text-balance">
             Se former aux normes avec un auditeur accrédité
           </h1>
           <p className="prose-col text-body-lg">

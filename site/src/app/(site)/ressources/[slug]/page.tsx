@@ -95,7 +95,7 @@ export default async function RessourcePage({
             )}
           </div>
 
-          <h1 className="text-h1 mb-6 max-w-[24ch]">{r.titre}</h1>
+          <h1 className="text-h1 mb-6 max-w-[34ch] text-balance">{r.titre}</h1>
           {r.chapo && <p className="prose-col text-body-lg mb-12">{r.chapo}</p>}
 
           <ContenuMdx source={corps} />

@@ -87,7 +87,7 @@ export default async function ArticlePage({
             })}
           </time>
         )}
-        <h1 className="text-h1 mb-6 max-w-[22ch]">{a.titre}</h1>
+        <h1 className="text-h1 mb-6 max-w-[34ch] text-balance">{a.titre}</h1>
         {a.chapo && <p className="prose-col text-body-lg mb-10">{a.chapo}</p>}
 
         {/* Corps rédigé dans le CMS. Même composant que les ressources : la mise
