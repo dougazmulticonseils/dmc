@@ -35,6 +35,18 @@
   perspective-origin: 50% 42%;
   touch-action: pan-y;
   cursor: grab;
+
+  /* Grain de papier, en SVG embarque plutot qu'en fichier : quelques centaines
+     d'octets, aucune requete, et il se repete a l'infini. Les filets de pages
+     seuls donnaient une tranche trop reguliere - du papier millimetre, pas du
+     papier. Le bruit casse cette regularite sans qu'on sache pourquoi. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)'/%3E%3C/svg%3E");
+
+  /* ⚠️ Une reliure n'est pas du papier. Le meme grain applique au dos lisait
+     comme du bruit de compression sur les aplats sombres - de la salete, pas
+     de la toile. Celui-ci est quatre fois plus tenu et plus serre : il se
+     devine de pres, il disparait de loin. */
+  --grain-reliure: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)' opacity='0.28'/%3E%3C/svg%3E");
 }
 
 .scene:active {
@@ -142,16 +154,39 @@
   justify-content: center;
   padding: 26px 0 22px;
   background:
+    /* Reflet de reliure : une bande claire oblique, tres diluee. C'est ce
+       que renvoie une toile ou un pelliculage sous une lumiere rasante, et
+       c'est ce qui manquait le plus - les aplats ne ressemblaient a aucune
+       matiere. Oblique et non verticale, sinon elle se confond avec le
+       bombe du dos. */
+    linear-gradient(
+      172deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.1) 26%,
+      rgba(255, 255, 255, 0.16) 38%,
+      rgba(255, 255, 255, 0.04) 52%,
+      rgba(255, 255, 255, 0) 70%
+    ),
+    /* Deux filets clairs juste en deca des aretes sombres : la lumiere qui
+       accroche une arete arrondie. Un livre n'a pas d'angle vif, et c'etait
+       le detail qui trahissait le plus la boite CSS. */
     linear-gradient(
       to right,
-      rgba(0, 0, 0, 0.34) 0%,
-      rgba(0, 0, 0, 0.12) 9%,
+      rgba(0, 0, 0, 0.38) 0%,
+      rgba(0, 0, 0, 0.3) 2%,
+      rgba(255, 255, 255, 0.14) 4.5%,
+      rgba(0, 0, 0, 0.1) 9%,
       rgba(255, 255, 255, 0.13) 34%,
       rgba(255, 255, 255, 0.05) 58%,
-      rgba(0, 0, 0, 0.14) 84%,
-      rgba(0, 0, 0, 0.36) 100%
+      rgba(0, 0, 0, 0.12) 84%,
+      rgba(255, 255, 255, 0.12) 95.5%,
+      rgba(0, 0, 0, 0.32) 98%,
+      rgba(0, 0, 0, 0.4) 100%
     ),
+    var(--grain-reliure),
     var(--fond);
+  background-blend-mode: normal, normal, soft-light, normal;
+  background-size: auto, auto, 120px 120px, auto;
 }
 
 /* Nerfs : les deux filets en relief d'une reliure cousue. */
@@ -303,7 +338,12 @@
       #e3ddcf 1px,
       #f7f4ec 1px,
       #f7f4ec 3px
-    );
+    ),
+    var(--grain);
+  /* `soft-light` plutot que `overlay` : le grain module la clarte du papier
+     sans en saturer les creux, qui viraient au gris sale. */
+  background-blend-mode: normal, multiply, soft-light;
+  background-size: auto, auto, 140px 140px;
 }
 
 /* Dessus : visible parce que la caméra plonge légèrement. */
@@ -328,7 +368,10 @@
       #e0dacb 1px,
       #f7f4ec 1px,
       #f7f4ec 3px
-    );
+    ),
+    var(--grain);
+  background-blend-mode: normal, multiply, soft-light;
+  background-size: auto, auto, 140px 140px;
   filter: brightness(1.03);
 }
 
@@ -376,68 +419,35 @@
   opacity: 0.45;
 }
 
+/* Ombre de CONTACT : courte, dense, a peine floue, juste sous le livre.
+   L'ombre portee existante est diffuse ; seule, elle faisait leviter les
+   livres d'un millimetre. C'est ce liseré noir au point de contact qui pose
+   un objet sur une surface - l'oeil le lit sans jamais le remarquer. */
+.contact {
+  position: absolute;
+  top: 100%;
+  left: 2px;
+  width: calc(var(--e) - 4px);
+  height: 26px;
+  transform-origin: top center;
+  transform: translateZ(calc(var(--l) / 2)) rotateX(-90deg);
+  background: linear-gradient(
+    to bottom,
+    rgba(4, 20, 14, 0.5) 0%,
+    rgba(4, 20, 14, 0.18) 42%,
+    rgba(4, 20, 14, 0) 100%
+  );
+  filter: blur(2.5px);
+  pointer-events: none;
+  transition: opacity 380ms ease;
+}
+
+/* Le livre sorti quitte la planche : son point de contact disparait. */
+.livre[data-actif="true"] .contact {
+  opacity: 0;
+}
+
 /* ------------------------- l'étagère elle-même --------------------- */
-
-/* Hauteur du meuble : le plus grand livre fait 356 px, on lui laisse de l'air
-   au-dessus plutôt que de l'enfermer au ras du rayon. */
-.support {
-  --meuble: 404px;
-}
-
-/* Fond du meuble, planté derrière les livres.
-   Sans lui la rangée flottait dans du blanc : les ombres existaient déjà mais
-   n'avaient aucune paroi sur laquelle tomber, et le rayon se lisait comme une
-   planche suspendue plutôt que comme une niche. */
-.fond {
-  position: absolute;
-  bottom: 0;
-  left: -132px;
-  right: -132px;
-  height: var(--meuble);
-  transform: translateZ(calc(var(--l) / -2));
-  background: linear-gradient(to bottom, #d9d3c4 0%, #c7c0ae 72%, #b9b19e 100%);
-  /* L'ombre interne creuse l'angle fond/planche : c'est elle, plus que le
-     dégradé, qui donne la profondeur. */
-  /* Angle fond/planche creusé plus franchement : c'est lui, bien plus que le
-     dégradé, qui fait lire la niche comme un volume. */
-  box-shadow:
-    inset 0 -40px 48px -18px rgba(11, 34, 57, 0.34),
-    inset 0 12px 24px -12px rgba(11, 34, 57, 0.18),
-    inset 22px 0 32px -22px rgba(11, 34, 57, 0.26),
-    inset -22px 0 32px -22px rgba(11, 34, 57, 0.26);
-}
-
-/* Montants latéraux. Ils ferment le meuble et donnent une raison d'être au
-   débordement de la planche : celle-ci dépasse de 132 px pour rester sous les
-   voisins quand un livre sort, et se terminait jusque-là dans le vide. */
-.montant {
-  position: absolute;
-  bottom: 0;
-  width: var(--l);
-  height: var(--meuble);
-  transform-origin: left center;
-  background: linear-gradient(to right, #bdb6a3 0%, #cec8b8 46%, #b5ad99 100%);
-}
-
-/* ⚠️ L'ordre des transformations compte : `translateZ` D'ABORD, dans le repère
-   encore droit, puis la rotation. Écrit dans l'autre sens, le déplacement
-   s'applique dans le repère déjà pivoté et pousse le montant sur le côté au
-   lieu de l'avancer - il partait alors flotter à gauche de la scène.
-
-   Avec l'origine sur l'arête, `rotateY(90deg)` envoie la largeur du panneau
-   vers l'arrière : parti de z = +l/2, il va jusqu'à -l/2 et couvre donc
-   exactement la profondeur du rayon. */
-.montantGauche {
-  left: -132px;
-  transform: translateZ(calc(var(--l) / 2)) rotateY(90deg);
-}
-
-.montantDroit {
-  right: -132px;
-  transform-origin: right center;
-  transform: translateZ(calc(var(--l) / 2)) rotateY(-90deg);
-}
-
 
 .planche {
   position: absolute;
