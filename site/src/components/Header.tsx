@@ -192,14 +192,28 @@ export default function Header({ index = [] }: { index?: EntreeIndex[] }) {
               <ul className="grid gap-1 md:grid-cols-3">
                 {PAGES.map((p) => (
                   <li key={p.href}>
+                    {/* Survol : la carte s'éclaircit (effet d'origine, conservé)
+                        et les deux lignes passent au vert en fondu.
+
+                        Vert `brand-700` et non le vert du logo : #00BF63 ne
+                        tient que 2,43:1 sur blanc, il reste réservé aux aplats
+                        (voir l'en-tête de globals.css). Le titre descend d'un
+                        cran en `brand-800` pour garder sa hiérarchie sur la
+                        description.
+
+                        `focus-visible` traité comme le survol : au clavier, le
+                        liseré seul ne dit pas où l'on est dans une grille de
+                        sept entrées. */}
                     <Link
                       href={p.href}
-                      className="block rounded-card px-4 py-3 transition hover:bg-surface-2"
+                      className="survol-menu group block rounded-card px-4 py-3 transition duration-200 hover:bg-surface-2 focus-visible:bg-surface-2"
                     >
-                      <span className="block font-semibold text-ink-900">
+                      <span className="block font-semibold text-ink-900 transition-colors duration-200 group-hover:text-brand-800 group-focus-visible:text-brand-800">
                         {p.label}
                       </span>
-                      <span className="block text-sm text-ink-500">{p.desc}</span>
+                      <span className="block text-sm text-ink-500 transition-colors duration-200 group-hover:text-brand-700 group-focus-visible:text-brand-700">
+                        {p.desc}
+                      </span>
                     </Link>
                   </li>
                 ))}

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { CLIENTS_VEDETTES, type Reference } from "@/data/references";
 
 /**
@@ -35,6 +36,10 @@ import { CLIENTS_VEDETTES, type Reference } from "@/data/references";
  *
  * La piste mesurant 2 376 px par copie, toute modification du nombre de logos
  * change la vitesse perçue : c'est la durée qui est fixe, pas l'allure.
+ *
+ * Cette valeur est posée en variable CSS (`--duree-defilement`) parce que
+ * globals.css doit la redonner sous `prefers-reduced-motion`, où la règle
+ * générale écrase toute durée d'animation. Une seule source, ici.
  */
 const DUREE_CYCLE = "95s";
 
@@ -62,7 +67,12 @@ export default function BandeauPreuve({
       >
         <ul
           className="defilement flex w-max items-center gap-10 pr-10 md:gap-14 md:pr-14"
-          style={{ animation: `defilement ${DUREE_CYCLE} linear infinite` }}
+          style={
+            {
+              "--duree-defilement": DUREE_CYCLE,
+              animation: "defilement var(--duree-defilement) linear infinite",
+            } as CSSProperties
+          }
         >
           {piste.map((l, i) => (
             <li
@@ -70,7 +80,11 @@ export default function BandeauPreuve({
               /* Les deux copies de relais sont des doublons visuels : les
                  annoncer trois fois n'apprendrait rien à un lecteur d'écran. */
               aria-hidden={i >= logos.length}
-              className="flex w-40 shrink-0 items-center justify-center md:w-52"
+              /* Hauteur figée, égale au `max-h` des logos : sans elle, une
+                 vignette dont l'image n'est pas encore chargée mesure 0 et
+                 surgit en entrant dans le cadre. Les copies de relais étant
+                 hors écran, le cas est la règle, pas l'exception. */
+              className="flex h-12 w-40 shrink-0 items-center justify-center md:h-14 md:w-52"
             >
               <Image
                 src={l.logo}

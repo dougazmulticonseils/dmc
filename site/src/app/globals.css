@@ -135,31 +135,33 @@
       animation-iteration-count: 1 !important; /* sinon une animation infinie s'emballe */
       transition-duration: 0.01ms !important;
     }
-    /* Le défilement des logos s'arrête net plutôt que de sauter à sa fin */
-    /* ⚠️ Couper l'animation ne suffit pas : figée, la piste ne montre que
-       les logos qui tiennent dans la fenêtre, et les derniers ne sont JAMAIS
-       vus. Respecter la préférence ne doit pas amputer le contenu.
+    /* ── Exception assumée : le bandeau de logos continue de défiler ───────
+       Choix du client, posé après deux replis essayés et refusés : figée, la
+       piste n'affiche que les logos qui tiennent dans la fenêtre ; repliée
+       sur plusieurs lignes, ce n'est plus une bande. Une seule ligne, qui
+       défile, quelle que soit la préférence.
 
-       On arrête donc le défilement ET on remet la piste à plat : elle se
-       replie sur plusieurs lignes, centrée, et les neuf logos sont là. Les
-       deux copies de relais - celles marquées aria-hidden, qui n'existent
-       que pour boucler - disparaissent, sinon chaque logo s'afficherait
-       trois fois. */
-    /* ⚠️ `!important` partout, et ce n'est pas de la paresse : cette règle vit
-       dans @layer base, que les utilitaires Tailwind surclassent par
-       construction. Sans lui, `w-max` et `flex` posés sur la piste et sur
-       chaque vignette l'emportaient en silence - l'animation s'arrêtait bien,
-       mais la piste restait sur une ligne et les doublons restaient visibles. */
+       La règle `*` ci-dessus ramène toute animation à 0,01 ms et à un seul
+       tour : il faut rendre la durée ET l'itération, sinon la piste saute à
+       sa fin et s'immobilise - le symptôme est le même qu'un `animation:
+       none`, la cause non. La durée vient de la vignette elle-même
+       (`--duree-defilement`, posée par BandeauPreuve) : une seule source.
+
+       `!important` et non du zèle : la règle vit dans @layer base, que les
+       utilitaires Tailwind surclassent par construction. */
     .defilement {
-      animation: none !important;
-      flex-wrap: wrap !important;
-      justify-content: center !important;
-      width: auto !important;
-      padding-right: 0 !important;
+      animation-duration: var(--duree-defilement, 95s) !important;
+      animation-iteration-count: infinite !important;
     }
 
-    .defilement > [aria-hidden="true"] {
-      display: none !important;
+    /* Un fondu de couleur n'est pas un mouvement. La règle `*` ci-dessus
+       ramène toute transition à 0,01 ms, ce qui transformerait le survol du
+       menu en basculement sec - l'effet demandé n'existerait pas pour les
+       visiteurs ayant ce réglage, l'auteur du site compris. Rien ne se
+       déplace ici : seule la couleur évolue. */
+    .survol-menu,
+    .survol-menu * {
+      transition-duration: 200ms !important;
     }
   }
 }
