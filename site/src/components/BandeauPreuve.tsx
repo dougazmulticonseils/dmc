@@ -26,12 +26,17 @@ import { CLIENTS_VEDETTES, type Reference } from "@/data/references";
 /**
  * Durée d'un cycle, c'est-à-dire du défilement d'une copie de la piste.
  *
- * Très lent volontairement : à cette allure le mouvement se remarque au
- * deuxième regard, jamais au premier. Un bandeau qui défile vite attire l'œil
- * et le retient - exactement ce qu'on ne veut pas d'un élément de preuve placé
- * sous le hero.
+ * ⚠️ Il existe un plancher. À 300 s la piste avançait de 8 px par seconde :
+ * l'animation tournait, mais le mouvement passait sous le seuil de perception
+ * et le bandeau paraissait figé. Ralentir n'est pas toujours affiner.
+ *
+ * 95 s donne environ 25 px/s sur la piste actuelle - assez lent pour ne pas
+ * happer le regard, assez vivant pour qu'on voie que ça bouge.
+ *
+ * La piste mesurant 2 376 px par copie, toute modification du nombre de logos
+ * change la vitesse perçue : c'est la durée qui est fixe, pas l'allure.
  */
-const DUREE_CYCLE = "300s";
+const DUREE_CYCLE = "95s";
 
 export default function BandeauPreuve({
   logos = CLIENTS_VEDETTES,

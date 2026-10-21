@@ -97,20 +97,30 @@ export default async function CataloguePage({
         </div>
       </section>
 
-      <section className="container-page py-12 md:py-16">
-        <RechercheFormations valeur={q} domaine={domaine} tri={tri} />
+      {/* Filtres en colonne latérale plutôt qu'en bandeau au-dessus.
+          Onze domaines en pilules occupaient deux lignes pleine largeur et
+          repoussaient les formations sous la ligne de flottaison : le visiteur
+          voyait le filtre avant le catalogue. En colonne, la liste se lit
+          verticalement - sa forme naturelle - et les cartes remontent.
 
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          `lg:sticky` garde les filtres sous les yeux pendant le défilement :
+          sur quinze formations la grille est bien plus haute que la colonne. */}
+      <section className="container-page grid gap-10 py-12 md:py-16 md:grid-cols-[232px_minmax(0,1fr)] md:gap-12 lg:gap-14">
+        <aside className="md:sticky md:top-28 md:self-start">
           <nav aria-label="Filtrer par domaine">
-            <ul className="flex flex-wrap gap-2">
+            <h2 className="text-ink-900 mb-3 text-sm font-semibold">Domaine</h2>
+            {/* Pilules juxtaposées sur téléphone, liste pleine largeur dès le
+                bureau : en colonne étroite, une pilule par ligne gaspille la
+                largeur tandis qu'un libellé aligné à gauche se balaye. */}
+            <ul className="flex flex-wrap gap-2 md:block md:space-y-0.5">
               <li>
                 <Link
                   href={lienAvec({ domaine: undefined })}
                   aria-current={!domaine ? "true" : undefined}
-                  className={`inline-block rounded-full border px-4 py-2 text-sm transition ${
+                  className={`inline-block rounded-full border px-4 py-2 text-sm transition md:block md:rounded-btn md:border-0 md:px-3 md:py-1.5 ${
                     !domaine
-                      ? "border-brand-700 bg-brand-50 font-semibold text-ink-900"
-                      : "border-line text-ink-500 hover:border-ink-300"
+                      ? "border-brand-700 bg-brand-50 text-ink-900 font-semibold md:bg-brand-50"
+                      : "border-line text-ink-500 hover:border-ink-300 md:hover:bg-surface-2 md:hover:text-ink-900"
                   }`}
                 >
                   Toutes
@@ -121,10 +131,10 @@ export default async function CataloguePage({
                   <Link
                     href={lienAvec({ domaine: d })}
                     aria-current={domaine === d ? "true" : undefined}
-                    className={`inline-block rounded-full border px-4 py-2 text-sm transition ${
+                    className={`inline-block rounded-full border px-4 py-2 text-sm transition md:block md:rounded-btn md:border-0 md:px-3 md:py-1.5 ${
                       domaine === d
-                        ? "border-brand-700 bg-brand-50 font-semibold text-ink-900"
-                        : "border-line text-ink-500 hover:border-ink-300"
+                        ? "border-brand-700 bg-brand-50 text-ink-900 font-semibold md:bg-brand-50"
+                        : "border-line text-ink-500 hover:border-ink-300 md:hover:bg-surface-2 md:hover:text-ink-900"
                     }`}
                   >
                     {d}
@@ -134,32 +144,38 @@ export default async function CataloguePage({
             </ul>
           </nav>
 
-          <nav aria-label="Trier" className="flex flex-wrap items-center gap-2">
-            <span className="text-sm text-ink-500">Trier :</span>
-            {Object.entries(TRIS).map(([cle, label]) => (
-              <Link
-                key={cle}
-                href={lienAvec({ tri: cle })}
-                aria-current={tri === cle ? "true" : undefined}
-                className={`rounded-full px-3 py-1.5 text-sm transition ${
-                  tri === cle
-                    ? "bg-ink-900 font-medium text-white"
-                    : "text-ink-500 hover:bg-surface-2 hover:text-ink-900"
-                }`}
-              >
-                {label}
-              </Link>
-            ))}
+          <nav aria-label="Trier" className="border-line mt-8 border-t pt-6">
+            <h2 className="text-ink-900 mb-3 text-sm font-semibold">Trier par</h2>
+            <ul className="flex flex-wrap gap-2 md:block md:space-y-0.5">
+              {Object.entries(TRIS).map(([cle, label]) => (
+                <li key={cle}>
+                  <Link
+                    href={lienAvec({ tri: cle })}
+                    aria-current={tri === cle ? "true" : undefined}
+                    className={`inline-block rounded-full px-3 py-1.5 text-sm transition md:block md:rounded-btn ${
+                      tri === cle
+                        ? "bg-ink-900 font-medium text-white"
+                        : "text-ink-500 hover:bg-surface-2 hover:text-ink-900"
+                    }`}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </nav>
-        </div>
+        </aside>
 
-        <p aria-live="polite" className="mb-8 text-sm text-ink-500">
-          {liste.length} formation{liste.length > 1 ? "s" : ""}
-          {domaine ? ` en ${domaine.toLowerCase()}` : ""}
-          {q.trim() ? ` pour « ${q.trim()} »` : ""}
-        </p>
+        <div>
+          <RechercheFormations valeur={q} domaine={domaine} tri={tri} />
 
-        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <p aria-live="polite" className="text-ink-500 mb-8 text-sm">
+            {liste.length} formation{liste.length > 1 ? "s" : ""}
+            {domaine ? ` en ${domaine.toLowerCase()}` : ""}
+            {q.trim() ? ` pour « ${q.trim()} »` : ""}
+          </p>
+
+          <ul className="grid gap-6 lg:grid-cols-2">
           {liste.map((f) => (
             <li
               key={f.slug}
@@ -236,7 +252,8 @@ export default async function CataloguePage({
               Décrire mon besoin
             </Link>
           </div>
-        )}
+          )}
+        </div>
       </section>
     </>
   );

@@ -378,6 +378,67 @@
 
 /* ------------------------- l'étagère elle-même --------------------- */
 
+/* Hauteur du meuble : le plus grand livre fait 356 px, on lui laisse de l'air
+   au-dessus plutôt que de l'enfermer au ras du rayon. */
+.support {
+  --meuble: 404px;
+}
+
+/* Fond du meuble, planté derrière les livres.
+   Sans lui la rangée flottait dans du blanc : les ombres existaient déjà mais
+   n'avaient aucune paroi sur laquelle tomber, et le rayon se lisait comme une
+   planche suspendue plutôt que comme une niche. */
+.fond {
+  position: absolute;
+  bottom: 0;
+  left: -132px;
+  right: -132px;
+  height: var(--meuble);
+  transform: translateZ(calc(var(--l) / -2));
+  background: linear-gradient(to bottom, #d9d3c4 0%, #c7c0ae 72%, #b9b19e 100%);
+  /* L'ombre interne creuse l'angle fond/planche : c'est elle, plus que le
+     dégradé, qui donne la profondeur. */
+  /* Angle fond/planche creusé plus franchement : c'est lui, bien plus que le
+     dégradé, qui fait lire la niche comme un volume. */
+  box-shadow:
+    inset 0 -40px 48px -18px rgba(11, 34, 57, 0.34),
+    inset 0 12px 24px -12px rgba(11, 34, 57, 0.18),
+    inset 22px 0 32px -22px rgba(11, 34, 57, 0.26),
+    inset -22px 0 32px -22px rgba(11, 34, 57, 0.26);
+}
+
+/* Montants latéraux. Ils ferment le meuble et donnent une raison d'être au
+   débordement de la planche : celle-ci dépasse de 132 px pour rester sous les
+   voisins quand un livre sort, et se terminait jusque-là dans le vide. */
+.montant {
+  position: absolute;
+  bottom: 0;
+  width: var(--l);
+  height: var(--meuble);
+  transform-origin: left center;
+  background: linear-gradient(to right, #bdb6a3 0%, #cec8b8 46%, #b5ad99 100%);
+}
+
+/* ⚠️ L'ordre des transformations compte : `translateZ` D'ABORD, dans le repère
+   encore droit, puis la rotation. Écrit dans l'autre sens, le déplacement
+   s'applique dans le repère déjà pivoté et pousse le montant sur le côté au
+   lieu de l'avancer - il partait alors flotter à gauche de la scène.
+
+   Avec l'origine sur l'arête, `rotateY(90deg)` envoie la largeur du panneau
+   vers l'arrière : parti de z = +l/2, il va jusqu'à -l/2 et couvre donc
+   exactement la profondeur du rayon. */
+.montantGauche {
+  left: -132px;
+  transform: translateZ(calc(var(--l) / 2)) rotateY(90deg);
+}
+
+.montantDroit {
+  right: -132px;
+  transform-origin: right center;
+  transform: translateZ(calc(var(--l) / 2)) rotateY(-90deg);
+}
+
+
 .planche {
   position: absolute;
   top: 100%;

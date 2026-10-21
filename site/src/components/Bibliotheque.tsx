@@ -53,10 +53,22 @@ const RELIURES = {
 const EPAISSEURS = [52, 68, 46, 60, 74, 50, 64, 44, 56];
 const HAUTEURS = [340, 318, 352, 330, 344, 322, 356, 334, 326];
 /** Recul de chaque livre dans le rayon : sur une étagère, rien n'est affleurant. */
-const PROFONDEURS = [0, -8, -3, -12, -5, -1, -10, -4, -7];
+/* Reculs portés de 12 à 28 px le 21/10/2026 : à l'ancienne amplitude le
+   désalignement existait sans se voir, et la rangée gardait l'air d'un peigne. */
+const PROFONDEURS = [0, -17, -6, -26, -11, -2, -22, -9, -14];
 
+/**
+ * Inclinaison de repos de chaque livre.
+ *
+ * Portée de ±1,2° à ±3,5° : sous deux degrés l'œil ne distingue plus un
+ * défaut d'alignement d'une erreur de rendu, et les neuf livres se lisaient
+ * comme neuf prismes identiques.
+ *
+ * Le livre actif revient à 0° (voir l'appel) : l'ouverture compose une
+ * rotation sur l'axe Y, et la garder penché la ferait pivoter de travers.
+ */
 function inclinaison(i: number) {
-  return (((i * 31) % 5) - 2) * 0.6; // -1,2 à +1,2 deg
+  return (((i * 31) % 5) - 2) * 1.75; // -3,5 à +3,5 deg
 }
 
 /** Délai de grâce : un survol qui balaie l'étagère ne doit pas tout ouvrir. */
@@ -273,6 +285,11 @@ export default function Bibliotheque({ normes }: { normes: LivreNorme[] }) {
               })}
             </ul>
 
+            {/* Le meuble, dessiné après la rangée : il se place derrière par
+                sa position en Z, pas par son ordre dans le DOM. */}
+            <div className={styles.fond} aria-hidden />
+            <div className={`${styles.montant} ${styles.montantGauche}`} aria-hidden />
+            <div className={`${styles.montant} ${styles.montantDroit}`} aria-hidden />
             <div className={styles.planche} aria-hidden />
             <div className={styles.chant} aria-hidden />
           </div>
