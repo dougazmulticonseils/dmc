@@ -33,6 +33,25 @@ export interface Reference {
   secteur?: string;
 }
 
+/**
+ * Les entités du groupe AFNOR citées par le répertoire du cabinet.
+ *
+ * ⚠️ Sept entités, UN seul fichier logo : le document porte la mention
+ * « logo du groupe » pour chacune, et c'est exact - AFNOR ne décline pas sa
+ * marque par filiale. Les afficher sous sept vignettes identiques passerait
+ * pour un défaut d'affichage ; le logo paraît donc une fois, et les entités
+ * sont nommées.
+ */
+export const AFNOR_ENTITES = [
+  "AFAQ AFNOR Internationale",
+  "AFNOR Certification",
+  "AFNOR Compétences",
+  "AFNOR Maroc",
+  "AFNOR Océan Indien",
+  "AFNOR International Indian Ocean",
+  "AFNOR Afrique de l'Ouest",
+];
+
 /** AFNOR est un partenaire, pas un client - décision du cabinet du 19/10/2026. */
 export const PARTENAIRES: Reference[] = [
   { nom: "AFNOR", logo: "/clients/logos/afnor--img01.png", secteur: "Certification et normalisation" },

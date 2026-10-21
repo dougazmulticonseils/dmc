@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Bloc, Surtitre, LienPilule } from "@/components/Bloc";
 import FriseDemarche from "@/components/FriseDemarche";
 import FichesPersonnes from "@/components/FichesPersonnes";
-import MurReferences from "@/components/MurReferences";
+import BlocPartenaires from "@/components/BlocPartenaires";
 import BlocVideo from "@/components/BlocVideo";
 import { getNormes, getFormations, getParametres, getPersonnes } from "@/lib/content";
 
@@ -67,21 +67,6 @@ export default async function AProposPage() {
         </dl>
       </div>
 
-      {/* La vidéo remplace l'ancien bloc expert. Les deux accréditations qu'il
-          portait ne sont pas perdues : elles figurent sur la fiche de M. Dougaz
-          ci-dessous, où elles restent lisibles sans avoir à lancer la vidéo. */}
-      {params?.videoAffichee && (
-        <Bloc fond="clair">
-          <Surtitre>Le cabinet</Surtitre>
-          <h2 className="text-h2 mb-8 max-w-[24ch]">
-            {params.videoTitre || "Découvrir le cabinet en une minute"}
-          </h2>
-          <BlocVideo
-            titre={params.videoTitre || "Découvrir le cabinet en une minute"}
-          />
-        </Bloc>
-      )}
-
       {equipe.length > 0 && (
         <Bloc fond="clair">
           <Surtitre>Notre équipe</Surtitre>
@@ -92,37 +77,27 @@ export default async function AProposPage() {
         </Bloc>
       )}
 
-      {partenaires.length > 0 && (
-        <Bloc fond="teinte">
-          <Surtitre>Nos partenaires</Surtitre>
-          <h2 className="text-h2 mb-3 max-w-[26ch]">
-            Des expertises complémentaires
-          </h2>
-          <p className="prose-col mb-10">
-            Certaines missions appellent une compétence pointue que nous ne portons
-            pas en interne. Nous nous appuyons alors sur des consultants
-            indépendants dont nous connaissons le travail, choisis pour ce
-            qu&apos;ils ajoutent à la nôtre.
-          </p>
-          <FichesPersonnes personnes={partenaires} />
-        </Bloc>
-      )}
-
-      {/* Les logos viennent du répertoire de références du cabinet. Ils sont
-          posés sur fond clair : aucun des fichiers fournis n'a de transparence,
-          et un aplat teinté les transformerait en rectangles blancs. */}
+      {/* Partenaires - pas de clients ici. Un partenaire et un client ne sont
+          pas la même relation ; les mêler sur une page brouille les deux. Les
+          clients ont leur propre page, vers laquelle un bloc renvoie plus bas. */}
       <Bloc fond="teinte">
-        <Surtitre>Références</Surtitre>
-        <h2 className="text-h2 mb-3 max-w-[28ch]">
-          Des organisations qui nous ont fait confiance
+        <Surtitre>Nos partenaires</Surtitre>
+        <h2 className="text-h2 mb-3 max-w-[26ch]">
+          Des organismes avec lesquels nous travaillons
         </h2>
         <p className="prose-col mb-10">
-          Industrie, banque, santé, transport, coopération internationale,
-          secteur public. La diversité des secteurs accompagnés dit mieux que
-          tout ce qu&apos;une démarche de certification a d&apos;universel - et
-          ce qu&apos;elle a de spécifique à chaque métier.
+          Certaines missions appellent une compétence pointue que nous ne portons
+          pas en interne, ou l&apos;appui d&apos;un organisme de certification.
+          Nous nous appuyons alors sur des partenaires dont nous connaissons le
+          travail, choisis pour ce qu&apos;ils ajoutent à la nôtre.
         </p>
-        <MurReferences />
+        <BlocPartenaires />
+
+        {partenaires.length > 0 && (
+          <div className="mt-10">
+            <FichesPersonnes personnes={partenaires} />
+          </div>
+        )}
       </Bloc>
 
       <Bloc fond="clair">
@@ -193,6 +168,43 @@ export default async function AProposPage() {
           />
         </Bloc>
       )}
+
+      {/* La vidéo remplace l'ancien bloc expert. Les deux accréditations qu'il
+          portait ne sont pas perdues : elles figurent sur la fiche de M. Dougaz
+          ci-dessous, où elles restent lisibles sans avoir à lancer la vidéo. */}
+      {params?.videoAffichee && (
+        <Bloc fond="clair">
+          <Surtitre>Le cabinet</Surtitre>
+          <h2 className="text-h2 mb-8 max-w-[24ch]">
+            {params.videoTitre || "Découvrir le cabinet en une minute"}
+          </h2>
+          <BlocVideo
+            titre={params.videoTitre || "Découvrir le cabinet en une minute"}
+          />
+        </Bloc>
+      )}
+
+
+      {/* Le mur complet vit sur /references, mieux mis en valeur qu'ici.
+          Ce bloc n'en montre rien : il ouvre la porte, et c'est tout. */}
+      <Bloc fond="teinte">
+        <Surtitre>Références</Surtitre>
+        <h2 className="text-h2 mb-3 max-w-[28ch]">
+          Découvrez ceux qui nous ont fait confiance
+        </h2>
+        <p className="prose-col mb-8">
+          Industrie, banque, santé, transport, coopération internationale,
+          secteur public. La diversité des secteurs accompagnés dit mieux que
+          tout ce qu&apos;une démarche de certification a d&apos;universel - et
+          ce qu&apos;elle a de spécifique à chaque métier.
+        </p>
+        <Link
+          href="/references"
+          className="bg-brand-700 hover:bg-brand-800 rounded-btn inline-flex items-center gap-2 px-6 py-3 text-[15px] font-semibold text-white transition"
+        >
+          Voir nos références
+        </Link>
+      </Bloc>
 
       <Bloc fond="teinte">
         <div className="flex flex-wrap items-center justify-between gap-8">

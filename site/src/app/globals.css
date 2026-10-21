@@ -136,8 +136,30 @@
       transition-duration: 0.01ms !important;
     }
     /* Le défilement des logos s'arrête net plutôt que de sauter à sa fin */
+    /* ⚠️ Couper l'animation ne suffit pas : figée, la piste ne montre que
+       les logos qui tiennent dans la fenêtre, et les derniers ne sont JAMAIS
+       vus. Respecter la préférence ne doit pas amputer le contenu.
+
+       On arrête donc le défilement ET on remet la piste à plat : elle se
+       replie sur plusieurs lignes, centrée, et les neuf logos sont là. Les
+       deux copies de relais - celles marquées aria-hidden, qui n'existent
+       que pour boucler - disparaissent, sinon chaque logo s'afficherait
+       trois fois. */
+    /* ⚠️ `!important` partout, et ce n'est pas de la paresse : cette règle vit
+       dans @layer base, que les utilitaires Tailwind surclassent par
+       construction. Sans lui, `w-max` et `flex` posés sur la piste et sur
+       chaque vignette l'emportaient en silence - l'animation s'arrêtait bien,
+       mais la piste restait sur une ligne et les doublons restaient visibles. */
     .defilement {
       animation: none !important;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      width: auto !important;
+      padding-right: 0 !important;
+    }
+
+    .defilement > [aria-hidden="true"] {
+      display: none !important;
     }
   }
 }
