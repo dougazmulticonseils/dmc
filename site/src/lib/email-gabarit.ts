@@ -554,7 +554,14 @@ export function accuseReception(demande: Record<string, string>): Courrier {
       lignes.length
         ? carte(surtitre("Récapitulatif de votre demande") + tableauChamps(lignes))
         : "",
-      carteAction("Découvrir le cabinet", `${SITE}/cabinet`, {
+      // `/cabinet` n'a jamais existé : la page s'appelle `/a-propos`. Le lien
+      // menait donc au 404 depuis chaque accusé de réception - invisible en
+      // développement, où aucun accusé n'est envoyé, et repéré le 19/11/2026
+      // sur le premier courrier reçu pour de vrai.
+      //
+      // Aucun autre lien absolu dans ce fichier : seuls `${SITE}/devis` et le
+      // logo, vérifiés au passage.
+      carteAction("Découvrir le cabinet", `${SITE}/a-propos`, {
         titre: "En attendant notre réponse",
         texte:
           "Nous accompagnons les organisations tunisiennes vers la certification depuis 2009. Voici comment nous travaillons, et avec qui.",
