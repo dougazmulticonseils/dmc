@@ -92,7 +92,7 @@ et à surveiller, pour un résultat que Netlify donne déjà sans entretien.
 
 ---
 
-## 3. Lot A - le code (moi, ~1 h)
+## 3. Lot A - le code ✓ fait le 19/11/2026 (commit 3dfe57f)
 
 Le domaine est écrit en dur à onze endroits. La source unique existe déjà
 (`src/lib/site.ts`) mais deux fichiers l'avaient recopiée.
@@ -138,6 +138,24 @@ Dans l'espace client OVH, **Noms de domaine → d-multiconseils.com → Zone DNS
    `contact@` pour le site et le public, `sami@` pour le dirigeant.
    Mot de passe de la boîte `contact@` conservé pour l'étape C-1.
 
+4. **Relever `contact@` depuis la boîte déjà ouverte.** Arbitrage du
+   19/11/2026 : le site affiche `contact@d-multiconseils.com`, et les
+   notifications de formulaire sont poussées vers `contact.dmc.tn@gmail.com`.
+   Les formulaires arrivent donc à bon port sans rien faire - mais **tout ce
+   qui est écrit directement à l'adresse affichée** tombe dans la boîte OVH.
+   Si personne ne l'ouvre, ces messages-là sont perdus, et ce sont ceux des
+   prospects qui ont pris la peine d'écrire.
+
+   Dans Gmail (Paramètres → Comptes) :
+   - **Consulter d'autres comptes** → POP `ssl0.ovh.net`, port 995, SSL ;
+   - **Envoyer des e-mails en tant que** → SMTP `ssl0.ovh.net`, port 587,
+     STARTTLS, identifiant = l'adresse complète.
+
+   La seconde moitié compte autant que la première : sans elle, les réponses
+   partent de l'adresse Gmail, et le prospect reçoit une réponse d'une autre
+   adresse que celle à laquelle il a écrit. Avec elle, le message part
+   réellement par OVH, donc avec un SPF et un DKIM valides.
+
 Délai : la zone est déjà servie par OVH, la propagation se compte en minutes,
 pas dans les 24-48 h annoncées pour l'installation initiale.
 
@@ -154,7 +172,7 @@ pas dans les 24-48 h annoncées pour l'installation initiale.
    SMTP_UTILISATEUR=contact@d-multiconseils.com
    SMTP_MOTDEPASSE=<mot de passe de la boîte>
    EMAIL_EXPEDITEUR=contact@d-multiconseils.com
-   EMAIL_DESTINATAIRE=<où Sami veut recevoir les demandes>
+   EMAIL_DESTINATAIRE=contact.dmc.tn@gmail.com
    ```
 
 2. **Domaine** : Domain management → Add a domain → `d-multiconseils.com`.

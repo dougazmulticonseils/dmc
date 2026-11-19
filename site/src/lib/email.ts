@@ -116,9 +116,12 @@ export async function envoyerAccuse(demande: Record<string, string>) {
   await transport().sendMail({
     from: `"Dougaz Multi Conseils" <${EXPEDITEUR}>`,
     to: demande.email,
-    // Une réponse du visiteur doit atterrir dans la boîte du cabinet, même si
-    // l'expédition passe un jour par un relais dont l'adresse n'est pas lue.
-    replyTo: DESTINATAIRE || undefined,
+    // ⚠️ PAS `DESTINATAIRE` ici. Depuis le 19/11/2026 les notifications
+    // sont routées vers la boîte personnelle que le cabinet relève déjà ;
+    // la poser en réponse de l'accusé la révélerait à chaque visiteur, alors
+    // que le site n'affiche volontairement que l'adresse du domaine.
+    // `EXPEDITEUR` est une vraie boîte du domaine : une réponse y arrive.
+    replyTo: EXPEDITEUR || undefined,
     subject: sujet,
     text: texte,
     html,
