@@ -10,7 +10,9 @@ export const NAP = {
   adresse: "Tunis, Tunisie", // ⚠️ adresse exacte à confirmer - backlog E19-01
   tel: "+216 28 701 729",
   telHref: "tel:+21628701729",
-  email: "contact.dmc.tn@gmail.com", // ⚠️ à remplacer par contact@ - backlog E1-07
+  // Boîte du domaine depuis le 16/11/2026 : l'adresse Gmail qui tenait lieu
+  // de contact public disparaît avec elle (backlog E1-07, fermé).
+  email: "contact@d-multiconseils.com",
 };
 
 const SERVICES = [

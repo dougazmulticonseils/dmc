@@ -131,7 +131,7 @@ enregistrer en français.
 >
 > Dougaz Multi Conseils. La seule expertise dont vous aurez besoin.
 >
-> dougazmulticonseil.tn
+> d-multiconseils.com
 
 ### Deux vérifications avant enregistrement
 
@@ -157,14 +157,14 @@ Jamais dans la génération — uniquement dans CapCut, Canva ou DaVinci.
 |---|---|
 | Fin du plan 1 | *Tunis, depuis 2009* |
 | Sur le plan 5 | *Conseil · Audit · Formation · Veille* |
-| Plan final | Logo `logos/logo-dmc-blanc.png` + `dougazmulticonseil.tn` + `+216 28 701 729` |
+| Plan final | Logo `logos/logo-dmc-blanc.png` + `d-multiconseils.com` + `+216 28 701 729` |
 
 Polices de la charte : **Source Serif 4** pour les titres, **Inter** pour le
 reste. Les deux sont gratuites sur Google Fonts.
 
-> ⚠️ Le domaine `dougazmulticonseil.tn` **n'est pas encore actif** — son
-> enregistrement attend un dossier auprès du registre tunisien. Ne diffusez pas
-> le film avant qu'il ne réponde, sinon l'appel à l'action renvoie dans le vide.
+> ⚠️ Le domaine `d-multiconseils.com` est enregistré mais ne sert pas encore le
+> site : la zone DNS pointe encore ailleurs. Ne diffusez pas le film avant qu'il
+> ne réponde, sinon l'appel à l'action renvoie dans le vide.
 
 ---
 

@@ -86,9 +86,9 @@ dans les zones transparentes.
 ## Ce qui bloque la diffusion
 
 Le film peut être produit dès maintenant. Il ne peut pas être **publié** tant que
-`dougazmulticonseil.tn` ne répond pas : l'appel à l'action final renverrait dans
-le vide. L'enregistrement du domaine attend un dossier auprès du registre
-tunisien — voir la liste des éléments attendus du cabinet.
+`d-multiconseils.com` ne répond pas : l'appel à l'action final renverrait dans le
+vide. Le domaine est enregistré depuis le 16/11/2026 ; il reste à faire pointer
+la zone DNS vers l'hébergement du site — voir `docs/13-mise-en-ligne.md`.
 
 Les images réelles resteront toujours supérieures aux plans générés. Si le
 cabinet dispose de photos ou de rushes de ses propres missions, avec l'accord des

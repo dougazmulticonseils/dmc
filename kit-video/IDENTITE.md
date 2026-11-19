@@ -16,7 +16,7 @@ Extrait du code du site, pas de ma mémoire. Chaque valeur indique sa source.
 | Slogan | La seule expertise dont vous aurez besoin | titre H1 de l'accueil |
 | Signature | Conseil, formation, audit et évaluation ISO en Tunisie et à l'international, par des auditeurs certifiés | `Hero.tsx` |
 | Téléphone | +216 28 701 729 | `content/parametres.json` |
-| Site | dougazmulticonseil.tn ⚠️ pas encore actif | `src/lib/site.ts` |
+| Site | d-multiconseils.com | `src/lib/site.ts` |
 
 ### Les quatre métiers
 

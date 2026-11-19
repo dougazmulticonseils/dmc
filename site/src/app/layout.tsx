@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Source_Serif_4 } from "next/font/google";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
 /** Corps de texte et interface. */
@@ -24,10 +25,10 @@ const serif = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
-  // Domaine acheté chez OVH le 17/08/2026. Au SINGULIER - « conseil », pas
-  // « conseils ». Le dépôt GitHub et l'organisation, eux, portent le pluriel :
-  // la confusion entre les deux est la première source d'erreur de ce projet.
-  metadataBase: new URL("https://dougazmulticonseil.tn"),
+  // L'adresse vit dans src/lib/site.ts. Cette ligne l'avait recopiée - et
+  // c'est exactement ainsi qu'elle a survécu à un changement de domaine que
+  // les sept autres fichiers, eux, avaient suivi sans rien faire.
+  metadataBase: new URL(SITE),
   title: {
     // ≤ 60 caractères : au-delà, Google tronque
     default: "Dougaz Multi Conseils - conseil et audit ISO en Tunisie",

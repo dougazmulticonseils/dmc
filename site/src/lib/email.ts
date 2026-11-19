@@ -45,7 +45,7 @@ const MOTDEPASSE = process.env.SMTP_MOTDEPASSE;
  * Avec une boîte du domaine, elle se confond avec l'identifiant SMTP. Avec un
  * relais transactionnel, les deux divergent : on s'authentifie auprès du relais
  * sous un login qui lui appartient, tout en envoyant au nom de
- * `contact@dougazmulticonseil.tn`. Sans cette séparation, les visiteurs
+ * `contact@d-multiconseils.com`. Sans cette séparation, les visiteurs
  * recevraient un accusé signé d'un identifiant technique.
  *
  * Le droit d'employer cette adresse ne vient pas d'ici : il vient des

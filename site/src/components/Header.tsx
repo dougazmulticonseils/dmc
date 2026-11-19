@@ -225,11 +225,15 @@ export default function Header({ index = [] }: { index?: EntreeIndex[] }) {
                 >
                   +216 28 701 729
                 </a>
+                {/* Doit rester identique au NAP de Footer.tsx et à
+                    content/parametres.json. L'adresse Gmail qui figurait ici
+                    avait survécu à deux corrections faites ailleurs :
+                    trois copies, trois endroits à changer. */}
                 <a
-                  href="mailto:contact.dmc.tn@gmail.com"
+                  href="mailto:contact@d-multiconseils.com"
                   className="text-ink-500 hover:underline"
                 >
-                  contact.dmc.tn@gmail.com
+                  contact@d-multiconseils.com
                 </a>
               </div>
             </nav>

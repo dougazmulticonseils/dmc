@@ -40,6 +40,7 @@
  */
 
 import { services } from "../data/services";
+import { SITE as SITE_PUBLIC } from "./site";
 
 /* --------------------------------------------------------------- palette
  * Reprise de globals.css. Une contrainte y est notée et vaut ici aussi :
@@ -68,19 +69,20 @@ const TEL = "+216 28 701 729";
 const TEL_BRUT = "+21628701729";
 
 /** Base des liens absolus. Un courrier n'a pas de page d'origine : tout chemin
- *  relatif y est mort. Suivra le vrai domaine dès qu'il sera délégué. */
-const SITE = (process.env.SITE_URL ?? "https://dougazmulticonseil.tn").replace(
-  /\/+$/,
-  "",
-);
+ *  relatif y est mort.
+ *
+ *  `SITE_URL` reste prioritaire : sur un aperçu, l'adresse publique ne répond
+ *  pas encore et les images du courrier doivent pointer vers l'aperçu. À
+ *  défaut, l'adresse publique - celle de src/lib/site.ts, pas une copie. */
+const SITE = (process.env.SITE_URL ?? SITE_PUBLIC).replace(/\/+$/, "");
 
 /**
  * Logo, version blanche, posé sur les cartes encre.
  *
- * ⚠️ SITE_URL doit désigner une adresse RÉELLEMENT joignable, sinon le logo
- * n'apparaît nulle part. Tant que `dougazmulticonseil.tn` n'est pas délégué,
- * il faut y mettre l'adresse Netlify. Une image d'e-mail ne peut être ni
- * relative ni embarquée : Gmail et Outlook rejettent les URI `data:`.
+ * ⚠️ L'adresse retenue doit être RÉELLEMENT joignable, sinon le logo
+ * n'apparaît nulle part : sur un aperçu, renseigner SITE_URL. Une image
+ * d'e-mail ne peut être ni relative ni embarquée - Gmail et Outlook rejettent
+ * les URI `data:`.
  *
  * Le fichier fait 1600 × 697 ; on le sert à 188 px, soit 82 px de haut.
  * Les dimensions sont écrites en attributs ET en style : sans elles, Outlook
@@ -480,7 +482,7 @@ ${bouton(
             : ""),
       ),
     ],
-    pied: `Notification automatique du site <a href="${SITE}" style="color:${VERT_CLAIR};text-decoration:none;">dougazmulticonseil.tn</a>.<br>
+    pied: `Notification automatique du site <a href="${SITE}" style="color:${VERT_CLAIR};text-decoration:none;">d-multiconseils.com</a>.<br>
 Répondre à ce message écrit directement au demandeur.${
       demande.consentement
         ? "<br>Le demandeur a accepté l'utilisation de ses données."
@@ -559,7 +561,7 @@ export function accuseReception(demande: Record<string, string>): Courrier {
       }),
     ],
     pied: `Votre demande est urgente ? Appelez-nous au <a href="tel:${TEL_BRUT}" style="color:${VERT_CLAIR};text-decoration:none;font-weight:600;">${TEL}</a>.<br><br>
-Dougaz Multi Conseils &middot; Tunis, Tunisie &middot; <a href="${SITE}" style="color:${VERT_CLAIR};text-decoration:none;">dougazmulticonseil.tn</a><br>
+Dougaz Multi Conseils &middot; Tunis, Tunisie &middot; <a href="${SITE}" style="color:${VERT_CLAIR};text-decoration:none;">d-multiconseils.com</a><br>
 Vous recevez ce message parce qu'une demande a été déposée depuis notre site.`,
   });
 
@@ -704,7 +706,7 @@ ${blocPourQui(s.pourQui)}`,
     titre: "Dougaz Multi Conseils - nos domaines d'intervention",
     cartes,
     pied: `Une question ? Appelez-nous au <a href="tel:${TEL_BRUT}" style="color:${VERT_CLAIR};text-decoration:none;font-weight:600;">${TEL}</a>.<br><br>
-Dougaz Multi Conseils &middot; Tunis, Tunisie &middot; <a href="${SITE}" style="color:${VERT_CLAIR};text-decoration:none;">dougazmulticonseil.tn</a><br>
+Dougaz Multi Conseils &middot; Tunis, Tunisie &middot; <a href="${SITE}" style="color:${VERT_CLAIR};text-decoration:none;">d-multiconseils.com</a><br>
 Pour ne plus recevoir nos communications, il suffit de répondre à ce message.`,
   });
 
