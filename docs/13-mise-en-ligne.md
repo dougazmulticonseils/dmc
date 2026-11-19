@@ -128,7 +128,24 @@ Dans l'espace client OVH, **Noms de domaine → d-multiconseils.com → Zone DNS
    - Ne toucher à **aucun** enregistrement `MX` : ils servent la messagerie.
 
 2. **Rendre la messagerie émettrice.**
-   - Remplacer `v=spf1 -all` par `v=spf1 include:mx.ovh.com ~all`.
+   - Remplacer `v=spf1 -all` par
+     `v=spf1 include:mx.ovh.com include:mx.ovh.ca ~all`.
+
+     ⚠️ C'est `mx.ovh.ca` qui compte, et la case proposée par OVH donne
+     l'autre. Son libellé dit « Inclure les serveurs e-mail OVH
+     (include:mx.ovh.com) » jusque dans le manager canadien, alors que
+     `mx.ovh.com` n'autorise que `ptr:mail-out.ovh.net` - l'infrastructure
+     européenne. Ce compte émet depuis `smtpout1.mo11.mail-out.ovh.ca`, qui
+     n'y figure pas : Gmail a rejeté le premier essai en 550-5.7.26, « the
+     sender is unauthenticated ». `mx.ovh.ca` se saisit à la main dans le
+     champ « Serveurs supplémentaires à autoriser ».
+
+     `mx.ovh.com` est conservé à côté : il coûte une résolution DNS sur les
+     dix qu'autorise SPF, et couvre le cas où la migration OWA → Zimbra
+     annoncée par OVH déplacerait la sortie vers un hôte `.ovh.net`.
+
+     Le TTL de la zone est d'une heure : un rejet persistant dans les
+     minutes qui suivent la correction peut n'être qu'un cache.
    - Activer DKIM (onglet Emails, sécurité) : OVH pose la clé lui-même.
    - Ajouter `_dmarc` en TXT :
      `v=DMARC1; p=none; rua=mailto:contact@d-multiconseils.com`.
