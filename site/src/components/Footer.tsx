@@ -55,8 +55,12 @@ export default async function Footer() {
 
   return (
     <footer className="bg-creme text-ink-500">
-      <div className="container-page py-16 md:py-24">
-        <div className="grid gap-12 md:grid-cols-[1.3fr_1fr_1.2fr] md:gap-10">
+      {/* `container-large` et non `container-page` : un pied de page étale des
+          listes courtes, il n'a pas à tenir dans la colonne de lecture de
+          1200 px. Et c'est la même gouttière que le bloc d'action juste
+          au-dessus, ce qui aligne l'accroche sur son titre. */}
+      <div className="container-large py-16 md:py-24">
+        <div className="grid gap-12 md:grid-cols-[1.3fr_1fr_1.4fr] md:gap-14 lg:gap-20">
           <p className="text-h2 max-w-[15ch] text-ink-900 text-balance">
             Accompagner les organisations vers la certification, depuis 2009.
           </p>
