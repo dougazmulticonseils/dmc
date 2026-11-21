@@ -91,7 +91,13 @@ function CarteMosaiqueBloc({
 
   return (
     <article
-      className={`group relative flex flex-col justify-end overflow-hidden rounded-bloc p-7 md:p-9 ${className}`}
+      /* `carte-depoli` n'est posée que sur les cartes à photo : le voile dépoli
+         n'a rien à flouter sur un dégradé, et ces cartes-là portent déjà du
+         texte encre sur fond clair. Tout le comportement vit dans globals.css,
+         sous `(hover: hover)` - voir l'explication qui y est jointe. */
+      className={`group relative flex flex-col justify-end overflow-hidden rounded-bloc p-7 md:p-9 ${
+        carte.image ? "carte-depoli" : ""
+      } ${className}`}
       style={carte.image ? undefined : fond.style}
     >
       {carte.image && (
@@ -102,22 +108,29 @@ function CarteMosaiqueBloc({
             aria-hidden
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+            className="depoli-photo object-cover transition-transform duration-700 group-hover:scale-[1.03]"
           />
           <div
             aria-hidden
-            className="absolute inset-0"
+            className="depoli-ombre absolute inset-0"
             style={{
               background:
                 "linear-gradient(180deg, rgba(6,32,22,0.25) 0%, rgba(6,32,22,0.62) 45%, rgba(4,24,16,0.88) 100%)",
             }}
+          />
+          {/* Le panneau. L'opacité porte le contraste, le flou n'est qu'un
+              ornement : si `backdrop-filter` n'est pas servi, il reste un
+              blanc translucide où l'encre tient ses 12:1. */}
+          <div
+            aria-hidden
+            className="depoli-voile absolute inset-0 bg-white/82 backdrop-blur-xl"
           />
         </>
       )}
 
       <div className="relative">
         <p
-          className={`mb-3 text-xs font-semibold tracking-[0.14em] uppercase ${
+          className={`depoli-attenue mb-3 text-xs font-semibold tracking-[0.14em] uppercase ${
             sombre ? "text-white/70" : "text-brand-800/70"
           }`}
         >
@@ -125,7 +138,7 @@ function CarteMosaiqueBloc({
         </p>
 
         <h3
-          className={`mb-3 leading-[1.15] font-semibold tracking-tight ${
+          className={`depoli-encre mb-3 leading-[1.15] font-semibold tracking-tight ${
             grande ? "text-3xl md:text-[2.5rem]" : "text-2xl md:text-3xl"
           } ${sombre ? "text-white" : "text-ink-900"}`}
         >
@@ -134,28 +147,27 @@ function CarteMosaiqueBloc({
           </Link>
         </h3>
 
+        {/* Résumé et action ne se montrent qu'au survol sur les cartes à photo.
+            Au repos, la carte tient en deux lignes - un code de norme et un
+            intitulé - et c'est assez pour choisir. Le détail arrive quand on
+            s'y attarde, ce qui est précisément le moment où on le lira.
+
+            Sur écran tactile, rien de tout cela ne s'applique : voir la règle
+            `(hover: hover)` dans globals.css. */}
         <p
-          className={`mb-7 max-w-[46ch] text-[15px] font-light ${
+          className={`depoli-detail depoli-attenue mb-7 max-w-[46ch] text-[15px] font-light ${
             sombre ? "text-white/80" : "text-ink-700"
           }`}
         >
           {carte.resume}
         </p>
 
-        {/* Lien souligné plutôt que pilule pleine. Sur une carte à fond
-            photographique, un bouton opaque ajoute une surface de plus à un
-            visuel déjà chargé ; le trait suffit à dire qu'on peut cliquer.
-            Le vert vif n'apparaît qu'au survol - il devient alors le seul
-            élément coloré de la carte, donc le point de mire.
-            `border-b` et non `underline` : le trait se place où on veut, garde
-            son épaisseur quel que soit le corps, et s'anime proprement. */}
-        <span
-          className={`inline-flex w-fit items-center gap-2.5 border-b-2 pb-1.5 text-sm font-semibold transition-colors duration-200 ${
-            sombre
-              ? "border-white/70 text-white group-hover:border-brand-500 group-hover:text-brand-500"
-              : "border-ink-900/60 text-ink-900 group-hover:border-brand-600 group-hover:text-brand-600"
-          }`}
-        >
+        {/* Pilule pleine et non plus lien souligné. Le trait se justifiait
+            quand l'action était visible en permanence sur un visuel déjà
+            chargé ; sous le panneau dépoli, la carte est devenue calme et
+            l'action doit en être le seul point d'appui.
+            `brand-700` sur blanc : 5,7:1 avec le texte blanc dessus. */}
+        <span className="depoli-detail bg-brand-700 inline-flex w-fit items-center gap-2.5 rounded-full px-5 py-2.5 text-sm font-semibold text-white">
           {carte.action}
           <Fleche />
         </span>

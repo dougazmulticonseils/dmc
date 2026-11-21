@@ -24,85 +24,122 @@ const SERVICES = [
   ["Actualités", "/actualites"],
 ];
 
+/**
+ * Pied de page clair.
+ *
+ * Il était en encre pleine, et l'encre arrivait juste après une bande verte :
+ * la page se terminait sur deux masses sombres empilées, dont la seconde ne
+ * disait rien de plus que la première. Le fond crème renvoie tout le poids
+ * visuel au bloc d'action qui le précède - c'est lui qui doit retenir, pas le
+ * pied de page.
+ *
+ * L'accroche en grand remplace le logo comme première chose lue. Un pied de
+ * page de cabinet n'est pas un sommaire : c'est le dernier endroit où dire ce
+ * qu'on fait, à quelqu'un qui a lu toute la page sans se décider.
+ *
+ * ── Contraste sur crème ───────────────────────────────────────────────────
+ * Le crème est plus sombre que le blanc, donc tous les ratios baissent. Les
+ * trois teintes employées ici restent au-dessus du seuil AA :
+ *   ink-900  #0B2239 sur #F3F1EC → 14,2:1   accroche, intertitres
+ *   ink-500  #475569 sur #F3F1EC →  6,9:1   liens et texte courant
+ *   brand-700 #00733C sur #F3F1EC →  5,2:1   survol et coordonnées
+ * Ne pas y poser `ink-300`, calibré pour le blanc, ni `brand-500`, qui n'y
+ * tient que 2,2:1.
+ *
+ * Le logo passe en version encre : `logo-dmc-blanc.png` disparaîtrait.
+ */
 export default async function Footer() {
   // La liste des normes vient du CMS : ajouter une norme l'ajoute au footer,
   // donc au maillage interne, sans toucher au code.
   const normes = await getNormes();
 
   return (
-    // Sur fond sombre, le gris atténué doit être clair : `ink-300` est calibré
-    // pour le texte sur blanc et tombe à 3,4:1 ici.
-    <footer className="bg-ink-900 text-white/72">
-      <div className="container-page grid gap-10 py-16 md:grid-cols-4">
-        <div>
-          <Image
-            src="/brand/logo-dmc-blanc.png"
-            alt="Dougaz Multi Conseils"
-            width={160}
-            height={70}
-            className="mb-5 h-10 w-auto"
-          />
-          <address className="text-sm not-italic leading-relaxed">
-            {NAP.nom}
-            <br />
-            {NAP.adresse}
-            <br />
-            <a href={NAP.telHref} className="text-brand-500 hover:underline">
-              {NAP.tel}
-            </a>
-            <br />
-            <a href={`mailto:${NAP.email}`} className="text-brand-500 hover:underline">
-              {NAP.email}
-            </a>
-          </address>
-          <p className="mt-4 text-sm">
-            Cabinet de conseil, formation et audit - depuis 2009.
+    <footer className="bg-creme text-ink-500">
+      <div className="container-page py-16 md:py-24">
+        <div className="grid gap-12 md:grid-cols-[1.3fr_1fr_1.2fr] md:gap-10">
+          <p className="text-h2 max-w-[15ch] text-ink-900 text-balance">
+            Accompagner les organisations vers la certification, depuis 2009.
           </p>
+
+          <div>
+            <h2 className="mb-5 text-xs font-semibold tracking-[0.14em] text-ink-900 uppercase">
+              Services
+            </h2>
+            <ul className="space-y-2.5 text-[15px]">
+              {SERVICES.map(([label, href]) => (
+                <li key={href}>
+                  <Link href={href} className="transition-colors hover:text-brand-700">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="mb-5 text-xs font-semibold tracking-[0.14em] text-ink-900 uppercase">
+              Normes accompagnées
+            </h2>
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-[15px] sm:grid-cols-3 md:grid-cols-2">
+              {normes.map((n) => (
+                <li key={n.slug}>
+                  <Link
+                    href={`/normes/${n.slug}`}
+                    className="transition-colors hover:text-brand-700"
+                  >
+                    {n.code}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        <div>
-          <h2 className="mb-4 text-sm font-semibold tracking-wider text-white uppercase">
-            Services
-          </h2>
-          <ul className="space-y-2 text-sm">
-            {SERVICES.map(([label, href]) => (
-              <li key={href}>
-                <Link href={href} className="hover:text-white hover:underline">
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {/* Coordonnées et mentions sur une même ligne au-delà du téléphone :
+            ce sont les informations qu'on cherche, pas celles qu'on lit. */}
+        <div className="mt-14 flex flex-col gap-8 border-t border-ink-900/10 pt-10 md:mt-20 md:flex-row md:items-end md:justify-between">
+          <div>
+            <Image
+              src="/brand/logo-dmc-ink.png"
+              alt="Dougaz Multi Conseils"
+              width={160}
+              height={70}
+              className="mb-5 h-9 w-auto"
+            />
+            <address className="text-sm leading-relaxed not-italic">
+              {NAP.nom} &middot; {NAP.adresse}
+              <br />
+              <a
+                href={NAP.telHref}
+                className="text-brand-700 transition-colors hover:text-brand-800 hover:underline"
+              >
+                {NAP.tel}
+              </a>
+              {" · "}
+              <a
+                href={`mailto:${NAP.email}`}
+                className="text-brand-700 transition-colors hover:text-brand-800 hover:underline"
+              >
+                {NAP.email}
+              </a>
+            </address>
+          </div>
 
-        <div className="md:col-span-2">
-          <h2 className="mb-4 text-sm font-semibold tracking-wider text-white uppercase">
-            Normes accompagnées
-          </h2>
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-3">
-            {normes.map((n) => (
-              <li key={n.slug}>
-                <Link
-                  href={`/normes/${n.slug}`}
-                  className="hover:text-white hover:underline"
-                >
-                  {n.code}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <div className="border-t border-white/10">
-        <div className="container-page flex flex-wrap items-center gap-x-6 gap-y-2 py-6 text-sm">
-          <span>© {new Date().getFullYear()} Dougaz Multi Conseils</span>
-          <Link href="/mentions-legales" className="hover:text-white hover:underline">
-            Mentions légales
-          </Link>
-          <Link href="/confidentialite" className="hover:text-white hover:underline">
-            Politique de confidentialité
-          </Link>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+            <span>© {new Date().getFullYear()} Dougaz Multi Conseils</span>
+            <Link
+              href="/mentions-legales"
+              className="transition-colors hover:text-brand-700 hover:underline"
+            >
+              Mentions légales
+            </Link>
+            <Link
+              href="/confidentialite"
+              className="transition-colors hover:text-brand-700 hover:underline"
+            >
+              Politique de confidentialité
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

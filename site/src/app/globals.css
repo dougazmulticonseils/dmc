@@ -37,6 +37,12 @@
      page et la carte n'avait plus de pied. Encre à 11,3:1 dessus. */
   --color-surface-3: #e7ecf1;
   --color-line: #e2e8f0;
+  /* Crème du pied de page. Un gris froid (surface-2) placé sous le bloc
+     d'action vert donnait un bas de page grisâtre, qui se lisait comme la
+     suite de la page plutôt que comme sa fin. Le crème réchauffe et détache.
+     Encre à 14,2:1 dessus, ink-500 à 6,9:1, brand-700 à 5,2:1 - tous AA.
+     ⚠️ brand-500 n'y tient que 2,2:1 : jamais de texte dans ce vert ici. */
+  --color-creme: #f3f1ec;
 
   /* États */
   --color-warning: #b45309;
@@ -169,6 +175,19 @@
     .survol-menu * {
       transition-duration: 200ms !important;
     }
+
+    /* Même raisonnement pour le panneau dépoli des cartes : un fondu de
+       couleur et d'opacité n'est pas un mouvement. Le léger glissement du
+       détail, lui, en est un - il est donc supprimé ici, et seul le fondu
+       demeure. */
+    .carte-depoli *,
+    .carte-depoli::before,
+    .carte-depoli::after {
+      transition-duration: 320ms !important;
+    }
+    .carte-depoli .depoli-detail {
+      transform: none !important;
+    }
   }
 }
 
@@ -181,4 +200,96 @@
 /* Colonne de texte : 65–75 caractères (doc 08 §2.4) */
 @utility prose-col {
   max-width: 68ch;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Cartes de normes : panneau dépoli au survol                       */
+/*                                                                     */
+/*  Au repos, la carte ne montre que le surtitre et le titre sur la    */
+/*  photo. Au survol, un voile blanc dépoli recouvre l'image, le texte */
+/*  bascule en encre, et le résumé et le bouton apparaissent.          */
+/*                                                                     */
+/*  ⮑ Pourquoi du CSS et non des variantes `group-hover:` ?           */
+/*                                                                     */
+/*  Parce que la règle doit être conditionnée à `(hover: hover)`. Sur  */
+/*  un écran tactile il n'y a pas de survol : masquer le résumé au     */
+/*  repos le rendrait définitivement invisible sur téléphone, où se    */
+/*  fait la moitié des visites. Ici, le téléphone ne voit tout         */
+/*  simplement aucune de ces règles : la carte y reste celle d'avant.  */
+/*                                                                     */
+/*  ⮑ Pourquoi hors de @layer ?                                       */
+/*                                                                     */
+/*  Les utilitaires Tailwind vivent dans une couche, et une règle sans */
+/*  couche les surclasse. C'est ce qu'il faut pour reprendre la main   */
+/*  sur `text-white` posé dans le composant, sans semer des `!`.       */
+/*                                                                     */
+/*  ⮑ Le flou est un ornement, pas le contraste.                      */
+/*                                                                     */
+/*  `backdrop-filter` n'est pas servi partout. Le contraste du texte   */
+/*  vient donc de l'opacité du blanc (0,88), pas du flou : là où le    */
+/*  flou manque, le panneau reste un blanc légèrement translucide et   */
+/*  l'encre y tient ses 12:1. Rien ne devient illisible.               */
+/* ------------------------------------------------------------------ */
+@media (hover: hover) and (pointer: fine) {
+  .carte-depoli .depoli-voile,
+  .carte-depoli .depoli-ombre,
+  .carte-depoli .depoli-detail,
+  .carte-depoli .depoli-encre,
+  .carte-depoli .depoli-attenue {
+    transition:
+      opacity 320ms ease,
+      transform 320ms ease,
+      color 320ms ease;
+  }
+
+  .carte-depoli .depoli-voile {
+    opacity: 0;
+  }
+  .carte-depoli .depoli-detail {
+    opacity: 0;
+    transform: translateY(8px);
+    /* Le détail est masqué à l'œil, jamais au lecteur d'écran : pas de
+       `display:none` ni de `visibility`, qui le retireraient de l'arbre
+       d'accessibilité et du résumé lu à voix haute. */
+  }
+
+  .carte-depoli:hover .depoli-voile,
+  .carte-depoli:focus-within .depoli-voile,
+  .carte-depoli:hover .depoli-detail,
+  .carte-depoli:focus-within .depoli-detail {
+    opacity: 1;
+  }
+  .carte-depoli:hover .depoli-detail,
+  .carte-depoli:focus-within .depoli-detail {
+    transform: none;
+  }
+
+  /* Bascule du texte clair vers l'encre, une fois le panneau posé. */
+  .carte-depoli:hover .depoli-encre,
+  .carte-depoli:focus-within .depoli-encre {
+    color: var(--color-ink-900);
+  }
+  .carte-depoli:hover .depoli-attenue,
+  .carte-depoli:focus-within .depoli-attenue {
+    color: var(--color-ink-500);
+  }
+
+  /* Le voile sombre recule. Sans cela, le panneau blanc se superposait à un
+     dégradé presque noir : on obtenait un aplat blanc, et la photo floutée
+     — tout l'intérêt du verre dépoli — ne transparaissait nulle part.
+
+     Il ne disparaît pas tout à fait : 0,18 suffit à calmer les photos les
+     plus contrastées. Le contraste du texte ne dépend de toute façon pas de
+     lui : à 82 % de blanc, même posé sur du noir, l'encre garde 11:1. */
+  .carte-depoli:hover .depoli-ombre,
+  .carte-depoli:focus-within .depoli-ombre {
+    opacity: 0.18;
+  }
+
+  /* L'agrandissement de la photo au survol n'a plus de sens sous un voile
+     opaque : il fait vibrer les bords sans rien montrer. */
+  .carte-depoli:hover .depoli-photo,
+  .carte-depoli:focus-within .depoli-photo {
+    transform: none;
+  }
 }

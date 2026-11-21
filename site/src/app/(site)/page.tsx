@@ -4,7 +4,8 @@ import { LienPilule } from "@/components/Bloc";
 import Tranche, { EnteteTranche } from "@/components/Tranche";
 import { MosaiqueNormes } from "@/components/CartesAccueil";
 import CarrouselFormations from "@/components/CarrouselFormations";
-import BlocVideo from "@/components/BlocVideo";
+import BandeauAction from "@/components/BandeauAction";
+import BandeauLarge from "@/components/BandeauLarge";
 import { getFormations, getNormes, getParametres } from "@/lib/content";
 
 /**
@@ -137,39 +138,24 @@ export default async function Home() {
         </Tranche>
       )}
 
-      {/* La vidéo occupe la place de l'ancien bloc expert. Les accréditations
-          qu'il portait sont reprises sur la fiche de M. Dougaz, page cabinet.
-          Fond vert : les deux bandes vertes de la page - celle-ci et l'action
-          finale - ne se touchent pas, la bande grise des formations les sépare.
-          L'encre reste au pied de page, qui tranche ainsi avec le vert de
-          l'action juste au-dessus. */}
-      {params?.videoAffichee && (
-        <Tranche fond="vert">
-          {/* Deux colonnes plutôt qu'un titre centré au-dessus d'une vidéo
-              pleine largeur. Le lecteur perd environ 40 % de sa largeur, donc
-              45 % de sa hauteur : la section cesse d'occuper un écran entier
-              pour une invitation d'une minute. Le texte reprend à sa gauche la
-              place laissée libre - rien n'est perdu, tout est resserré. */}
-          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-16">
-            <div>
-              <p className="mb-4 text-xs font-semibold tracking-[0.16em] text-white/60 uppercase">
-                Le cabinet
-              </p>
-              <h2 className="text-h2 mb-4 max-w-[18ch] text-white">
-                {params.videoTitre || "Découvrir le cabinet en une minute"}
-              </h2>
-              <p className="text-body-lg max-w-[38ch] text-white/80">
-                Dix-sept ans d&apos;accompagnement à la certification, résumés par
-                celui qui les a menés.
-              </p>
-            </div>
+      {/* Renvoi vers la page cabinet. La vidéo occupait cette place : elle
+          demandait une minute d'attention à un visiteur qui n'avait pas encore
+          vu les formations, et elle reste disponible page cabinet, où elle
+          arrive après la présentation plutôt qu'avant. Ici, une bande de
+          renvoi dit la même chose en deux secondes.
 
-            <BlocVideo
-              titre={params.videoTitre || "Découvrir le cabinet en une minute"}
-            />
-          </div>
-        </Tranche>
-      )}
+          `videoAffichee` et `videoTitre` restent au CMS : ils pilotent
+          désormais la seule vidéo du site, celle de /a-propos. */}
+      <BandeauLarge
+        surtitre="Le cabinet"
+        titre="Dix-sept ans d'accompagnement à la certification"
+        href="/a-propos"
+        action="Découvrir notre expertise"
+      >
+        Qui nous sommes, comment nous travaillons, et les accréditations qui le
+        permettent &mdash; en une minute de vidéo, ou en détail sur la page du
+        cabinet.
+      </BandeauLarge>
 
       {/* Formations */}
       {aLaUne.length > 0 && (
@@ -201,20 +187,10 @@ export default async function Home() {
         </Tranche>
       )}
 
-      {/* Action finale sur le vert de marque : c'est la couleur qui agit, et
-          elle tranche avec l'encre du pied de page juste en dessous. */}
-      <Tranche fond="vert">
-        <div className="mx-auto max-w-[46rem] text-center">
-          <h2 className="text-h2 mb-4 text-white">Un projet de certification ?</h2>
-          <p className="text-body-lg mb-9 text-white/80">
-            Décrivez-nous votre situation et l&apos;échéance visée. Nous revenons vers
-            vous sous 48 heures ouvrées.
-          </p>
-          <LienPilule href="/devis" clair>
-            Demander un devis
-          </LienPilule>
-        </div>
-      </Tranche>
+      {/* Action finale. Le texte et le bouton vivent dans BandeauAction : la
+          tranche verte pleine largeur qui occupait cette place se lisait comme
+          un chapitre de plus, alors que c'est le dernier objet de la page. */}
+      <BandeauAction />
     </div>
   );
 }
