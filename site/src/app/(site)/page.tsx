@@ -138,23 +138,33 @@ export default async function Home() {
         </Tranche>
       )}
 
-      {/* Renvoi vers la page cabinet. La vidéo occupait cette place : elle
-          demandait une minute d'attention à un visiteur qui n'avait pas encore
-          vu les formations, et elle reste disponible page cabinet, où elle
-          arrive après la présentation plutôt qu'avant. Ici, une bande de
-          renvoi dit la même chose en deux secondes.
+      {/* Renvoi vers la page cabinet, par le bénéfice et non par le cabinet.
+          Le texte annonçait d'abord dix-sept ans d'expérience : c'est vrai,
+          mais ça répond à une question que le visiteur ne se pose pas encore.
+          Il se demande ce qu'une certification lui apporte ; l'ancienneté du
+          cabinet ne devient intéressante qu'après cette réponse-là.
 
-          `videoAffichee` et `videoTitre` restent au CMS : ils pilotent
-          désormais la seule vidéo du site, celle de /a-propos. */}
+          La vidéo occupait cette place. Elle reste page cabinet, où elle
+          arrive après la présentation plutôt qu'avant. `videoAffichee` et
+          `videoTitre` restent au CMS : ils pilotent désormais cette
+          unique vidéo. */}
       <BandeauLarge
-        surtitre="Le cabinet"
-        titre="Dix-sept ans d'accompagnement à la certification"
+        titre="Ce que la certification change dans une organisation"
         href="/a-propos"
         action="Découvrir notre expertise"
+        spotlight={{
+          label: "DMC Spotlight",
+          liens: [
+            { libelle: "Conseil & accompagnement", href: "/services/conseil-accompagnement" },
+            { libelle: "Audit & évaluation", href: "/services/audit" },
+            { libelle: "Formation", href: "/services/formation" },
+          ],
+        }}
       >
-        Qui nous sommes, comment nous travaillons, et les accréditations qui le
-        permettent &mdash; en une minute de vidéo, ou en détail sur la page du
-        cabinet.
+        Des marchés d'export qui s'ouvrent, des exigences clients tenues sans
+        audit surprise, des procédures qui survivent aux départs. Un système de
+        management certifié n'est pas un diplôme accroché au mur : c'est ce qui
+        fait qu'une organisation tient ses promesses quand on vient vérifier.
       </BandeauLarge>
 
       {/* Formations */}
