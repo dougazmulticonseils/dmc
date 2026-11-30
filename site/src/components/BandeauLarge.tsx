@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { LienPilule } from "@/components/Bloc";
 
 /**
@@ -71,6 +72,57 @@ function BarreSpotlight({
   );
 }
 
+export interface LogoBandeau {
+  src: string;
+  /** Texte de remplacement. Un logo porte un nom : il n'est pas décoratif. */
+  alt: string;
+  /**
+   * Le fichier est-il déjà blanc ?
+   *
+   * Si oui il est posé tel quel. Sinon il passe par
+   * `grayscale → invert → mix-blend-screen`, et l'ordre compte :
+   *
+   *   grayscale  les couleurs de marque deviennent des gris
+   *   invert     le fond blanc devient noir, les gris deviennent clairs
+   *   screen     le noir ne dépose rien, le vert du bloc reste visible dessous
+   *
+   * Sans la dernière étape on obtiendrait un rectangle noir ; sans les deux
+   * premières, un rectangle blanc. C'est le seul moyen d'obtenir du blanc et
+   * des nuances de blanc à partir d'un logo fourni sur fond blanc opaque, sans
+   * détourer chaque fichier à la main.
+   */
+  blanc?: boolean;
+}
+
+/**
+ * Rangée de logos, en remplacement du paragraphe.
+ *
+ * Les hauteurs sont égalisées à l'œil et non au pixel : deux logos de même
+ * hauteur ne pèsent pas pareil selon qu'ils portent une signature ou non.
+ */
+function RangeeLogos({ logos }: { logos: LogoBandeau[] }) {
+  return (
+    <ul className="flex flex-wrap items-center gap-x-10 gap-y-7 md:gap-x-14">
+      {logos.map((l) => (
+        <li key={l.src}>
+          <Image
+            src={l.src}
+            alt={l.alt}
+            width={420}
+            height={180}
+            className={`h-8 w-auto md:h-10 ${l.blanc ? "" : "mix-blend-screen"}`}
+            style={
+              l.blanc
+                ? undefined
+                : { filter: "grayscale(1) invert(1) brightness(1.06)" }
+            }
+          />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function BandeauLarge({
   surtitre,
   titre,
@@ -78,14 +130,18 @@ export default function BandeauLarge({
   href,
   action,
   spotlight,
+  logos,
 }: {
   surtitre?: string;
   titre: string;
-  children: React.ReactNode;
+  /** Le texte de la colonne de droite. Ignoré si `logos` est fourni. */
+  children?: React.ReactNode;
   href: string;
   action: string;
   /** Barre de raccourcis au-dessus de la bande. */
   spotlight?: { label: string; liens: LienSpotlight[] };
+  /** Rangée de logos à la place du texte. */
+  logos?: LogoBandeau[];
 }) {
   return (
     <section className="bg-surface py-16 md:py-20">
@@ -111,7 +167,11 @@ export default function BandeauLarge({
               bas de la colonne quelle que soit la longueur du texte, donc
               toujours à la hauteur du bas du titre. */}
           <div className="flex flex-col justify-between gap-7">
-            <p className="text-body-lg max-w-[46ch] text-white/80">{children}</p>
+            {logos ? (
+              <RangeeLogos logos={logos} />
+            ) : (
+              <p className="text-body-lg max-w-[46ch] text-white/80">{children}</p>
+            )}
             <div className="md:self-end">
               {/* `clair` : sur ce fond, le vert foncé du bouton par défaut
                   disparaîtrait. Le vert du logo sur texte encre mesure 6:1. */}

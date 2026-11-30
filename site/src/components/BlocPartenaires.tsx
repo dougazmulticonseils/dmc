@@ -43,13 +43,27 @@ export default function BlocPartenaires() {
           Sept entités du groupe figurent au répertoire du cabinet, en France
           comme sur le continent africain et dans l&apos;océan Indien.
         </p>
-        <ul className="flex flex-wrap gap-2">
-          {AFNOR_ENTITES.map((e) => (
-            <li
-              key={e}
-              className="border-line bg-surface-2 text-ink-500 rounded-full border px-3 py-1.5 text-[13px]"
-            >
+        {/* Noms en texte courant, plus en pastilles. Sept pastilles grises
+            alignées se lisaient comme des filtres cliquables : la forme
+            promettait une interaction que rien ne tenait. En texte, les sept
+            entités se lisent pour ce qu'elles sont - une énumération.
+
+            La liste reste un `ul` : c'est bien une liste pour qui l'écoute.
+            Le point médian est `aria-hidden`, sinon un lecteur d'écran
+            l'annoncerait six fois.
+
+            ⚠️ Il est posé comme un élément et non par `::after` : écrit en
+            valeur arbitraire Tailwind, l'échappement `\00B7` ressortait tel
+            quel à l'écran. Un caractère dans le balisage ne se discute pas. */}
+        <ul className="text-ink-500 flex flex-wrap gap-x-2 gap-y-1 text-[15px]">
+          {AFNOR_ENTITES.map((e, i) => (
+            <li key={e}>
               {e}
+              {i < AFNOR_ENTITES.length - 1 && (
+                <span aria-hidden className="text-ink-300 ml-2">
+                  &middot;
+                </span>
+              )}
             </li>
           ))}
         </ul>

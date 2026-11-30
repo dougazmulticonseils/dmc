@@ -160,12 +160,11 @@ export default async function Home() {
             { libelle: "Formation", href: "/services/formation" },
           ],
         }}
-      >
-        Des marchés d'export qui s'ouvrent, des exigences clients tenues sans
-        audit surprise, des procédures qui survivent aux départs. Un système de
-        management certifié n'est pas un diplôme accroché au mur : c'est ce qui
-        fait qu'une organisation tient ses promesses quand on vient vérifier.
-      </BandeauLarge>
+        logos={[
+          { src: "/brand/logo-dmc-blanc.png", alt: "Dougaz Multi Conseils", blanc: true },
+          { src: "/clients/logos/afnor-img01.png", alt: "AFNOR" },
+        ]}
+      />
 
       {/* Formations */}
       {aLaUne.length > 0 && (
