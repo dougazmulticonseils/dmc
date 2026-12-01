@@ -39,35 +39,33 @@ const DEPOT = process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB_REPO as
   | undefined;
 
 /**
- * Le mode GitHub exige quatre valeurs, pas une. Les trois dernières viennent de
- * l'application GitHub, qui ne se crée qu'une fois le site en marche : poser le
- * dépôt seul faisait échouer la compilation avant même le premier déploiement.
+ * Le dépôt, et lui seul, décide du mode de stockage.
  *
- * On ne bascule donc que si tout est là. Le repli en stockage local n'est pas
- * dangereux pour autant : `proxy.ts` rend /keystatic introuvable en production
- * tant que cette configuration est incomplète - sinon l'interface d'édition
- * serait ouverte à tous et écrirait dans un disque éphémère, où chaque
- * modification disparaîtrait à la fin de la requête.
- */
-const IDENTIFIANTS_APP = Boolean(
-  process.env.KEYSTATIC_GITHUB_CLIENT_ID &&
-    process.env.KEYSTATIC_GITHUB_CLIENT_SECRET &&
-    process.env.KEYSTATIC_SECRET,
-);
-
-/**
- * En développement, on bascule en mode GitHub dès que le dépôt est renseigné,
- * même sans les identifiants : c'est précisément dans cet état que Keystatic
- * sert son assistant de création de l'application, à /keystatic/setup. Exiger
- * les quatre valeurs ici rendait cet assistant inatteignable - or c'est lui qui
- * produit les trois manquantes.
+ * ⚠️ Cette condition a déjà exigé les trois secrets de l'application en plus
+ * du dépôt. C'était un piège, et il s'est refermé le 01/12/2026, au premier
+ * essai du CMS en production : « Unable to load collection - "Not Found" is
+ * not valid JSON ».
  *
- * En production, Keystatic lève une erreur au démarrage si elles manquent : les
- * quatre restent donc obligatoires.
+ * Ce fichier est évalué DES DEUX CÔTÉS - le serveur pour l'API, le navigateur
+ * pour l'interface. Les trois secrets n'ont pas le préfixe `NEXT_PUBLIC_`, et
+ * c'est exactement ce qu'il faut : ils n'ont rien à faire dans un paquet
+ * client. Mais dans le navigateur ils valaient donc `undefined`, la condition
+ * tombait à faux, et le client choisissait le stockage fichier pendant que le
+ * serveur, lui, était en mode GitHub. Le client appelait alors
+ * `/api/keystatic/tree`, route du mode fichier que le serveur ne sert pas :
+ * 404, corps « Not Found », que Keystatic essayait de lire comme du JSON.
+ *
+ * En développement, `NODE_ENV === "development"` rendait la condition vraie
+ * des deux côtés : le défaut y était structurellement invisible.
+ *
+ * La règle qui en découle : **la décision de stockage ne doit dépendre que de
+ * variables `NEXT_PUBLIC_`**, les seules dont les deux côtés ont la même
+ * lecture. Le contrôle des trois secrets n'a pas disparu pour autant - il vit
+ * dans `src/proxy.ts`, côté serveur, où il ferme /keystatic en production tant
+ * que la configuration est incomplète. C'est là sa place : un garde-barrière
+ * ne se décide pas dans le navigateur de celui qui entre.
  */
-export const GITHUB_PRET = Boolean(
-  DEPOT && (IDENTIFIANTS_APP || process.env.NODE_ENV === "development"),
-);
+export const GITHUB_PRET = Boolean(DEPOT);
 
 const seo = fields.object(
   {
@@ -102,10 +100,9 @@ export default config({
    *
    * Constaté le 01/12/2026, à la première connexion réussie à GitHub.
    */
-  storage:
-    GITHUB_PRET && DEPOT
-      ? { kind: "github", repo: DEPOT, pathPrefix: "site" }
-      : { kind: "local" },
+  storage: DEPOT
+    ? { kind: "github", repo: DEPOT, pathPrefix: "site" }
+    : { kind: "local" },
 
   ui: {
     brand: { name: "Dougaz Multi Conseils" },
