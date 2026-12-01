@@ -87,8 +87,25 @@ const seo = fields.object(
 );
 
 export default config({
+  /**
+   * ⚠️ `pathPrefix` n'est pas un confort : sans lui, le CMS branché sur GitHub
+   * affiche zéro entrée partout, sur un écran par ailleurs parfaitement normal.
+   *
+   * Les collections déclarent `content/normes/*`. En stockage fichier, ce
+   * chemin part de la racine du projet Keystatic - `site/` - et tombe juste.
+   * En stockage GitHub, il part de la racine du DÉPÔT, où `content/` n'existe
+   * pas : le contenu vit sous `site/content/`. Keystatic ne trouve rien et ne
+   * s'en plaint pas, puisque zéro fichier est un résultat valide.
+   *
+   * Le préfixe ne s'applique qu'au stockage distant : le mode local continue
+   * de résoudre depuis `site/`, et n'a donc rien à préfixer.
+   *
+   * Constaté le 01/12/2026, à la première connexion réussie à GitHub.
+   */
   storage:
-    GITHUB_PRET && DEPOT ? { kind: "github", repo: DEPOT } : { kind: "local" },
+    GITHUB_PRET && DEPOT
+      ? { kind: "github", repo: DEPOT, pathPrefix: "site" }
+      : { kind: "local" },
 
   ui: {
     brand: { name: "Dougaz Multi Conseils" },
