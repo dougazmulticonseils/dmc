@@ -38,7 +38,7 @@ panne dans le code.
 `.env.example` - « le MX Plan ne contient AUCUNE boîte » - était vrai du MX Plan
 livré seul avec un domaine, pas de celui-ci. Conséquence directe : plus besoin
 de relais transactionnel payant, `contact@d-multiconseils.com` envoie par
-`ssl0.ovh.net`.
+`smtp.mail.ovh.ca`.
 
 ---
 
@@ -164,8 +164,8 @@ Dans l'espace client OVH, **Noms de domaine → d-multiconseils.com → Zone DNS
    prospects qui ont pris la peine d'écrire.
 
    Dans Gmail (Paramètres → Comptes) :
-   - **Consulter d'autres comptes** → POP `ssl0.ovh.net`, port 995, SSL ;
-   - **Envoyer des e-mails en tant que** → SMTP `ssl0.ovh.net`, port 587,
+   - **Consulter d'autres comptes** → POP `pop.mail.ovh.ca`, port 995, SSL ;
+   - **Envoyer des e-mails en tant que** → SMTP `smtp.mail.ovh.ca`, port 587,
      STARTTLS, identifiant = l'adresse complète.
 
    La seconde moitié compte autant que la première : sans elle, les réponses
@@ -184,7 +184,7 @@ pas dans les 24-48 h annoncées pour l'installation initiale.
 
    ```
    SITE_URL=https://d-multiconseils.com
-   SMTP_HOTE=ssl0.ovh.net
+   SMTP_HOTE=smtp.mail.ovh.ca
    SMTP_PORT=587
    SMTP_UTILISATEUR=contact@d-multiconseils.com
    SMTP_MOTDEPASSE=<mot de passe de la boîte>
