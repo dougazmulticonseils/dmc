@@ -57,7 +57,7 @@
   ],
   "formationsLiees": [],
   "phare": false,
-  "brouillon": false,
+  "brouillon": true,
   "ordre": 85,
   "reliure": "auto",
   "seo": {
