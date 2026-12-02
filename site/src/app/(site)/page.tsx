@@ -9,53 +9,21 @@ import BandeauLarge from "@/components/BandeauLarge";
 import { getFormations, getNormes, getParametres } from "@/lib/content";
 
 /**
- * Photos associées aux fiches. Les normes et formations sans photo retombent
- * sur un dégradé - aucune carte n'est cassée par une absence.
+ * Les illustrations viennent du CMS, champ « Illustration » de chaque fiche.
  *
- * Toutes sont désormais sous licence Pexels. Quatre photographies de séances
- * réelles du cabinet occupaient ces emplacements jusqu'au 19/10/2026 : elles
- * portaient le filigrane d'un client (« Tunisie Transformateurs ») et ont été
- * retirées du dépôt faute d'accord écrit. Ce sont de meilleures images que
- * celles-ci - si le client fournit les versions propres, elles reprennent
- * leur place.
+ * Elles vivaient ici, dans deux dictionnaires indexés par slug, jusqu'au
+ * 01/12/2026. Changer une image demandait un déploiement, et mettre une
+ * formation en avant depuis le CMS produisait une diapositive noire : la page
+ * répondait, la carte existait, elle était simplement vide.
+ *
+ * À savoir sur les fichiers eux-mêmes : toutes les photographies sont sous
+ * licence Pexels, usage commercial autorisé sans attribution. Quatre
+ * photographies de séances réelles du cabinet occupaient ces emplacements
+ * jusqu'au 19/10/2026 ; elles portaient le filigrane d'un client (« Tunisie
+ * Transformateurs ») et ont été retirées faute d'accord écrit. Ce sont de
+ * meilleures images que celles-ci - si le client fournit les versions
+ * propres, elles se remplacent désormais depuis le CMS, sans nous.
  */
-const PHOTOS_NORMES: Record<string, string> = {
-  "iso-37001": "/photos/normes/iso-37001.jpg",
-  rse: "/photos/normes/rse.jpg",
-  "iso-22716": "/photos/normes/iso-22716.jpg",
-  "iso-18295": "/photos/normes/iso-18295.jpg",
-};
-
-/**
- * ⚠️ Toute formation pouvant figurer au carrousel doit avoir une entrée ici.
- * Sans image, la diapositive se réduisait à un aplat noir - défaut visible sur
- * l'accueil, invisible en recette : la page répondait, la carte existait, elle
- * était simplement vide. À terme, ce champ a sa place dans le CMS, pour que le
- * client ne dépende pas de nous en choisissant une formation à mettre en avant.
- */
-const PHOTOS_FORMATIONS: Record<string, string> = {
-  // Chaque formation reprend la photographie de la norme qu'elle enseigne :
-  // la cohérence entre le catalogue et les fiches se voit, et aucune image
-  // supplémentaire n'est à acquérir.
-  "iso-37001-anti-corruption": "/photos/normes/iso-37001.jpg",
-  "iso-26000-rse": "/photos/normes/rse.jpg",
-  "iso-22716-bpf-cosmetiques": "/photos/normes/iso-22716.jpg",
-  "iso-18295-relation-client": "/photos/normes/iso-18295.jpg",
-  // Outils qualité et audit interne ne portent pas sur un référentiel unique :
-  // on retombe sur l'ISO 9001 et sur l'illustration du service d'audit.
-  "mrpg-resolution-de-problemes": "/photos/normes/iso-9001.jpg",
-  "auditeur-interne-iso-19011": "/photos/services/audit.jpg",
-  // Photographies sous licence Pexels, déjà utilisées sur les fiches normes.
-  "iso-9001-mise-en-oeuvre": "/photos/normes/iso-9001.jpg",
-  "iso-14001-mise-en-oeuvre": "/photos/normes/iso-14001.jpg",
-  "iso-45001-mise-en-oeuvre": "/photos/normes/iso-45001.jpg",
-  "iso-22000-mise-en-oeuvre": "/photos/normes/iso-22000.jpg",
-  "iso-50001-mise-en-oeuvre": "/photos/normes/iso-50001.jpg",
-  "auditeur-interne-par-norme": "/photos/services/audit.jpg",
-  "auditeur-interne-qse": "/photos/normes/iso-45001.jpg",
-  "nouveautes-iso-9001-2026": "/photos/normes/iso-9001.jpg",
-  "nouveautes-iso-14001-2026": "/photos/normes/iso-14001.jpg",
-};
 
 /**
  * Accueil.
@@ -128,7 +96,7 @@ export default async function Home() {
               resume: n.resume,
               href: `/normes/${n.slug}`,
               action: "Découvrir",
-              image: PHOTOS_NORMES[n.slug],
+              image: n.image ?? undefined,
             }))}
           />
 
@@ -186,7 +154,7 @@ export default async function Home() {
               domaine: f.domaine,
               duree: `${f.dureeJours} jour${f.dureeJours > 1 ? "s" : ""} · ${f.dureeHeures} h`,
               resume: f.resume,
-              image: PHOTOS_FORMATIONS[f.slug],
+              image: f.image ?? undefined,
             }))}
           />
 

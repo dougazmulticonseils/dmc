@@ -4,22 +4,6 @@ import Link from "next/link";
 import Bibliotheque from "@/components/Bibliotheque";
 import { getNormes } from "@/lib/content";
 
-/**
- * Visuel de chaque norme. Photographies sous licence Pexels : usage commercial
- * autorisé, sans attribution. Le fichier porte le slug de la norme - une norme
- * ajoutée au CMS sans image retombe sur un aplat, jamais sur une image cassée.
- */
-const VISUELS: Record<string, string> = {
-  "iso-9001": "/photos/normes/iso-9001.jpg",
-  "iso-14001": "/photos/normes/iso-14001.jpg",
-  "iso-45001": "/photos/normes/iso-45001.jpg",
-  "iso-22000": "/photos/normes/iso-22000.jpg",
-  "iso-50001": "/photos/normes/iso-50001.jpg",
-  "iso-22716": "/photos/normes/iso-22716.jpg",
-  "iso-18295": "/photos/normes/iso-18295.jpg",
-  "iso-37001": "/photos/normes/iso-37001.jpg",
-  rse: "/photos/normes/rse.jpg",
-};
 
 export const metadata: Metadata = {
   title: "Normes et référentiels accompagnés en Tunisie",
@@ -64,7 +48,7 @@ export default async function NormesPage() {
       <section className="container-page py-12 md:py-16">
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {normes.map((n) => {
-            const visuel = VISUELS[n.slug];
+            const visuel = n.image ?? undefined;
             return (
               <li key={n.slug}>
                 <article className="group relative overflow-hidden rounded-card">

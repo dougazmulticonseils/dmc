@@ -147,6 +147,24 @@ export default config({
           multiline: true,
         }),
         /**
+         * L'illustration vivait dans TROIS dictionnaires du code, indexés par
+         * slug : un pour la mosaïque de l'accueil, un pour la liste des
+         * normes, un pour le carrousel des formations. Conséquences : changer
+         * une image demandait un déploiement, et une norme ajoutée depuis le
+         * CMS arrivait sans visuel sans que personne ne sache pourquoi - la
+         * page répondait, la carte existait, elle était simplement vide.
+         *
+         * Les trois dictionnaires ont été supprimés le 01/12/2026 et leurs
+         * valeurs écrites dans les fiches. C'est ce champ qui fait foi.
+         */
+        image: fields.image({
+          label: "Illustration",
+          directory: "public/photos/normes",
+          publicPath: "/photos/normes/",
+          description:
+            "Format paysage. Sans image, la carte retombe sur un dégradé : rien ne casse, la norme s'affiche sans photo.",
+        }),
+        /**
          * Toutes les normes ne se certifient pas, et l'annoncer honnêtement
          * vaut mieux que de laisser planer l'ambiguïté : l'ISO 26000 ou
          * l'ISO 26800 énoncent des lignes directrices, l'ISO 14064 donne lieu
@@ -317,6 +335,24 @@ export default config({
           label: "Titre complet",
           description: "Titre affiché en haut de la fiche (H1).",
           validation: { isRequired: true },
+        }),
+        /**
+         * Même histoire que pour les normes : l'image vivait dans un
+         * dictionnaire du code, avec cet avertissement en tête - « toute
+         * formation pouvant figurer au carrousel doit avoir une entrée ici ».
+         * Mettre une formation en avant depuis le CMS produisait donc une
+         * diapositive noire, et il fallait nous appeler.
+         *
+         * Dossier distinct de celui des normes, bien que les fichiers soient
+         * aujourd'hui les mêmes : le client doit pouvoir remplacer la photo
+         * d'une formation sans toucher à celle de la norme qu'elle enseigne.
+         */
+        image: fields.image({
+          label: "Illustration",
+          directory: "public/photos/formations",
+          publicPath: "/photos/formations/",
+          description:
+            "Format paysage, affichée au carrousel de l'accueil. Sans image, la formation ne peut pas y figurer.",
         }),
         domaine: fields.select({
           label: "Domaine",
