@@ -213,6 +213,40 @@ pas dans les 24-48 h annoncées pour l'installation initiale.
 
 ---
 
+## 5 bis. Qui a le droit de déclencher un déploiement
+
+Le dépôt est **privé**, et le plan Netlify du compte n'autorise à construire
+que les commits de contributeurs reconnus comme membres du compte. Tout
+appartient à `dougazmulticonseils@gmail.com` : le dépôt GitHub, le projet
+Netlify, et le compte sous lequel le CMS écrit.
+
+Un commit signé d'une autre adresse - même celle d'un contributeur invité sur
+le dépôt - fait échouer le déploiement avec :
+
+> Build blocked: Unrecognized Git contributor. This plan allows only verified
+> account members to push to private repos
+
+D'où, dans ce dépôt et lui seul :
+
+```bash
+git config --local user.name  "dougazmulticonseils"
+git config --local user.email "dougazmulticonseils@gmail.com"
+```
+
+⚠️ **Cette configuration vit dans `.git/config`, qui ne se clone pas.** Qui
+clone le dépôt repart de son identité globale et reverra l'erreur, sur un
+commit par ailleurs parfaitement valide. La refaire est le premier geste après
+un clone.
+
+`--local` et non `--global` : l'identité globale sert aux autres projets, elle
+n'a pas à être écrasée pour celui-ci.
+
+Un déploiement déjà refusé ne se rattrape pas en changeant l'identité - le
+commit est déjà poussé. Il se relance à la main : Deploys → **Trigger
+deploy**, qui part du compte et non d'un contributeur git.
+
+---
+
 ## 6. Lot D - vérification (moi, ~45 min)
 
 - Les 19 pages répondent 200 sur le nouveau domaine ; `http` et `www`
