@@ -3,6 +3,7 @@
   "intitule": "Ergonomie - approche générale",
   "titre": "ISO 26800 : appliquer les lignes directrices de l'ergonomie",
   "accroche": "L'ISO 26800 pose les principes généraux de l'ergonomie : adapter le travail à l'humain, et non l'inverse. Elle ne se certifie pas, et c'est justement ce qui la rend utile - elle donne un contenu concret à l'analyse des risques d'une démarche ISO 45001, là où celle-ci se limite souvent à une liste de dangers sans jamais interroger la conception des postes.",
+  "image": "/photos/normes/iso-26800/image.png",
   "regime": "directives",
   "regimeNote": "L'ISO 26800 énonce des principes généraux : aucun organisme ne délivre de certificat sur son fondement, et il faut se méfier de quiconque le proposerait. Nous accompagnons l'application de ses lignes directrices, le plus souvent à l'intérieur d'une démarche ISO 45001 où elles donnent une méthode à l'analyse des situations de travail.",
   "resume": "Adapter les postes de travail à ceux qui les occupent, sur une méthode reconnue.",
@@ -25,28 +26,21 @@
   "demarche": [
     {
       "etape": "Diagnostic initial",
-      "description": "Analyse des situations de travail réelles - et non des situations prescrites - sur les postes signalés par les indicateurs de santé, d'absentéisme ou d'accident.",
-      "duree": ""
+      "description": "Analyse des situations de travail réelles - et non des situations prescrites - sur les postes signalés par les indicateurs de santé, d'absentéisme ou d'accident."
     },
     {
       "etape": "Plan d'application",
-      "description": "Feuille de route : postes à traiter en priorité, responsables, jalons et charge interne à prévoir, validés avec la direction.",
-      "duree": ""
+      "description": "Feuille de route : postes à traiter en priorité, responsables, jalons et charge interne à prévoir, validés avec la direction."
     },
     {
       "etape": "Mise en œuvre accompagnée",
-      "description": "Reconception des situations de travail avec vos équipes et les opérateurs concernés. Une solution ergonomique conçue sans ceux qui tiennent le poste n'est jamais appliquée.",
-      "duree": ""
+      "description": "Reconception des situations de travail avec vos équipes et les opérateurs concernés. Une solution ergonomique conçue sans ceux qui tiennent le poste n'est jamais appliquée."
     },
     {
       "etape": "Évaluation des effets",
-      "description": "Mesure de ce qui a réellement changé sur les postes traités, et intégration des acquis à votre système de management de la santé et de la sécurité.",
-      "duree": ""
+      "description": "Mesure de ce qui a réellement changé sur les postes traités, et intégration des acquis à votre système de management de la santé et de la sécurité."
     }
   ],
-  "dureeIndicative": "",
-  "coutIndicatif": "",
-  "financements": "",
   "faq": [
     {
       "question": "Peut-on être certifié ISO 26800 ?",
